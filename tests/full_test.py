@@ -39,9 +39,9 @@ async def main():
     async def go(r): await close_popups(); await E(f"go('{r}')"); await W(250)
 
     # ---------- LOGIN via UI ----------
-    await pg.fill('input[autocomplete=username]','fazlerabbibappy'); await pg.fill('input[type=password]','wrong'); await pg.keyboard.press('Enter'); await W(200)
+    await pg.fill('input[autocomplete=username]','fazlerabbibappy'); await pg.fill('input[type=password]','wrong'); await pg.keyboard.press('Enter'); await W(2500)
     check('wrong password rejected', await E("!!ME"), False)
-    await pg.fill('input[type=password]','bappy1234'); await pg.keyboard.press('Enter'); await W(400)
+    await pg.fill('input[type=password]','bappy1234'); await pg.keyboard.press('Enter'); await W(2500)
     check('admin login', await E("ME&&ME.username"), 'fazlerabbibappy')
     check('catalog loaded >=400 products', await E("DB.products.length>=400"), True)
     check('10 users + admin', await E("DB.users.length"), 11)
@@ -277,14 +277,14 @@ async def main():
 
     # ---------- PERMISSIONS: user1 ----------
     await E("logout()"); await W(200)
-    await pg.fill('input[autocomplete=username]','user1'); await pg.fill('input[type=password]','bappy1234'); await pg.keyboard.press('Enter'); await W(300)
+    await pg.fill('input[autocomplete=username]','user1'); await pg.fill('input[type=password]','bappy1234'); await pg.keyboard.press('Enter'); await W(2500)
     check('user1 login', await E("ME&&ME.username"), 'user1')
     await go('vouchers/sale'); check('user1 has no edit buttons', await pg.locator('#view button[title=Edit]').count(), 0)
     await go('settings'); check('user1 blocked from settings', 'do not have access' in await pg.locator('#view').inner_text(), True)
     await go(f'voucher/sale/edit/{sid}'); check('user1 cannot open edit', 'do not have access' in await pg.locator('#view').inner_text(), True)
     pop=await voucher('sale',None,[('shah cement pcc',1,570)],paid=570); check('user1 can make sale', await E("DB.vouchers.filter(v=>v.createdBy==='user1').length"), 1)
     await close_popups(); await E("logout()"); await W(200)
-    await pg.fill('input[autocomplete=username]','fazlerabbibappy'); await pg.fill('input[type=password]','bappy1234'); await pg.keyboard.press('Enter'); await W(300)
+    await pg.fill('input[autocomplete=username]','fazlerabbibappy'); await pg.fill('input[type=password]','bappy1234'); await pg.keyboard.press('Enter'); await W(2500)
 
     # ---------- LIST EXPORT ----------
     await go('vouchers/sale')

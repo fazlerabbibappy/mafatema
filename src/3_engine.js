@@ -109,7 +109,7 @@ function topbar(){
   gi.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hi+1,R.length-1)}else if(e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,hi-1)}else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();R[hi]&&open(R[hi]);return}else if(e.key==='Escape'){gi.value='';res.style.display='none';return}else return;[...res.children].forEach((c,i)=>c.classList.toggle('hi',i===hi));res.children[hi]&&res.children[hi].scrollIntoView({block:'nearest'})});
   return h('header',{class:'top'},btn('☰',()=>document.body.classList.toggle('nav-open'),'ghost burger'),h('div',{class:'gs no-enter'},gi,res),
     can('sales',2)?btn('+ '+t('Sale'),()=>go('voucher/sale'),'pri sm'):null,
-    (ME.role==='admin'||can('settings',3))&&typeof cloudChip==='function'?cloudChip():null,
+    typeof cloudChip==='function'?cloudChip():null,
     btn(isBn()?'English':'বাংলা',()=>{DB.settings.lang=isBn()?'en':'bn';save();renderApp()},'sm',{title:t('Language')}),
     btn(DB.settings.theme==='dark'?'☀':'🌙',()=>{DB.settings.theme=DB.settings.theme==='dark'?'light':'dark';save();applyTheme();renderApp()},'sm',{title:t('Theme')}),
     h('span',{class:'uchip'},'👤 '+ME.name),btn(t('Logout'),logout,'sm ghost'));
@@ -133,7 +133,7 @@ function route(){if(!ME)return;closeCombos();$$('.ov').forEach(o=>o.remove());co
   if(!fn){v.append(h('div',{class:'page'},h('div',{class:'card empty'},'Page not found')));return}
   try{fn(v,...parts.slice(1))}catch(err){console.error(err);v.append(h('div',{class:'page'},h('div',{class:'card'},h('b',null,'Error: '),err.message)))}
   window.scrollTo(0,0)}
-function logout(){if(ME)logAct('Logged out');ME=null;try{sessionStorage.removeItem('mfe_user')}catch(e){}location.hash='';renderApp()}
+function logout(){if(ME)logAct('Logged out');if(typeof srvLogout==='function')srvLogout();ME=null;try{sessionStorage.removeItem('mfe_user')}catch(e){}location.hash='';renderApp()}
 
 /* ===== QURAN WIDGET ===== */
 const QURAN=[
@@ -166,14 +166,23 @@ function quranWidget(){
 /* ===== LOGIN ===== */
 function renderLogin(){
   const u=h('input',{class:'inp',autocomplete:'username',placeholder:t('Username')});const p=h('input',{class:'inp',type:'password',autocomplete:'current-password',placeholder:t('Password')});
-  const submit=()=>{const usr=DB.users.find(x=>x.username.toLowerCase()===u.value.trim().toLowerCase()&&x.active!==false);if(!usr||usr.pw!==pwHash(usr.username,p.value)){toast(t('Wrong username or password'),'err');p.select();return}
-    ME=usr;try{sessionStorage.setItem('mfe_user',usr.id)}catch(e){}logAct('Logged in');renderApp()};
+  let busy=false;
+  const submit=async()=>{if(busy)return;const un=u.value.trim(),pw=p.value;if(!un||!pw){toast(t('Enter username and password'),'err');return}
+    busy=true;const sb=$('.login-box [data-submit]');if(sb){sb.disabled=true;sb.textContent='⟳ '+t('Signing in…')}
+    let r={mode:'local'};try{if(typeof srvLogin==='function')r=await srvLogin(un,pw)}finally{busy=false;if(sb){sb.disabled=false;sb.textContent=t('Sign in')}}
+    if(r.error){toast(r.error,'err');p.select();return}
+    let usr=r.user;
+    if(r.mode!=='server'){usr=DB.users.find(x=>x.username.toLowerCase()===un.toLowerCase()&&x.active!==false);
+      const ok=usr&&((usr.pwLocal&&usr.pwLocal===pwHash(usr.username,pw))||(usr.pw&&usr.pw===pwHash(usr.username,pw)));
+      if(!ok){toast(r.mode==='offline'?t('No internet. This user can sign in offline only after signing in once on this computer with internet.'):t('Wrong username or password'),'err');p.select();return}}
+    ME=usr;try{sessionStorage.setItem('mfe_user',usr.id)}catch(e){}logAct('Logged in'+(r.mode==='offline'?' (offline)':''));renderApp();
+    if(r.mode==='server')srvAfterLogin(r.first);else if(r.mode==='offline'){toast(t('No internet — working offline. Data will sync when internet returns.'));if(typeof srvBoot==='function')srvBoot();setCState(SRV&&SRV.token?'offline':'signin')}};
   p.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();submit()}});
   const S=DB.settings;
   $('#root').append(h('div',{class:'login'},
     h('div',{class:'login-l'},h('div',null,S.invoice.logo?h('img',{src:S.invoice.logo,style:{width:'96px',height:'96px',marginBottom:'10px',filter:'drop-shadow(0 6px 18px rgba(0,0,0,.35))'},alt:''}):null,h('div',{style:{opacity:.7,fontSize:'13px',letterSpacing:'1px'}},t('Distribution Management System')),h('h1',null,S.bizName),h('div',{style:{fontSize:'20px',marginTop:'6px'}},S.bizNameBn),h('div',{style:{opacity:.85,marginTop:'8px'}},S.tagline),h('div',{style:{opacity:.85}},t('Proprietor')+': '+S.proprietor+' • '+S.proprietorBn)),quranWidget(),h('div',{style:{fontSize:'12px',opacity:.6}},'Software by '+S.developer)),
     h('div',{class:'login-r'},h('div',{class:'login-box page',style:{padding:0}},h('h2',null,t('Sign in')),h('p',{class:'mut'},t('Enter your username and password to continue.')),h('label',{class:'fld'},h('span',null,t('Username')),u),h('label',{class:'fld'},h('span',null,t('Password')),p),
-      btn(t('Sign in'),submit,'pri',{style:'width:100%;padding:10px','data-submit':1}),
+      btn(t('Sign in'),submit,'pri',{style:'width:100%;padding:10px','data-submit':1}),h('p',{class:'hint',style:{marginTop:'10px'}},(typeof SRV!=='undefined'&&SRV&&SRV.enabled!==false)?'☁ '+t('Signs in with the MA-FATEMA server (internet). Without internet you can still sign in on a computer you used before.'):t('Offline mode (server switched off on this computer).')),
       h('div',{class:'pa',style:{marginTop:'14px',justifyContent:'space-between'}},btn(isBn()?'English':'বাংলা',()=>{DB.settings.lang=isBn()?'en':'bn';save();renderApp()},'sm'),btn(S.theme==='dark'?'☀ '+t('Light'):'🌙 '+t('Dark'),()=>{S.theme=S.theme==='dark'?'light':'dark';save();renderApp()},'sm'))))));
   setTimeout(()=>u.focus(),50);
 }

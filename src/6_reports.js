@@ -135,7 +135,7 @@ function csvReport({R,res}){const cols=res.cols;const q=s=>'"'+String(s??'').rep
   try{const a=h('a',{href:URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'})),download:R.k+'-'+today()+'.csv'});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}catch(e){toast(t('Download is not available here'),'err')}}
 
 /* ===== BOOT ===== */
-loadDB();catalogMigrate();usersMigrate();bnNamesMigrate();logoMigrate();clStart();
+loadDB();catalogMigrate();usersMigrate();bnNamesMigrate();logoMigrate();srvLoad();
 try{const id=sessionStorage.getItem('mfe_user');if(id){const u=byId('users',id);if(u&&u.active!==false)ME=u}}catch(e){}
-renderApp();
+renderApp();srvBoot();
 

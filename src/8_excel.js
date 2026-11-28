@@ -90,7 +90,8 @@ function secureDanger(title,warning,action){
   const box=h('div',null,h('div',{class:'card',style:{borderColor:'var(--danger)'}},h('b',{class:'neg'},'⚠ '+warning)),
     h('ol',{class:'hint',style:{lineHeight:1.8}},h('li',null,t('Enter your own login password.')),h('li',null,t('A full Excel backup (.xlsx) of all data will download automatically. Keep it safe — it can restore everything.')),h('li',null,t('Then confirm once more to continue.'))),
     h('label',{class:'fld'},h('span',null,t('Password')+' — '+ME.username),pw));
-  const go2=async()=>{if(ME.pw!==pwHash(ME.username,pw.value)){toast(t('Wrong password'),'err');pw.select();logAct('Failed password for: '+title);return}
+  const go2=async()=>{const lu=byId('users',ME.id)||ME;const okPw=(lu.pw&&lu.pw===pwHash(ME.username,pw.value))||(lu.pwLocal&&lu.pwLocal===pwHash(ME.username,pw.value));if(!okPw){toast(t('Wrong password'),'err');pw.select();logAct('Failed password for: '+title);return}
+    if(typeof srvLive==='function'&&srvLive()){try{await rpc('app_backup',{p_token:SRV.token,p_note:'Automatic backup before: '+title},60000)}catch(e){toast(t('Could not take a server backup — nothing was deleted.')+' '+srvMsg(e),'err');return}}
     let fn;try{fn=downloadExcelBackup(title)}catch(e){toast(t('Backup failed — nothing was deleted.'),'err');return}
     m.close();await new Promise(r=>setTimeout(r,700));
     if(await confirmBox(t('Excel backup downloaded')+': '+fn+'. '+t('Check that the file is saved, then continue.')+' '+warning,t('Yes, continue'))){action();}else toast(t('Cancelled — nothing was deleted.'))};

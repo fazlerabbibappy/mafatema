@@ -734,6 +734,50 @@ Fund Withdrawn|ফান্ড উত্তোলন
 Fund Invested|ফান্ড বিনিয়োগ
 Stock Business|স্টক ব্যবসা
 Choose|বাছাই
+Offline mode|অফলাইন মোড
+Sign in to sync|সিঙ্কের জন্য সাইন ইন
+Too many wrong passwords — account locked for 5 minutes|অনেকবার ভুল পাসওয়ার্ড — অ্যাকাউন্ট ৫ মিনিটের জন্য লক
+This user is disabled|এই ব্যবহারকারী নিষ্ক্রিয়
+Session expired — please sign in again|সেশনের মেয়াদ শেষ — আবার সাইন ইন করুন
+You do not have permission for this|এর অনুমতি আপনার নেই
+You do not have permission to delete this|এটি মোছার অনুমতি আপনার নেই
+Only an administrator can do this|শুধু অ্যাডমিন এটি করতে পারেন
+Username: use only English letters, numbers, dot, dash or underscore|ইউজারনেমে শুধু ইংরেজি অক্ষর, সংখ্যা, ডট, ড্যাশ বা আন্ডারস্কোর দিন
+At least one active administrator is required|অন্তত একজন সক্রিয় অ্যাডমিন থাকতে হবে
+You cannot delete your own user|নিজের ব্যবহারকারী মোছা যাবে না
+Username cannot be changed|ইউজারনেম পরিবর্তন করা যায় না
+it stays on the server|এটি সার্ভারে থেকে যাবে
+Updated with changes from another computer|অন্য কম্পিউটারের পরিবর্তন আপডেট হয়েছে
+Your user was removed or disabled.|আপনার ব্যবহারকারী মুছে বা নিষ্ক্রিয় করা হয়েছে।
+This computer’s data was uploaded to the server.|এই কম্পিউটারের তথ্য সার্ভারে আপলোড হয়েছে।
+This computer’s old data was saved to an Excel file before loading the server data.|সার্ভারের তথ্য আনার আগে এই কম্পিউটারের পুরোনো তথ্য এক্সেল ফাইলে সংরক্ষিত হয়েছে।
+Please change your password|অনুগ্রহ করে পাসওয়ার্ড পরিবর্তন করুন
+You are still using the default password. Anyone who knows it could open your business data. Change it now.|আপনি এখনো ডিফল্ট পাসওয়ার্ড ব্যবহার করছেন। যে কেউ এটি জানলে আপনার ব্যবসার তথ্য দেখতে পারবে। এখনই পরিবর্তন করুন।
+Later|পরে
+Server (Supabase)|সার্ভার (সুপাবেস)
+Logins and all business data are kept on your private Supabase server (project “ma-fatema”), one row per record, like the A.HAKIM project. Every computer and phone that signs in sees the same data. This computer also keeps a copy, so the software keeps working without internet and uploads later. The server takes a full backup automatically every night at 2 AM (last 60 kept).|লগইন ও ব্যবসার সব তথ্য আপনার নিজস্ব সুপাবেস সার্ভারে (প্রজেক্ট “ma-fatema”) প্রতিটি রেকর্ড আলাদা সারিতে রাখা হয়, ঠিক এ.হাকিম প্রজেক্টের মতো। যে কম্পিউটার বা ফোনে সাইন ইন করবেন সেখানেই একই তথ্য দেখা যাবে। এই কম্পিউটারেও একটি কপি থাকে, তাই ইন্টারনেট ছাড়াও সফটওয়্যার চলবে এবং পরে আপলোড হবে। প্রতি রাত ২টায় সার্ভার স্বয়ংক্রিয়ভাবে পূর্ণ ব্যাকআপ নেয় (শেষ ৬০টি রাখা হয়)।
+Signed in as|সাইন ইন করেছেন
+Records on this computer|এই কম্পিউটারে রেকর্ড
+Backup on server now|এখনই সার্ভারে ব্যাকআপ
+Server backup saved|সার্ভার ব্যাকআপ সংরক্ষিত
+Download everything again|সবকিছু আবার ডাউনলোড
+Reload all data from the server onto this computer? Unsent changes on this computer are sent first.|সার্ভার থেকে সব তথ্য এই কম্পিউটারে আবার আনবেন? এই কম্পিউটারের না-পাঠানো পরিবর্তন আগে পাঠানো হবে।
+Server Backups|সার্ভার ব্যাকআপ
+Records|রেকর্ড
+Restore this server backup? The data on every computer will go back to this point. A backup of the current server data is taken automatically first, and an Excel copy downloads here.|এই সার্ভার ব্যাকআপ পুনরুদ্ধার করবেন? সব কম্পিউটারের তথ্য এই সময়ে ফিরে যাবে। আগে বর্তমান সার্ভার তথ্যের ব্যাকআপ স্বয়ংক্রিয়ভাবে নেওয়া হবে এবং এখানে একটি এক্সেল কপি ডাউনলোড হবে।
+Server backup restored|সার্ভার ব্যাকআপ পুনরুদ্ধার হয়েছে
+No server backups yet.|এখনো কোনো সার্ভার ব্যাকআপ নেই।
+Sign out and sign in again with your username and password (internet needed) to connect this computer to the server.|এই কম্পিউটারকে সার্ভারে যুক্ত করতে সাইন আউট করে আবার ইউজারনেম ও পাসওয়ার্ড দিয়ে সাইন ইন করুন (ইন্টারনেট লাগবে)।
+The server is switched off on this computer.|এই কম্পিউটারে সার্ভার বন্ধ আছে।
+Sign in again|আবার সাইন ইন
+Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
+Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
+Signing in…|সাইন ইন হচ্ছে…
+No internet. This user can sign in offline only after signing in once on this computer with internet.|ইন্টারনেট নেই। ইন্টারনেট থাকা অবস্থায় এই কম্পিউটারে একবার সাইন ইন করার পরই অফলাইনে সাইন ইন করা যাবে।
+No internet — working offline. Data will sync when internet returns.|ইন্টারনেট নেই — অফলাইনে চলছে। ইন্টারনেট ফিরলে তথ্য সিঙ্ক হবে।
+Signs in with the MA-FATEMA server (internet). Without internet you can still sign in on a computer you used before.|এম.এ-ফাতেমা সার্ভারের মাধ্যমে সাইন ইন হয় (ইন্টারনেট)। ইন্টারনেট ছাড়াও আগে ব্যবহার করা কম্পিউটারে সাইন ইন করা যায়।
+Offline mode (server switched off on this computer).|অফলাইন মোড (এই কম্পিউটারে সার্ভার বন্ধ)।
+Could not take a server backup — nothing was deleted.|সার্ভার ব্যাকআপ নেওয়া যায়নি — কিছুই মোছা হয়নি।
 Cloud off|ক্লাউড বন্ধ
 Synced|সিঙ্ক হয়েছে
 Saving…|সংরক্ষণ হচ্ছে…

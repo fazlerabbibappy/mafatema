@@ -1,120 +1,141 @@
-/* ===== CLOUD SYNC (Supabase) — offline-first, data also kept in this browser ===== */
-const CLOUD_KEY='mfe_cloud_v1';
-const CLOUD_DEFAULT={url:'https://wbjjlrghbvzffcpzjmxm.supabase.co',key:'sb_publishable_YgKpfCp2D6n9WVNe3T5zRw_r-cqQNlo'};
-let CL=null,CSTATE='off',CMSG='',APPLYING=false,PUSHING=false,PT=null,PENDING_RENDER=false;
-function clLoad(){try{CL=JSON.parse(store.get(CLOUD_KEY)||'null')}catch(e){CL=null}CL=Object.assign({url:CLOUD_DEFAULT.url,key:CLOUD_DEFAULT.key,version:0},CL||{})}
-function clSave(){store.set(CLOUD_KEY,JSON.stringify(CL))}
-const clOn=()=>!!(CL&&CL.refresh&&CL.enabled!==false);
+/* ===== SUPABASE SERVER (A.HAKIM style): server login + one row per record + server backups =====
+   Data is kept in this browser too (works offline) and synced with Supabase within seconds. */
+const SRV_KEY='mfe_srv_v1';
+const SRV_DEFAULT={url:'https://wbjjlrghbvzffcpzjmxm.supabase.co',key:'sb_publishable_YgKpfCp2D6n9WVNe3T5zRw_r-cqQNlo'};
+const SYNC_COLLS=COLLS.filter(c=>c!=='users');
+const LOCAL_ONLY_SETTINGS=['lang','theme','bnFont','bnFontCustom','bnFontData','bnFontScale','lastBackup'];
+let SRV=null,CSTATE='off',CMSG='',APPLYING=false,PUSHING=false,PULLING=false,PT=null,PENDING_RENDER=false,CPOLL=null,LAST_USERS=0;
+function srvLoad(){try{SRV=JSON.parse(store.get(SRV_KEY)||'null')}catch(e){SRV=null}SRV=Object.assign({url:SRV_DEFAULT.url,key:SRV_DEFAULT.key,enabled:true,lastSeq:0,hashes:{}},SRV||{})}
+function srvSave(){store.set(SRV_KEY,JSON.stringify(SRV))}
+const srvOn=()=>!!(SRV&&SRV.enabled!==false&&SRV.url&&SRV.key);
+const srvLive=()=>!!(srvOn()&&SRV.token);
 function setCState(s,msg){CSTATE=s;CMSG=msg||'';const el=document.getElementById('cloudChip');if(el)paintChip(el)}
-function paintChip(el){const M={off:['☁','Cloud off','badge'],ok:['☁','Synced','badge ok'],sync:['⟳','Saving…','badge warn'],offline:['⚠','Offline — will sync','badge warn'],error:['⚠','Sync error','badge bad'],confirm:['✉','Confirm email','badge warn']};const m=M[CSTATE]||M.off;
-  el.className=m[2];el.textContent=m[0]+' '+t(m[1]);el.title=(CMSG||'')+(CL&&CL.lastSync?' • '+t('Last sync')+': '+new Date(CL.lastSync).toLocaleString():'')}
-function cloudChip(){const el=h('span',{id:'cloudChip',style:{cursor:'pointer',whiteSpace:'nowrap'},onclick:()=>go('settings/cloud')});paintChip(el);return el}
-async function clFetch(path,opt={},auth=true){
-  const hdr={apikey:CL.key,'Content-Type':'application/json',...(opt.headers||{})};
-  if(auth){await clEnsureToken();hdr.Authorization='Bearer '+CL.access}
-  const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),opt.timeout||30000);let r;
-  try{r=await fetch(CL.url.replace(/\/$/,'')+path,{method:opt.method||'GET',body:opt.body,headers:hdr,signal:ac.signal})}catch(e){const er=new Error(t('No internet connection'));er.offline=true;throw er}finally{clearTimeout(tm)}
-  if(r.status===401&&auth&&!opt._retry){await clRefresh();return clFetch(path,{...opt,_retry:1},auth)}
-  if(!r.ok){let m='';try{const j=await r.json();m=j.msg||j.message||j.error_description||j.error||JSON.stringify(j)}catch(e){m=r.statusText}const er=new Error(m||('HTTP '+r.status));er.status=r.status;throw er}
-  const tx=await r.text();return tx?JSON.parse(tx):null}
-function clSetSession(j,email){CL.access=j.access_token;CL.refresh=j.refresh_token;CL.exp=Date.now()+(num(j.expires_in)||3600)*1000;CL.uid=(j.user&&j.user.id)||CL.uid;CL.email=email||(j.user&&j.user.email)||CL.email;CL.enabled=true;clSave()}
-async function clRefresh(){if(!CL.refresh)throw new Error(t('Not signed in to cloud'));try{const j=await clFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:CL.refresh})},false);clSetSession(j,CL.email)}catch(e){if(e.status===400||e.status===401){CL.access=CL.refresh=null;clSave();setCState('error',t('Cloud sign-in expired — please sign in again'))}throw e}}
-async function clEnsureToken(){if(!CL.access||Date.now()>num(CL.exp)-60000)await clRefresh()}
-async function clSignIn(email,pw){const j=await clFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pw})},false);if(CL.uid&&j.user&&j.user.id!==CL.uid)CL.version=0;clSetSession(j,email);logAct('Cloud sign-in: '+email)}
-async function clSignUp(email,pw){const j=await clFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify({email,password:pw})},false);if(j&&j.access_token){clSetSession(j,email);return'signed'}CL.email=email;clSave();return'confirm'}
-async function clSignOut(){try{if(CL.access)await clFetch('/auth/v1/logout',{method:'POST'},true)}catch(e){}CL.access=CL.refresh=null;CL.enabled=false;clSave();setCState('off');logAct('Cloud sign-out')}
-const clStrip=d=>{const o={...d,settings:{...d.settings}};delete o.settings.bnFontData;return o};
-async function clRemoteMeta(){const r=await clFetch('/rest/v1/shop_data?select=version,updated_at,updated_by');return r&&r[0]||null}
-async function clRemoteData(){const r=await clFetch('/rest/v1/shop_data?select=data,version,updated_at,updated_by');return r&&r[0]||null}
-
-/* merge two copies record-by-record (newest edit wins, deletions respected) */
-const stampOf=r=>(r&&(r.editedAt||r.updatedAt||r.createdAt))||'';
-function mergeDB(a,b){
-  const out=JSON.parse(JSON.stringify(b));const tomb=new Set();
-  for(const x of[...(a.trash||[]),...(b.trash||[])])if(x&&x.rec&&x.rec.id&&x.coll!=='bulk')tomb.add(x.coll+':'+x.rec.id);
-  for(const c of COLLS){const A=a[c]||[],B=b[c]||[];
-    if(c==='log'||c==='history'||c==='trash'){const m=new Map();[...B,...A].forEach(r=>m.set(r.id,r));out[c]=[...m.values()].sort((x,y)=>String(y.t||y.at||'').localeCompare(String(x.t||x.at||'')));continue}
-    const m=new Map();B.forEach(r=>m.set(r.id,r));
-    for(const r of A){const o=m.get(r.id);if(!o||stampOf(r)>stampOf(o))m.set(r.id,r)}
-    const iA=new Set(A.map(r=>r.id)),iB=new Set(B.map(r=>r.id));out[c]=[...m.values()].filter(r=>!(tomb.has(c+':'+r.id)&&!(iA.has(r.id)&&iB.has(r.id))))}
-  out.salary={...(b.salary||{}),...(a.salary||{})};
-  if(String(a._ts||'')>String(b._ts||''))out.settings=a.settings;
-  out._ts=new Date().toISOString();return out}
-
-function cloudDirty(){if(APPLYING||!clOn())return;CL.dirty=true;clSave();clearTimeout(PT);PT=setTimeout(()=>clPush(),2500)}
+function paintChip(el){const M={off:['☁','Offline mode','badge'],ok:['☁','Synced','badge ok'],sync:['⟳','Saving…','badge warn'],offline:['⚠','Offline — will sync','badge warn'],error:['⚠','Sync error','badge bad'],signin:['🔑','Sign in to sync','badge warn']};const m=M[CSTATE]||M.off;
+  el.className=m[2];el.textContent=m[0]+' '+t(m[1]);el.title=(CMSG||'')+(SRV&&SRV.lastSync?' • '+t('Last sync')+': '+new Date(SRV.lastSync).toLocaleString():'')}
+function cloudChip(){const el=h('span',{id:'cloudChip',style:{cursor:'pointer',whiteSpace:'nowrap'},onclick:()=>{if(CSTATE==='signin')logout();else if(ME.role==='admin'||can('settings',3))go('settings/cloud');else srvSyncNow()}});paintChip(el);return el}
+const SRV_ERR={wrong_password:'Wrong username or password',locked:'Too many wrong passwords — account locked for 5 minutes',off:'This user is disabled',not_signed_in:'Session expired — please sign in again',no_permission_delete:'You do not have permission to delete this',no_permission:'You do not have permission for this',admins_only:'Only an administrator can do this',name_taken:'Username already exists',password_short:'Password must be at least 4 characters',bad_username:'Username: use only English letters, numbers, dot, dash or underscore',need_admin:'At least one active administrator is required',cannot_delete_self:'You cannot delete your own user',username_cannot_change:'Username cannot be changed',name_required:'Name and username are required'};
+const srvMsg=e=>{const s=String(e&&e.message||e);const k=Object.keys(SRV_ERR).find(k=>s.includes(k));return k?t(SRV_ERR[k]):s};
+async function rpc(fn,args,timeout){
+  const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),timeout||30000);let r;
+  try{r=await fetch(SRV.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SRV.key,'Content-Type':'application/json'},body:JSON.stringify(args||{}),signal:ac.signal})}
+  catch(e){const er=new Error(t('No internet connection'));er.offline=true;throw er}finally{clearTimeout(tm)}
+  const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
+  if(!r.ok){const er=new Error((j&&(j.message||j.hint||j.error))||('HTTP '+r.status));er.status=r.status;if(String(er.message).includes('not_signed_in'))er.session=true;throw er}
+  return j}
+/* stable fingerprint: same record → same value whatever the key order */
+function stable(o){if(o===null||typeof o!=='object')return JSON.stringify(o);if(Array.isArray(o))return'['+o.map(stable).join(',')+']';return'{'+Object.keys(o).sort().filter(k=>o[k]!==undefined).map(k=>JSON.stringify(k)+':'+stable(o[k])).join(',')+'}'}
+const fp=o=>hash(stable(o));
+function settingsDoc(){const s=JSON.parse(JSON.stringify(DB.settings));LOCAL_ONLY_SETTINGS.forEach(k=>delete s[k]);return s}
+function localDocs(){const out=[];for(const c of SYNC_COLLS)for(const r of DB[c]||[])if(r&&r.id)out.push([c,String(r.id),r]);out.push(['meta','settings',settingsDoc()]);for(const m in DB.salary||{})out.push(['salary',m,DB.salary[m]]);return out}
+function applyDoc(c,i,d,deleted){
+  if(c==='meta'){if(deleted)return;const keep={};LOCAL_ONLY_SETTINGS.forEach(k=>{if(DB.settings[k]!==undefined)keep[k]=DB.settings[k]});DB.settings=deepMerge(seed().settings,{...d,...keep});return}
+  if(c==='salary'){if(deleted)delete DB.salary[i];else DB.salary[i]=d;return}
+  if(!Array.isArray(DB[c]))return;const k=DB[c].findIndex(x=>x&&String(x.id)===i);
+  if(deleted){if(k>=0)DB[c].splice(k,1);return}
+  if(k>=0)DB[c][k]=d;else if(c==='log'||c==='history'||c==='trash')DB[c].unshift(d);else DB[c].push(d)}
+function localRec(c,i){if(c==='meta')return settingsDoc();if(c==='salary')return DB.salary[i];return(DB[c]||[]).find(x=>x&&String(x.id)===i)}
+const stampOf=r=>(r&&(r.editedAt||r.updatedAt||r.createdAt||r.t||r.at))||'';
 function busyUI(){return !!(document.querySelector('.ov')||/^voucher\//.test(CUR)||(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('input,textarea,select')&&document.activeElement.closest('.page')))}
-function applyRemote(d,why){APPLYING=true;try{const font=DB&&DB.settings&&DB.settings.bnFontData;DB=d;migrate();if(font)DB.settings.bnFontData=font;store.set(KEY,JSON.stringify(DB))}finally{APPLYING=false}
-  if(ME){const u=byId('users',ME.id);if(!u||u.active===false){toast(t('Your user was removed or disabled on another computer.'),'err');logout();return}ME=u}
-  if(!ME)return;if(busyUI()){PENDING_RENDER=true;toast('☁ '+t('New data arrived from another computer. The screen will refresh when you finish this entry.'))}else{renderApp();if(why)toast('☁ '+why)}}
+function rawStore(){store.set(KEY,JSON.stringify(DB))}
+function afterRemote(msg){if(!ME)return;const u=byId('users',ME.id);if(u)ME={...ME,...u};if(busyUI()){PENDING_RENDER=true;toast('☁ '+t('New data arrived from another computer. The screen will refresh when you finish this entry.'))}else{renderApp();if(msg)toast('☁ '+msg)}}
 addEventListener('hashchange',()=>{if(PENDING_RENDER){PENDING_RENDER=false;setTimeout(()=>{if(!busyUI())renderApp();else PENDING_RENDER=true},50)}});
-async function clPush(tries=0){
-  if(!clOn())return;if(PUSHING){clearTimeout(PT);PT=setTimeout(()=>clPush(),1500);return}
-  PUSHING=true;setCState('sync');
-  try{const v=await clFetch('/rest/v1/rpc/save_shop_data',{method:'POST',body:JSON.stringify({p_data:clStrip(DB),p_version:num(CL.version),p_by:ME?ME.username:'-'}),timeout:60000});
-    if(num(v)===-1){PUSHING=false;if(tries>3)throw new Error(t('Too many changes at the same time — try Sync now'));await clPull(true);return clPush(tries+1)}
-    CL.version=num(v);CL.dirty=false;CL.lastSync=new Date().toISOString();clSave();setCState('ok');clDailyBackup().catch(()=>{})}
-  catch(e){setCState(e.offline?'offline':'error',e.message)}finally{PUSHING=false}}
-async function clPull(force){
-  if(!clOn())return false;
-  try{const meta=await clRemoteMeta();
-    if(!meta){CL.version=0;clSave();if(!PUSHING)await clPush();return false}
-    if(!force&&num(meta.version)<=num(CL.version)){if(CL.dirty&&!PUSHING)await clPush();else setCState('ok');return false}
-    const r=await clRemoteData();if(!r)return false;
-    const merged=CL.dirty?mergeDB(DB,r.data):r.data;CL.version=num(r.version);CL.lastSync=new Date().toISOString();clSave();
-    applyRemote(merged,CL.dirty?null:t('Updated with changes from')+' '+(r.updated_by||t('another computer')));
-    if(CL.dirty&&!PUSHING)await clPush();else setCState('ok');return true}
-  catch(e){setCState(e.offline?'offline':'error',e.message);return false}}
-async function clDailyBackup(force,note){if(!clOn())return;const d=today();if(!force&&CL.lastBackupDay===d)return;
-  await clFetch('/rest/v1/shop_backups',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({note:note||'Automatic daily backup',version:num(CL.version),data:clStrip(DB)}),timeout:60000});
-  CL.lastBackupDay=d;clSave();
-  try{const old=await clFetch('/rest/v1/shop_backups?select=id&order=created_at.desc&offset=60');if(old&&old.length)await clFetch('/rest/v1/shop_backups?id=in.('+old.map(x=>x.id).join(',')+')',{method:'DELETE'})}catch(e){}}
-/* first connection of this computer */
-async function clFirstConnect(){
-  const meta=await clRemoteMeta();
-  if(!meta){CL.version=0;clSave();await clPush();toast('☁ '+t('This computer’s data was uploaded to the cloud.'));return}
-  if(num(CL.version)>0){await clPull(true);return}
-  const choice=await new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;m.close();res(v)};
-    const m=modal('☁ '+t('Cloud already has data'),h('div',null,h('p',null,t('The cloud already has business data, last saved by')+' '+(meta.updated_by||'-')+' • '+new Date(meta.updated_at).toLocaleString()+'.'),h('p',{class:'hint'},t('Choose what to do with the data on THIS computer. An Excel backup of this computer’s data is downloaded first, to be safe.'))),
-      [btn(t('Merge both'),()=>fin('merge')),btn(t('Upload this computer (replace cloud)'),()=>fin('upload'),'danger'),btn('⬇ '+t('Use cloud data (recommended)'),()=>fin('cloud'),'pri',{'data-submit':1})],{onClose:()=>fin(null)})});
-  if(!choice){toast(t('Cloud sync paused until you choose.'),'err');return}
-  try{downloadExcelBackup('before first cloud sync')}catch(e){}
-  const r=await clRemoteData();
-  if(choice==='cloud'){CL.version=num(r.version);CL.dirty=false;clSave();applyRemote(r.data,t('Cloud data loaded on this computer'));setCState('ok')}
-  else if(choice==='merge'){CL.version=num(r.version);clSave();applyRemote(mergeDB(DB,r.data),t('Data merged'));CL.dirty=true;clSave();await clPush()}
-  else{CL.version=num(r.version);clSave();CL.dirty=true;clSave();await clPush();toast('☁ '+t('Cloud replaced with this computer’s data'))}
-  logAct('Cloud first connect: '+choice)}
-let CPOLL=null;
-function clStart(){clLoad();if(!clOn()){setCState(CL&&CL.email&&!CL.refresh?'off':'off');return}
-  setCState('sync');clPull().then(()=>{});clearInterval(CPOLL);CPOLL=setInterval(()=>{if(document.visibilityState==='visible')clPull()},30000);
-  addEventListener('online',()=>clPull());addEventListener('focus',()=>clPull())}
-/* hook into local save */
-{const _s=save;save=function(){if(DB&&!APPLYING)DB._ts=new Date().toISOString();_s();cloudDirty()}}
 
-/* ===== SETTINGS → CLOUD ===== */
+/* ---------- PUSH: send only the records that changed ---------- */
+function srvDirty(){if(APPLYING||!srvLive())return;clearTimeout(PT);PT=setTimeout(()=>srvPush(),2000)}
+async function srvPush(){
+  if(!srvLive())return;if(PUSHING||PULLING){clearTimeout(PT);PT=setTimeout(()=>srvPush(),1500);return}
+  const cur={},changed=[];
+  for(const [c,i,d] of localDocs()){const k=c+'|'+i;const f=fp(d);cur[k]=f;if(SRV.hashes[k]!==f)changed.push({c,i,d,k,f})}
+  const dels=[];for(const k of Object.keys(SRV.hashes)){if(k in cur)continue;const p=k.indexOf('|');const c=k.slice(0,p);if(c==='log'||c==='history'){delete SRV.hashes[k];continue}dels.push({c,i:k.slice(p+1),k})}
+  if(!changed.length&&!dels.length){if(CSTATE==='sync'||CSTATE==='error')setCState('ok');return}
+  PUSHING=true;setCState('sync');
+  try{let size=0,batch=[];
+    const send=async(dl)=>{if(!batch.length&&!(dl&&dl.length))return;
+      try{await rpc('doc_save',{p_token:SRV.token,p_docs:batch.map(x=>({c:x.c,i:x.i,d:x.d})),p_dels:(dl||[]).map(x=>({c:x.c,i:x.i}))},90000)}
+      catch(e){if(dl&&dl.length&&String(e.message).includes('no_permission_delete')){toast(t('You do not have permission to delete this')+' — '+t('it stays on the server'),'err');
+          if(batch.length)await rpc('doc_save',{p_token:SRV.token,p_docs:batch.map(x=>({c:x.c,i:x.i,d:x.d})),p_dels:[]},90000);dl.forEach(x=>delete SRV.hashes[x.k]);SRV.lastSeq=0;dl=[]}else throw e}
+      batch.forEach(x=>SRV.hashes[x.k]=x.f);(dl||[]).forEach(x=>delete SRV.hashes[x.k]);srvSave();batch=[];size=0};
+    for(const x of changed){batch.push(x);size+=JSON.stringify(x.d).length;if(size>700000||batch.length>=400)await send()}
+    await send(dels);
+    SRV.lastSync=new Date().toISOString();srvSave();setCState('ok')}
+  catch(e){if(e.session)srvSessionLost();else setCState(e.offline?'offline':'error',srvMsg(e))}
+  finally{PUSHING=false}}
+/* ---------- PULL: everything that changed since last time ---------- */
+async function srvPull(){
+  if(!srvLive()||PULLING)return false;PULLING=true;let changed=false;
+  try{for(let loop=0;loop<300;loop++){
+      const r=await rpc('doc_changes',{p_token:SRV.token,p_since:num(SRV.lastSeq),p_limit:3000},90000);const rows=(r&&r.rows)||[];
+      if(rows.length){APPLYING=true;try{for(const x of rows){const k=x.c+'|'+x.i;
+          if(x.x){if(localRec(x.c,x.i)!==undefined&&x.c!=='meta'){applyDoc(x.c,x.i,null,true);changed=true}delete SRV.hashes[k];continue}
+          const loc=localRec(x.c,x.i);const fr=fp(x.d);
+          if(loc!==undefined){const fl=fp(loc);if(fl===fr){SRV.hashes[k]=fr;continue}
+            if(SRV.hashes[k]!==fl&&stampOf(loc)>stampOf(x.d)){SRV.hashes[k]=fr;continue}}   // my newer unsent edit wins; it is sent next
+          applyDoc(x.c,x.i,x.d,false);SRV.hashes[k]=fr;changed=true}}finally{APPLYING=false}rawStore()}
+      SRV.lastSeq=Math.max(num(SRV.lastSeq),num(r&&r.max));srvSave();if(!r||!r.more)break}
+    if(Date.now()-LAST_USERS>120000)await srvRefreshUsers();
+    SRV.lastSync=new Date().toISOString();srvSave();if(!PUSHING&&CSTATE!=='signin')setCState('ok');
+    if(changed)afterRemote(t('Updated with changes from another computer'));
+    return changed}
+  catch(e){if(e.session)srvSessionLost();else setCState(e.offline?'offline':'error',srvMsg(e));return false}
+  finally{PULLING=false}}
+async function srvSyncNow(){await srvPull();await srvPush()}
+async function srvRefreshUsers(){const list=await rpc('app_users_list',{p_token:SRV.token});LAST_USERS=Date.now();mergeServerUsers(list);
+  if(ME){const u=byId('users',ME.id);if(!u||u.active===false){toast(t('Your user was removed or disabled.'),'err');logout();return}ME={...ME,...u}}}
+function mergeServerUsers(list){if(!Array.isArray(list)||!list.length)return;const old={};(DB.users||[]).forEach(u=>old[u.username]=u);
+  APPLYING=true;try{DB.users=list.map(u=>({id:u.username,username:u.username,name:u.name,role:u.role,perms:u.perms||{},active:u.active!==false,mustChange:!!u.mustChange,server:true,pwLocal:(old[u.username]||{}).pwLocal||''}));rawStore()}finally{APPLYING=false}}
+function srvSessionLost(){if(SRV){SRV.token=null;srvSave()}setCState('signin',t('Session expired — please sign in again'));if(ME){toast(t('Session expired — please sign in again'),'err');ME=null;try{sessionStorage.removeItem('mfe_user')}catch(e){}clearInterval(CPOLL);location.hash='';renderApp()}}
+function srvStartLoop(){clearInterval(CPOLL);CPOLL=setInterval(()=>{if(document.visibilityState==='visible'&&srvLive())srvSyncNow()},20000)}
+addEventListener('online',()=>{if(srvLive())srvSyncNow()});addEventListener('focus',()=>{if(srvLive())srvPull()});
+
+/* ---------- FIRST SYNC ON THIS COMPUTER ---------- */
+async function srvFirstSync(){
+  const r=await rpc('doc_changes',{p_token:SRV.token,p_since:0,p_limit:50},60000);const serverHasData=((r&&r.rows)||[]).some(x=>x.c!=='log');
+  if(!serverHasData){SRV.lastSeq=0;SRV.hashes={};srvSave();await srvPush();await srvPull();logAct('Uploaded this computer’s data to the server (first device)');toast('☁ '+t('This computer’s data was uploaded to the server.'));return}
+  const hasLocalWork=['vouchers','payments','expenses','adjustments','transfers','loanPays','sideTxns','commAdj'].some(c=>(DB[c]||[]).length);
+  if(hasLocalWork){try{downloadExcelBackup('before loading server data')}catch(e){}toast(t('This computer’s old data was saved to an Excel file before loading the server data.'))}
+  APPLYING=true;try{SYNC_COLLS.forEach(c=>DB[c]=[]);DB.salary={}}finally{APPLYING=false}
+  SRV.lastSeq=0;SRV.hashes={};srvSave();setCState('sync');await srvPull();rawStore();if(ME){const u=byId('users',ME.id);if(u)ME={...ME,...u}}renderApp()}
+
+/* ---------- LOGIN / LOGOUT ---------- */
+async function srvLogin(username,pw){
+  srvLoad();if(!srvOn())return{mode:'local'};
+  let res;try{res=await rpc('app_login',{p_uid:username,p_pw:pw},20000)}catch(e){if(e.offline)return{mode:'offline'};return{error:srvMsg(e)}}
+  if(!res||!res.ok)return{error:t(SRV_ERR[res&&res.error]||'Wrong username or password')};
+  const prev=SRV.user&&SRV.user.username;SRV.token=res.token;SRV.user=res.user;srvSave();
+  try{mergeServerUsers(await rpc('app_users_list',{p_token:SRV.token}));LAST_USERS=Date.now()}catch(e){mergeServerUsers([res.user])}
+  const u=byId('users',res.user.username);if(u){u.pwLocal=pwHash(u.username,pw);rawStore()}
+  return{mode:'server',user:u||{...res.user,id:res.user.username},first:!num(SRV.lastSeq)&&!Object.keys(SRV.hashes||{}).length}}
+async function srvAfterLogin(first){setCState('sync');try{if(first)await srvFirstSync();else await srvSyncNow()}catch(e){setCState(e.offline?'offline':'error',srvMsg(e))}srvStartLoop();
+  if(ME&&ME.mustChange)setTimeout(()=>{if(document.querySelector('.ov'))return;const m=modal('🔑 '+t('Please change your password'),h('p',null,t('You are still using the default password. Anyone who knows it could open your business data. Change it now.')),[btn(t('Later'),()=>m.close(),'ghost'),btn(t('Change My Password'),()=>{m.close();changePw()},'pri',{'data-submit':1})])},900)}
+async function srvLogout(){const tk=SRV&&SRV.token;clearInterval(CPOLL);if(tk){try{await srvPush()}catch(e){}try{await rpc('app_logout',{p_token:tk},8000)}catch(e){}}if(SRV){SRV.token=null;srvSave()}setCState('off')}
+function srvBoot(){srvLoad();if(!srvOn()){setCState('off');return}if(SRV.token){setCState('sync');srvSyncNow();srvStartLoop()}else setCState(ME?'signin':'off')}
+/* server-aware user management */
+async function srvUserSave(p){const u=await rpc('app_user_save',{p_token:SRV.token,p});await srvRefreshUsers();return u}
+async function srvUserDelete(id){await rpc('app_user_delete',{p_token:SRV.token,p_id:id});await srvRefreshUsers()}
+async function srvChangePw(o,n){await rpc('app_change_pw',{p_token:SRV.token,p_old:o,p_new:n});const u=byId('users',ME.id);if(u){u.pwLocal=pwHash(u.username,n);u.mustChange=false;rawStore()}ME={...ME,mustChange:false}}
+
+/* hook every local save */
+{const _s=save;save=function(){_s();srvDirty()}}
+
+/* ---------- SETTINGS → SERVER ---------- */
 SET.cloud=box=>{
-  clLoad();const on=clOn();
-  const st=h('div',{class:'kpis',style:{gridTemplateColumns:'repeat(auto-fill,minmax(190px,1fr))'}});
+  srvLoad();const live=srvLive();
   const kp=(l,v,c)=>h('div',{class:'kpi noic '+c},h('small',null,t(l)),h('b',{style:{fontSize:'15px',whiteSpace:'normal'}},v));
-  st.append(kp('Status',on?(CSTATE==='ok'?'✅ '+t('Connected & synced'):CSTATE==='offline'?'⚠ '+t('Offline — will sync'):CSTATE==='error'?'⚠ '+(CMSG||t('Sync error')):'⟳ '+t('Connecting…')):'○ '+t('Not connected'),on?'c1':'c3'),kp('Cloud account',CL.email||'—','c4'),kp('Last sync',CL.lastSync?new Date(CL.lastSync).toLocaleString():'—','c2'),kp('Cloud version',dg(num(CL.version)),'c4'));
-  box.append(h('div',{class:'card'},h('h3',null,'☁ '+t('Cloud Sync (Supabase)')),h('p',{class:'hint'},t('Keep the same data on every computer and phone. Every change is saved on this computer first and uploaded to your private Supabase database within a few seconds. Without internet the software keeps working and uploads later. A cloud backup copy is also kept automatically every day (last 60 days).')),st));
-  if(!on){
-    const em=h('input',{class:'inp',type:'email',value:CL.email||'',autocomplete:'username',placeholder:'shop@example.com'}),pw=h('input',{class:'inp',type:'password',autocomplete:'current-password'});
-    const L=(l,e)=>h('label',{class:'fld'},h('span',null,t(l)),e);
-    const busy=async(b,fn)=>{b.disabled=true;const o=b.textContent;b.textContent='⟳ '+o;try{await fn()}catch(e){toast((e.offline?'⚠ ':'')+e.message,'err')}finally{b.disabled=false;b.textContent=o}};
-    const bIn=btn('🔑 '+t('Sign in to cloud'),()=>busy(bIn,async()=>{if(!em.value||!pw.value){toast(t('Enter email and password'),'err');return}await clSignIn(em.value.trim(),pw.value);setCState('sync');await clFirstConnect();clStart();route()}),'pri',{'data-submit':1});
-    const bUp=btn('✨ '+t('Create cloud account'),()=>busy(bUp,async()=>{if(!em.value||pw.value.length<6){toast(t('Enter a real email and a password of at least 6 characters'),'err');return}const r=await clSignUp(em.value.trim(),pw.value);if(r==='signed'){setCState('sync');await clFirstConnect();clStart();route()}else{setCState('confirm');modal('✉ '+t('Confirm your email'),h('p',null,t('A confirmation email was sent to')+' '+em.value+'. '+t('Open it, click the link, then come back and press "Sign in to cloud".')),[]);}}));
-    box.append(h('div',{class:'card'},h('h3',null,t('Connect this computer')),h('p',{class:'hint'},t('Use ONE cloud account (email + password) for the whole shop. Sign in with the same account on every computer and phone. This is separate from the software users (user1, user2 …).')),
-      h('div',{class:'fgrid'},L('Cloud email',em),L('Cloud password',pw)),h('div',{class:'pa',style:{marginTop:'12px'}},bIn,bUp)));
-  }else{
-    const sync=btn('🔄 '+t('Sync now'),async()=>{sync.disabled=true;await clPull(true);if(CL.dirty)await clPush();sync.disabled=false;toast('☁ '+t('Synced'));route()},'pri');
-    const bk=btn('💾 '+t('Backup to cloud now'),async()=>{try{await clDailyBackup(true,'Manual backup by '+ME.username);toast('☁ '+t('Cloud backup saved'));route()}catch(e){toast(e.message,'err')}});
-    const out=btn('🚪 '+t('Disconnect this computer'),async()=>{if(await confirmBox(t('Stop syncing on this computer? Data stays here and in the cloud.'))){await clSignOut();route()}},'ghost');
-    box.append(h('div',{class:'card'},h('div',{class:'pa'},sync,bk,out)));
-    const list=h('div');box.append(h('div',{class:'card'},h('h3',null,'🗄 '+t('Cloud Backups')),list));
-    (async()=>{try{const rows=await clFetch('/rest/v1/shop_backups?select=id,created_at,note,version&order=created_at.desc&limit=60');list.innerHTML='';
-      list.append(tbl([{l:'Time',v:r=>new Date(r.created_at).toLocaleString()},{l:'Note',k:'note'},{l:'Version',k:'version',t:'num'},{l:'Actions',f:r=>ME.role==='admin'?btn('♻ '+t('Restore'),async()=>{if(!await confirmBox(t('Restore this cloud backup? Current data on all computers will be replaced. An Excel backup of the current data downloads first.'),t('Restore')))return;try{downloadExcelBackup('before cloud restore')}catch(e){}const d=await clFetch('/rest/v1/shop_backups?select=data&id=eq.'+r.id);if(!d||!d[0])return;applyRemote(d[0].data,t('Cloud backup restored'));logAct('Restored cloud backup '+new Date(r.created_at).toLocaleString());CL.dirty=true;clSave();await clPush()},'sm'):''}],rows||[],{foot:false,empty:t('No cloud backups yet.')}))}catch(e){list.textContent='⚠ '+e.message}})();
-  }
-  const url=h('input',{class:'inp',value:CL.url}),key=h('input',{class:'inp',value:CL.key});
-  box.append(h('details',{class:'card'},h('summary',{style:{cursor:'pointer'}},t('Advanced: Supabase project')),h('div',{class:'fgrid',style:{marginTop:'10px'}},h('label',{class:'fld'},h('span',null,'Project URL'),url),h('label',{class:'fld'},h('span',null,'Publishable key'),key)),
-    h('div',{class:'pa',style:{marginTop:'8px'}},btn(t('Save'),()=>{CL.url=url.value.trim();CL.key=key.value.trim();CL.version=0;clSave();toast(t('Saved'))},'sm'),btn(t('Reset to default'),()=>{CL.url=CLOUD_DEFAULT.url;CL.key=CLOUD_DEFAULT.key;clSave();route()},'sm ghost'))));
+  box.append(h('div',{class:'card'},h('h3',null,'☁ '+t('Server (Supabase)')),
+    h('p',{class:'hint'},t('Logins and all business data are kept on your private Supabase server (project “ma-fatema”), one row per record, like the A.HAKIM project. Every computer and phone that signs in sees the same data. This computer also keeps a copy, so the software keeps working without internet and uploads later. The server takes a full backup automatically every night at 2 AM (last 60 kept).')),
+    h('div',{class:'kpis',style:{gridTemplateColumns:'repeat(auto-fill,minmax(190px,1fr))'}},
+      kp('Status',live?(CSTATE==='ok'?'✅ '+t('Connected & synced'):CSTATE==='offline'?'⚠ '+t('Offline — will sync'):CSTATE==='error'?'⚠ '+(CMSG||t('Sync error')):'⟳ '+t('Connecting…')):srvOn()?'🔑 '+t('Sign in to sync'):'○ '+t('Offline mode'),live?'c1':'c3'),
+      kp('Signed in as',(SRV.user&&SRV.user.username)||'—','c4'),kp('Last sync',SRV.lastSync?new Date(SRV.lastSync).toLocaleString():'—','c2'),kp('Records on this computer',dg(Object.keys(SRV.hashes||{}).length),'c4'))));
+  if(live){
+    const b1=btn('🔄 '+t('Sync now'),async()=>{b1.disabled=true;await srvSyncNow();b1.disabled=false;toast('☁ '+t('Synced'));route()},'pri');
+    const b2=btn('💾 '+t('Backup on server now'),async()=>{try{await rpc('app_backup',{p_token:SRV.token,p_note:'Manual backup by '+ME.username},60000);toast('☁ '+t('Server backup saved'));route()}catch(e){toast(srvMsg(e),'err')}});
+    const b3=btn('⬇ '+t('Download everything again'),async()=>{if(!await confirmBox(t('Reload all data from the server onto this computer? Unsent changes on this computer are sent first.')))return;await srvPush();APPLYING=true;try{SYNC_COLLS.forEach(c=>DB[c]=[]);DB.salary={}}finally{APPLYING=false}SRV.lastSeq=0;SRV.hashes={};srvSave();await srvPull();rawStore();renderApp();toast('☁ '+t('Done'))});
+    box.append(h('div',{class:'card'},h('div',{class:'pa'},b1,b2,b3)));
+    const list=h('div');box.append(h('div',{class:'card'},h('h3',null,'🗄 '+t('Server Backups')),list));
+    (async()=>{try{const rows=await rpc('app_backups',{p_token:SRV.token});list.innerHTML='';
+      list.append(tbl([{l:'Time',v:r=>new Date(r.at).toLocaleString()},{l:'Note',k:'note'},{l:'By',k:'by'},{l:'Records',k:'docs',t:'num'},{l:'Actions',f:r=>ME.role==='admin'?btn('♻ '+t('Restore'),async()=>{if(!await confirmBox(t('Restore this server backup? The data on every computer will go back to this point. A backup of the current server data is taken automatically first, and an Excel copy downloads here.'),t('Restore')))return;try{downloadExcelBackup('before server restore')}catch(e){}try{await srvPush();await rpc('app_restore',{p_token:SRV.token,p_run:r.id},120000);await srvPull();logAct('Restored server backup '+new Date(r.at).toLocaleString());toast('☁ '+t('Server backup restored'));route()}catch(e){toast(srvMsg(e),'err')}},'sm'):''}],rows||[],{foot:false,empty:t('No server backups yet.')}))}catch(e){list.textContent='⚠ '+srvMsg(e)}})();
+  }else box.append(h('div',{class:'card'},h('p',null,srvOn()?t('Sign out and sign in again with your username and password (internet needed) to connect this computer to the server.'):t('The server is switched off on this computer.')),srvOn()?btn('🔑 '+t('Sign in again'),()=>logout(),'pri'):null));
+  const url=h('input',{class:'inp',value:SRV.url}),key=h('input',{class:'inp',value:SRV.key}),en=h('input',{type:'checkbox'});en.checked=SRV.enabled!==false;
+  box.append(h('details',{class:'card'},h('summary',{style:{cursor:'pointer'}},t('Advanced: Supabase project')),h('div',{class:'fgrid',style:{marginTop:'10px'}},h('label',{class:'fld'},h('span',null,'Project URL'),url),h('label',{class:'fld'},h('span',null,'Publishable key'),key),h('label',{class:'fld chk'},en,h('span',null,t('Use the server on this computer')))),
+    h('div',{class:'pa',style:{marginTop:'8px'}},btn(t('Save'),async()=>{const ch=SRV.url!==url.value.trim();SRV.url=url.value.trim();SRV.key=key.value.trim();SRV.enabled=en.checked;if(ch){SRV.lastSeq=0;SRV.hashes={};SRV.token=null}srvSave();toast(t('Saved'));if(ch||!en.checked)logout();else route()},'sm'),btn(t('Reset to default'),()=>{SRV.url=SRV_DEFAULT.url;SRV.key=SRV_DEFAULT.key;srvSave();route()},'sm ghost'))));
 };

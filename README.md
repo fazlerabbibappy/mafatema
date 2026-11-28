@@ -28,15 +28,17 @@ Business software for **M/S MA-FATEMA ENTERPRISE** (মেসার্স মা
 - Clearing data or a factory reset needs the password and takes an automatic Excel backup first
 - Enter key moves to the next field, and every selection box is type-to-search
 
-## Cloud sync (Supabase)
-- **Settings → Cloud Sync**: create or sign in to ONE cloud account for the shop, then sign in with it on every computer and phone.
-- Every change is saved locally first and uploaded within seconds. The software keeps working offline and uploads later. Changes made on two computers at once are merged record by record: the newest edit wins and deletions are respected.
-- A daily cloud backup is kept for the last 60 days and can be restored from the same page.
-- Database: Supabase project `ma-fatema`. The schema is in `supabase/migrations/`, and Row Level Security means each cloud account can only read and write its own data.
+## Live server (Supabase), like the A.HAKIM project
+- **Sign in with your software username and password.** Logins are checked by the Supabase server (project `ma-fatema`). There is no separate cloud account.
+- Every record (invoice, payment, product, party…) is stored as its own row in `app_docs`. Every computer and phone that signs in sees the same data within seconds.
+- Each computer keeps a copy, so the software works offline and uploads later. A computer you've used before can also sign in offline.
+- Users and permissions are managed on the server. Accounts lock for 5 minutes after 8 wrong passwords. Deleting needs Full access, and the audit log can never be deleted.
+- The server takes a full backup every night at 2 AM (the last 60 are kept), and can take one manually. An admin can restore from **Settings → Cloud Sync**.
+- The database schema is in `supabase/migrations/`. The tables are locked, and all access goes through checked RPC functions that need a session token.
 
 ## For developers
 - `src/` contains the source parts. Rebuild the single file with `sh src/build.sh`.
 - `tests/full_test.py` is an end-to-end browser test (Playwright + Chrome) covering 84 checks.
-- `tests/cloud_test.py` tests multi-device sync against a mocked Supabase API (32 checks).
+- `tests/server_test.py` tests the server login and multi-device sync against a mock of the Supabase functions (33 checks).
 
 © M/S MA-FATEMA ENTERPRISE. Software by FRB.
