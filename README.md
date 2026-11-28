@@ -3,7 +3,7 @@
 <img src="logo.svg" width="110" align="right" alt="logo">
 
 Business software for **M/S MA-FATEMA ENTERPRISE** (মেসার্স মা-ফাতেমা এন্টারপ্রাইজ), dealer of rod, cement and all kinds of construction materials.
-**Proprietor:** Abdul Gani (Shahin) · **Software by:** Fazle Rabbi Bappy
+**Proprietor:** Abdul Gani (Shahin) · **Software by:** FRB
 
 ## How to use
 1. Download **`MA-FATEMA-DMS.html`** and open it in Google Chrome or Microsoft Edge. It works offline.
@@ -32,4 +32,4 @@ Business software for **M/S MA-FATEMA ENTERPRISE** (মেসার্স মা
 - `src/` contains the source parts. Rebuild the single file with `sh src/build.sh`.
 - `tests/full_test.py` is an end-to-end browser test (Playwright + Chrome) covering 84 checks.
 
-© M/S MA-FATEMA ENTERPRISE. Software by Fazle Rabbi Bappy.
+© M/S MA-FATEMA ENTERPRISE. Software by FRB.

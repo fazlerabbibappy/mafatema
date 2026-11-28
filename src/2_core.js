@@ -1,7 +1,7 @@
 'use strict';
 /* =========================================================
    MA-FATEMA ENTERPRISE — Distribution Management System
-   Software by Fazle Rabbi Bappy
+   Software by FRB
    ========================================================= */
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -26,7 +26,7 @@ function seed(){
   const S={ver:1,
   settings:{bizName:'M/S MA-FATEMA ENTERPRISE',bizNameBn:'মেসার্স মা-ফাতেমা এন্টারপ্রাইজ',proprietor:'Abdul Gani (Shahin)',proprietorBn:'আব্দুল গনি (শাহীন)',
     tagline:'Dealer of Rod, Cement & All Kinds of Construction Materials',taglineBn:'রড, সিমেন্ট ও সকল প্রকার নির্মাণ সামগ্রীর পরিবেশক',
-    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,autoPrintPopup:true,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'Fazle Rabbi Bappy',
+    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,autoPrintPopup:true,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
     prefix:{sale:'INV-',purchase:'PUR-',sret:'SR-',pret:'PR-',pay:'MR-'},
     receipt:{lang:'',paper:'A5',titleR:'MONEY RECEIPT',titleRBn:'মানি রসিদ',titleP:'PAYMENT VOUCHER',titlePBn:'পেমেন্ট ভাউচার',showLogo:true,showTagline:true,showProprietor:true,showAddress:true,showPhone:true,showPrev:true,showAfter:true,showWords:true,showMethod:true,showNote:true,
       showSeal:true,sealText:'RECEIVED',sealTextBn:'গৃহীত',sealTextP:'PAID',sealTextPBn:'পরিশোধিত',showSign:true,sign1R:'Payer Signature',sign1RBn:'প্রদানকারীর স্বাক্ষর',sign1P:'Receiver Signature',sign1PBn:'গ্রহীতার স্বাক্ষর',sign2:'Authorized Signature',sign2Bn:'কর্তৃপক্ষের স্বাক্ষর',
@@ -68,7 +68,7 @@ function seed(){
 }
 function autoName(p,S=DB){const f=(c,id)=>(S[c].find(x=>x.id===id)||{}).name||'';const cat=f('categories',p.catId).replace(/\s*\(.*\)/,'');const g=Object.values(p.attrs||{}).filter(Boolean)[0]||'';const br=f('brands',p.brandId)==='Local'?'':f('brands',p.brandId);const cw=cat.split(/[\s\/]+/)[0].toLowerCase();return [br,br.toLowerCase().includes(cw)?'':cat,g,f('sizes',p.sizeId)].filter(Boolean).join(' ')}
 function deepMerge(base,over){for(const k in over){const o=over[k];if(o&&typeof o==='object'&&!Array.isArray(o)&&base[k]&&typeof base[k]==='object'&&!Array.isArray(base[k]))base[k]=deepMerge(base[k],o);else base[k]=o}return base}
-function migrate(){COLLS.forEach(c=>{if(!Array.isArray(DB[c]))DB[c]=[]});if(!DB.salary||typeof DB.salary!=='object')DB.salary={};DB.settings=deepMerge(seed().settings,DB.settings||{});if(DB.settings.bizName==='MA-FATEMA ENTERPRISE')DB.settings.bizName='M/S MA-FATEMA ENTERPRISE';if(['এম.এ-ফাতেমা এন্টারপ্রাইজ','মেসার্স এম.এ-ফাতেমা এন্টারপ্রাইজ'].includes(DB.settings.bizNameBn))DB.settings.bizNameBn='মেসার্স মা-ফাতেমা এন্টারপ্রাইজ';if(!DB.heads.find(x=>x.id==='h_salary'))DB.heads.push({id:'h_salary',name:'Staff Salary',nameBn:'কর্মচারীর বেতন',scope:'outlet',sys:true});if(!DB.users.length)DB.users=seed().users}
+function migrate(){COLLS.forEach(c=>{if(!Array.isArray(DB[c]))DB[c]=[]});if(!DB.salary||typeof DB.salary!=='object')DB.salary={};DB.settings=deepMerge(seed().settings,DB.settings||{});if(DB.settings.developer==='Fazle Rabbi Bappy')DB.settings.developer='FRB';if(DB.settings.bizName==='MA-FATEMA ENTERPRISE')DB.settings.bizName='M/S MA-FATEMA ENTERPRISE';if(['এম.এ-ফাতেমা এন্টারপ্রাইজ','মেসার্স এম.এ-ফাতেমা এন্টারপ্রাইজ'].includes(DB.settings.bizNameBn))DB.settings.bizNameBn='মেসার্স মা-ফাতেমা এন্টারপ্রাইজ';if(!DB.heads.find(x=>x.id==='h_salary'))DB.heads.push({id:'h_salary',name:'Staff Salary',nameBn:'কর্মচারীর বেতন',scope:'outlet',sys:true});if(!DB.users.length)DB.users=seed().users}
 function loadDB(){let d=null;try{d=JSON.parse(store.get(KEY)||'null')}catch(e){}DB=d||seed();migrate();save()}
 let saveWarned=false;
 function save(){const ok=store.set(KEY,JSON.stringify(DB));if(!ok&&!saveWarned){saveWarned=true;setTimeout(()=>toast(t('Browser storage is not available here — data will be lost on close. Use Backup regularly.'),'err'),500)}}
