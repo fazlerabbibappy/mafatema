@@ -36,6 +36,10 @@ def rpc(fn,a):
     if fn=='app_user_save':
         p=a['p'];i=p['username'].lower()
         if not can(me,'users',2):raise E('no_permission')
+        o=(p.get('id') or '').lower()
+        if o and o in S['users'] and o!=i:
+            if i in S['users']:raise E('name_taken')
+            S['users'][i]=S['users'].pop(o);S['sess']={k:(i if v==o else v) for k,v in S['sess'].items()}
         new=i not in S['users']
         if new and len(p.get('password',''))<4:raise E('password_short')
         u=S['users'].setdefault(i,dict(fails=0,must=False,pw=''));u.update(name=p['name'],role=p.get('role','user'),on=p.get('active',True),perm=p.get('perms') or {})
@@ -156,6 +160,21 @@ async def main():
     check('new user saved on server', 'karim' in S['users'], True)
     C=await device('C','karim','k1234'); await close(C); await C.wait_for_timeout(1200)
     check('new user can sign in on another computer', await C.evaluate("ME&&ME.username"), 'karim')
+    # rename a user from Users & Access
+    await A.evaluate("go('users')"); await A.wait_for_timeout(300)
+    await A.locator('#view tr',has_text='User 5').locator('button:has-text("✏️")').click(); await A.wait_for_timeout(200)
+    ins=A.locator('.modal .fgrid input.inp'); await ins.nth(1).fill('rahim'); await A.click('.modal [data-submit]'); await A.wait_for_timeout(800)
+    check('username renamed on server', ('rahim' in S['users'], 'user5' in S['users']), (True,False))
+    check('renamed user listed', await A.evaluate("DB.users.some(u=>u.username==='rahim')"), True)
+    D=await device('D','rahim','bappy1234'); await close(D); await D.wait_for_timeout(800)
+    check('renamed user signs in with new username', await D.evaluate("ME&&ME.username"), 'rahim')
+    # admin renames self -> stays signed in
+    await A.evaluate("go('users')"); await A.wait_for_timeout(300)
+    await A.locator('#view tr',has_text='Fazle Rabbi Bappy').locator('button:has-text("✏️")').click(); await A.wait_for_timeout(200)
+    ins=A.locator('.modal .fgrid input.inp'); await ins.nth(1).fill('bappy'); await A.click('.modal [data-submit]'); await A.wait_for_timeout(900)
+    check('admin renamed self, still signed in', await A.evaluate("ME&&ME.username"), 'bappy')
+    await A.evaluate("upsert('expenses',{id:'eR',date:today(),scope:'outlet',headId:'h1',amount:50,acc:'a_cash',createdAt:new Date().toISOString()})"); await A.wait_for_timeout(2800)
+    check('sync still works after self-rename', 'eR' in srvdocs('expenses'), True)
     # disable user1 on A -> B logged out at next sync
     await A.evaluate("srvUserSave({id:'user1',username:'user1',name:'User 1',role:'user',active:false,perms:{}})"); await A.wait_for_timeout(500)
     await B.evaluate("LAST_USERS=0;srvSyncNow()"); await B.wait_for_timeout(1200)
@@ -163,17 +182,17 @@ async def main():
     # change own password via UI
     await A.evaluate("changePw()"); await A.wait_for_timeout(200)
     pw_=A.locator('.modal input[type=password]'); await pw_.nth(0).fill('bappy1234'); await pw_.nth(1).fill('Shahin#2026'); await pw_.nth(2).fill('Shahin#2026'); await A.click('.modal [data-submit]'); await A.wait_for_timeout(600)
-    check('password changed on server', S['users']['fazlerabbibappy']['pw']==H('Shahin#2026') and not S['users']['fazlerabbibappy']['must'], True)
+    check('password changed on server', S['users']['bappy']['pw']==H('Shahin#2026') and not S['users']['bappy']['must'], True)
     # offline login on a used computer with the NEW password works, with an unknown user fails
     await A.evaluate("logout()"); await A.wait_for_timeout(600); OFFLINE.add('A')
-    await sign(A,'fazlerabbibappy','Shahin#2026'); check('offline login on used computer', await A.evaluate("ME&&ME.username"), 'fazlerabbibappy')
+    await sign(A,'bappy','Shahin#2026'); check('offline login on used computer', await A.evaluate("ME&&ME.username"), 'bappy')
     await A.evaluate("upsert('expenses',{id:'eOff',date:today(),scope:'outlet',headId:'h1',amount:111,acc:'a_cash',createdAt:new Date().toISOString()})")
     check('no cloud sign-in asked (chip says offline)', (await A.locator('#cloudChip').inner_text()).strip(), '⚠ Offline — will sync')
     OFFLINE.discard('A'); await A.evaluate("srvReconnect()"); await A.wait_for_timeout(3500)
     check('reconnected by itself when internet returned', await A.evaluate("srvLive()"), True)
     check('offline entry uploaded automatically', 'eOff' in srvdocs('expenses'), True); OFFLINE.add('A')
     await A.evaluate("logout()"); await A.wait_for_timeout(300); await sign(A,'user7','bappy1234'); check('offline login refused for user never signed in here', await A.evaluate("!!ME"), False)
-    OFFLINE.discard('A'); await sign(A,'fazlerabbibappy','Shahin#2026'); await A.wait_for_timeout(800)
+    OFFLINE.discard('A'); await sign(A,'bappy','Shahin#2026'); await A.wait_for_timeout(800)
     # server backup + restore
     await A.evaluate("go('settings/cloud')"); await A.wait_for_timeout(600)
     await A.click('#view button:has-text("Backup on server now")'); await A.wait_for_timeout(600)

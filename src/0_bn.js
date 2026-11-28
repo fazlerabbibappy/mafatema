@@ -734,6 +734,7 @@ Fund Withdrawn|ফান্ড উত্তোলন
 Fund Invested|ফান্ড বিনিয়োগ
 Stock Business|স্টক ব্যবসা
 Choose|বাছাই
+new username|নতুন ইউজারনেম
 Server & Backup|সার্ভার ও ব্যাকআপ
 Not connected right now. It connects by itself as soon as the internet is available — nothing to do.|এখন সংযুক্ত নয়। ইন্টারনেট পেলেই নিজে থেকে সংযুক্ত হবে — কিছু করতে হবে না।
 Offline mode|অফলাইন মোড

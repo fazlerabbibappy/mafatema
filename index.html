@@ -1060,6 +1060,7 @@ Fund Withdrawn|ফান্ড উত্তোলন
 Fund Invested|ফান্ড বিনিয়োগ
 Stock Business|স্টক ব্যবসা
 Choose|বাছাই
+new username|নতুন ইউজারনেম
 Server & Backup|সার্ভার ও ব্যাকআপ
 Not connected right now. It connects by itself as soon as the internet is available — nothing to do.|এখন সংযুক্ত নয়। ইন্টারনেট পেলেই নিজে থেকে সংযুক্ত হবে — কিছু করতে হবে না।
 Offline mode|অফলাইন মোড
@@ -2467,7 +2468,7 @@ ROUTES.users=v=>{
 };
 function userModal(rec,done){
   const d=rec?JSON.parse(JSON.stringify(rec)):{id:uid(),name:'',username:'',role:'user',perms:{dashboard:1,sales:2},active:true};
-  const fN=h('input',{class:'inp',value:d.name}),fU=h('input',{class:'inp',value:d.username,autocomplete:'off',readonly:rec&&typeof srvLive==='function'&&srvLive()?true:null}),fP=h('input',{class:'inp',type:'password',autocomplete:'new-password',placeholder:rec?t('Leave blank to keep current'):''}),fR=select([['user',t('User (custom access)')],['admin',t('Administrator (full access)')]],d.role),fA=h('input',{type:'checkbox'});fA.checked=d.active!==false;
+  const fN=h('input',{class:'inp',value:d.name}),fU=h('input',{class:'inp',value:d.username,autocomplete:'off'}),fP=h('input',{class:'inp',type:'password',autocomplete:'new-password',placeholder:rec?t('Leave blank to keep current'):''}),fR=select([['user',t('User (custom access)')],['admin',t('Administrator (full access)')]],d.role),fA=h('input',{type:'checkbox'});fA.checked=d.active!==false;
   const sels={};const ptb=h('tbody');MODS.forEach(([m,l])=>{sels[m]=select(LEVELS.map(([v,x])=>[String(v),t(x)]),String(num(d.perms[m])));ptb.append(h('tr',null,h('td',null,t(l)),h('td',null,sels[m])))});
   const permBox=h('div',null,h('div',{class:'pa',style:{margin:'10px 0 6px'}},h('b',null,t('Access Permissions')),btn(t('All Full'),()=>Object.values(sels).forEach(s=>s.value='3'),'sm'),btn(t('All View'),()=>Object.values(sels).forEach(s=>s.value='1'),'sm'),btn(t('None'),()=>Object.values(sels).forEach(s=>s.value='0'),'sm')),h('div',{class:'tw',style:{maxHeight:'300px'}},h('table',{class:'tb perm'},ptb)));
   const sync=()=>permBox.style.display=fR.value==='admin'?'none':'';fR.addEventListener('change',sync);sync();
@@ -2476,10 +2477,14 @@ function userModal(rec,done){
     const u=fU.value.trim().toLowerCase();if(!fN.value.trim()||!u){toast(t('Name and username are required'),'err');return}if(DB.users.some(x=>x.id!==d.id&&x.username.toLowerCase()===u)){toast(t('Username already exists'),'err');return}if(!rec&&fP.value.length<4){toast(t('Password must be at least 4 characters'),'err');fP.focus();return}
     if(d.id==='u_admin'&&fR.value!=='admin'){toast(t('The first administrator must stay admin'),'err');return}
     const perms=Object.fromEntries(Object.entries(sels).map(([k,s])=>[k,+s.value]));
-    if(srvLive()){if(rec&&u!==rec.username){toast(t('Username cannot be changed'),'err');return}
-      srvUserSave({id:rec?rec.username:'',username:u,name:fN.value.trim(),role:fR.value,active:fA.checked,perms,password:fP.value}).then(()=>{logAct((rec?'Updated':'Added')+' user '+u);if(ME.id===u){ME={...ME,...byId('users',u)}}toast(t('Saved successfully'));m.close();done&&done()}).catch(e=>toast(srvMsg(e),'err'));return}
+    if(srvLive()){const oldU=rec?rec.username:'';const renamed=rec&&u!==oldU;
+      srvUserSave({id:oldU,username:u,name:fN.value.trim(),role:fR.value,active:fA.checked,perms,password:fP.value}).then(()=>{
+        logAct(rec?(renamed?'Renamed user '+oldU+' → '+u:'Updated user '+u):'Added user '+u);
+        if(renamed&&ME.id===oldU){const nu=byId('users',u);if(nu){ME={...ME,...nu,id:u,username:u};try{sessionStorage.setItem('mfe_user',u)}catch(e){}if(SRV){SRV.user={...(SRV.user||{}),username:u,id:u};srvSave()}}}
+        else if(ME.id===u){ME={...ME,...byId('users',u)}}
+        toast(t('Saved successfully')+(renamed?' — '+t('new username')+': '+u:''));m.close();if(renamed&&ME.id===u)renderApp();else{done&&done()}}).catch(e=>toast(srvMsg(e),'err'));return}
     const out={...d,name:fN.value.trim(),username:u,role:fR.value,active:fA.checked,perms};if(fP.value)out.pw=pwHash(u,fP.value);else if(rec&&u!==rec.username){toast(t('Enter password again when changing username'),'err');fP.focus();return}
-    upsert('users',out);logAct((rec?'Updated':'Added')+' user '+u);if(out.id===ME.id)ME=out;toast(t('Saved successfully'));m.close();done&&done()},'pri',{'data-submit':1})],{wide:true});
+    upsert('users',out);logAct((rec?(rec.username!==u?'Renamed user '+rec.username+' → '+u:'Updated user '+u):'Added user '+u));if(out.id===ME.id)ME=out;toast(t('Saved successfully'));m.close();done&&done()},'pri',{'data-submit':1})],{wide:true});
 }
 function changePw(){const o=h('input',{type:'password',class:'inp'}),n=h('input',{type:'password',class:'inp'}),c=h('input',{type:'password',class:'inp'});const L=(l,e)=>h('label',{class:'fld span2'},h('span',null,t(l)),e);
   const m=modal(t('Change My Password'),h('div',{class:'fgrid'},L('Current Password',o),L('New Password',n),L('Confirm New Password',c)),[btn(t('Cancel'),()=>m.close(),'ghost'),btn(t('Save'),async()=>{if(srvLive()){if(n.value.length<4){toast(t('Password must be at least 4 characters'),'err');return}if(n.value!==c.value){toast(t('Passwords do not match'),'err');return}try{await srvChangePw(o.value,n.value);logAct('Changed password');toast(t('Password changed'));m.close()}catch(e){toast(String(e.message).includes('wrong_password')?t('Current password is wrong'):srvMsg(e),'err')}return}
@@ -2819,7 +2824,7 @@ async function srvAfterLogin(first){setCState('sync');try{if(first)await srvFirs
 async function srvLogout(){const tk=SRV&&SRV.token;clearInterval(CPOLL);if(tk){try{await srvPush()}catch(e){}try{await rpc('app_logout',{p_token:tk},8000)}catch(e){}}if(SRV){SRV.token=null;srvSave()}setCState('off')}
 function srvBoot(){srvLoad();if(!srvOn()){setCState('off');return}if(SRV.token){setCState('sync');srvSyncNow();srvStartLoop()}else setCState(ME?'signin':'off')}
 /* server-aware user management */
-async function srvUserSave(p){const u=await rpc('app_user_save',{p_token:SRV.token,p});await srvRefreshUsers();return u}
+async function srvUserSave(p){const u=await rpc('app_user_save',{p_token:SRV.token,p});mergeServerUsers(await rpc('app_users_list',{p_token:SRV.token}));LAST_USERS=Date.now();return u}
 async function srvUserDelete(id){await rpc('app_user_delete',{p_token:SRV.token,p_id:id});await srvRefreshUsers()}
 async function srvChangePw(o,n){await rpc('app_change_pw',{p_token:SRV.token,p_old:o,p_new:n});const u=byId('users',ME.id);if(u){u.pwLocal=pwHash(u.username,n);u.mustChange=false;rawStore()}ME={...ME,mustChange:false}}
 

@@ -39,6 +39,6 @@ Business software for **M/S MA-FATEMA ENTERPRISE** (মেসার্স মা
 ## For developers
 - `src/` contains the source parts. Rebuild the single file with `sh src/build.sh`.
 - `tests/full_test.py` is an end-to-end browser test (Playwright + Chrome) covering 84 checks.
-- `tests/server_test.py` tests the server login and multi-device sync against a mock of the Supabase functions (36 checks).
+- `tests/server_test.py` tests the server login and multi-device sync against a mock of the Supabase functions (41 checks).
 
 © M/S MA-FATEMA ENTERPRISE. Software by FRB.

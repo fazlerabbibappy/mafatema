@@ -112,7 +112,7 @@ async function srvAfterLogin(first){setCState('sync');try{if(first)await srvFirs
 async function srvLogout(){const tk=SRV&&SRV.token;clearInterval(CPOLL);if(tk){try{await srvPush()}catch(e){}try{await rpc('app_logout',{p_token:tk},8000)}catch(e){}}if(SRV){SRV.token=null;srvSave()}setCState('off')}
 function srvBoot(){srvLoad();if(!srvOn()){setCState('off');return}if(SRV.token){setCState('sync');srvSyncNow();srvStartLoop()}else setCState(ME?'signin':'off')}
 /* server-aware user management */
-async function srvUserSave(p){const u=await rpc('app_user_save',{p_token:SRV.token,p});await srvRefreshUsers();return u}
+async function srvUserSave(p){const u=await rpc('app_user_save',{p_token:SRV.token,p});mergeServerUsers(await rpc('app_users_list',{p_token:SRV.token}));LAST_USERS=Date.now();return u}
 async function srvUserDelete(id){await rpc('app_user_delete',{p_token:SRV.token,p_id:id});await srvRefreshUsers()}
 async function srvChangePw(o,n){await rpc('app_change_pw',{p_token:SRV.token,p_old:o,p_new:n});const u=byId('users',ME.id);if(u){u.pwLocal=pwHash(u.username,n);u.mustChange=false;rawStore()}ME={...ME,mustChange:false}}
 
