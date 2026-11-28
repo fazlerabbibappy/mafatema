@@ -1,0 +1,6 @@
+#!/bin/sh
+# Builds the single-file app from the source parts. Run from the repository root: sh src/build.sh
+cd "$(dirname "$0")"
+{ cat 1_head.html; cat 0_bn.js 2_core.js 3_engine.js 4_pages.js 5_more.js 7_catalog.js 8_excel.js 6_reports.js; echo '</script>'; echo '</body></html>'; } > ../MA-FATEMA-DMS.html
+cp ../MA-FATEMA-DMS.html ../index.html
+echo "Built MA-FATEMA-DMS.html"

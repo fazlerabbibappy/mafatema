@@ -1,0 +1,944 @@
+/* ===== BANGLA LANGUAGE PACK (English|বাংলা per line) ===== */
+const BN={};
+`A party with this name already exists|এই নামে একটি পার্টি আগে থেকেই আছে
+A product with this name already exists|এই নামে একটি পণ্য আগে থেকেই আছে
+Access|অ্যাক্সেস
+Access Permissions|অ্যাক্সেস অনুমতি
+Account|হিসাব
+Account Balances (As of date)|হিসাবের ব্যালেন্স (নির্দিষ্ট তারিখে)
+Account Name|হিসাবের নাম
+Account No|হিসাব নম্বর
+Accounts|হিসাবসমূহ
+Accounts & Funds|হিসাব ও ফান্ড
+Actions|কার্যক্রম
+Active|সক্রিয়
+Activity|কার্যকলাপ
+Activity Log|কার্যকলাপের লগ
+Add|যোগ
+Add Expense / Earning|খরচ / আয় যোগ করুন
+Add Installment / Payment|কিস্তি / পরিশোধ যোগ করুন
+Add Item|আইটেম যোগ
+Add New|নতুন যোগ
+Add Payment|পরিশোধ যোগ
+Add Product|পণ্য যোগ
+Add Staff|কর্মচারী যোগ
+Add User|ব্যবহারকারী যোগ
+Edit User|ব্যবহারকারী সম্পাদনা
+Edit Expense|খরচ সম্পাদনা
+Add at least one item with quantity|পরিমাণসহ অন্তত একটি আইটেম দিন
+Add new|নতুন যোগ
+Add new head|নতুন খাত যোগ
+Add new party|নতুন পার্টি যোগ
+Address|ঠিকানা
+Address (Bangla)|ঠিকানা (বাংলা)
+Address / Location|ঠিকানা / লোকেশন
+Administrator|অ্যাডমিনিস্ট্রেটর
+Administrator (full access)|অ্যাডমিনিস্ট্রেটর (পূর্ণ অ্যাক্সেস)
+Advance|অগ্রিম
+All|সব
+All Full|সব পূর্ণ
+All Time|শুরু থেকে এখন পর্যন্ত
+All View|সব দেখা
+All businesses|সব ব্যবসা
+All categories|সব ক্যাটাগরি
+All customers|সব ক্রেতা
+All suppliers|সব সরবরাহকারী
+All products|সব পণ্য
+All accounts|সব হিসাব
+All side businesses|সব পার্শ্ব ব্যবসা
+All outlets|সব আউটলেট
+Select customer|ক্রেতা নির্বাচন করুন
+Select supplier|সরবরাহকারী নির্বাচন করুন
+Select product|পণ্য নির্বাচন করুন
+Select loan|ঋণ নির্বাচন করুন
+All data is stored inside this browser on this computer. Take a backup file regularly (daily is best) and keep it on a pen drive or Google Drive.|সব তথ্য এই কম্পিউটারের এই ব্রাউজারে সংরক্ষিত থাকে। নিয়মিত (প্রতিদিন হলে ভালো) ব্যাকআপ ফাইল নিন এবং পেনড্রাইভ বা গুগল ড্রাইভে রাখুন।
+All heads|সব খাত
+All parties|সব পার্টি
+All products are above reorder level.|সব পণ্য রি-অর্ডার লেভেলের উপরে আছে।
+Allow selling more than stock (negative stock)|স্টকের বেশি বিক্রি করার অনুমতি (ঋণাত্মক স্টক)
+Allowance|ভাতা
+Amount|টাকার পরিমাণ
+Amount in words|কথায় টাকার পরিমাণ
+Amounts paid directly on invoices are shown in the Sales / Purchase Register "Paid" column.|চালানে সরাসরি পরিশোধিত টাকা বিক্রয় / ক্রয় রেজিস্টারের "পরিশোধ" কলামে দেখানো হয়।
+Area|এলাকা
+Area / Zone|এলাকা / জোন
+Area / address contains...|এলাকা / ঠিকানায় আছে...
+As of|তারিখ পর্যন্ত
+Avg Cost|গড় ক্রয়মূল্য
+Avg Rate|গড় দর
+Backup|ব্যাকআপ
+Backup & Data|ব্যাকআপ ও ডাটা
+Backup restored|ব্যাকআপ পুনরুদ্ধার হয়েছে
+Bal|জের
+Balance|জের / ব্যালেন্স
+Balance Type|ব্যালেন্সের ধরন
+Bangla digits on Bangla invoice|বাংলা চালানে বাংলা সংখ্যা
+Bank|ব্যাংক
+Bank Deposit|ব্যাংক জমা
+Bank Transfer (BEFTN/NPSB)|ব্যাংক ট্রান্সফার (BEFTN/NPSB)
+Basic|মূল বেতন
+Beginning|শুরু
+Body|মূল অংশ
+Bonus|বোনাস
+Both (Customer & Supplier)|উভয় (ক্রেতা ও সরবরাহকারী)
+Branch|শাখা
+Brand|ব্র্যান্ড
+Brand / Company|ব্র্যান্ড / কোম্পানি
+Brands|ব্র্যান্ডসমূহ
+Browser storage is not available here — data will be lost on close. Use Backup regularly.|এখানে ব্রাউজার স্টোরেজ নেই — বন্ধ করলে তথ্য হারাবে। নিয়মিত ব্যাকআপ নিন।
+Business|ব্যবসা
+Business / Outlet|ব্যবসা / আউটলেট
+Business Info|ব্যবসার তথ্য
+Business Name|ব্যবসার নাম
+Business Name (Bangla)|ব্যবসার নাম (বাংলা)
+Buy|ক্রয়
+By|কর্তৃক
+Cancel|বাতিল
+Capital / Deposit|মূলধন / জমা
+Capital / Fund Deposit|মূলধন / ফান্ড জমা
+Carrying / Transport (+)|গাড়ি ভাড়া / পরিবহন (+)
+Cash|নগদ
+Cash & Bank Balances|নগদ ও ব্যাংক ব্যালেন্স
+Cash / Bank Book|ক্যাশ / ব্যাংক বই
+Cash / Bank Book (Account Ledger)|ক্যাশ / ব্যাংক বই (হিসাব খতিয়ান)
+Cash In|জমা
+Cash Out|খরচ
+Categories|ক্যাটাগরিসমূহ
+Category|ক্যাটাগরি
+Category *|ক্যাটাগরি *
+Category / size under product|পণ্যের নিচে ক্যাটাগরি / সাইজ
+Category details (comma separated)|ক্যাটাগরির বিবরণ (কমা দিয়ে আলাদা)
+Category details: write the extra fields you want for products of this category, separated by comma. Example for Rod: Grade, Length (ft). For Cement: Type (OPC/PCC), Bag Weight (kg).|ক্যাটাগরির বিবরণ: এই ক্যাটাগরির পণ্যের জন্য অতিরিক্ত ঘর কমা দিয়ে লিখুন। যেমন রডের জন্য: Grade, Length (ft)। সিমেন্টের জন্য: Type (OPC/PCC), Bag Weight (kg)।
+Category specific details|ক্যাটাগরি অনুযায়ী বিবরণ
+Category-wise Sales|ক্যাটাগরি অনুযায়ী বিক্রয়
+Change My Password|আমার পাসওয়ার্ড পরিবর্তন
+Charges|চার্জ
+Charges / Commission|চার্জ / কমিশন
+Cheque|চেক
+Cheque / Txn Ref|চেক / লেনদেন রেফারেন্স
+Choose a backup file (.json) to restore. This replaces all current data.|পুনরুদ্ধারের জন্য ব্যাকআপ ফাইল (.json) বাছাই করুন। এতে বর্তমান সব তথ্য প্রতিস্থাপিত হবে।
+Choose a report|একটি রিপোর্ট বাছাই করুন
+Choose two different accounts|দুটি ভিন্ন হিসাব বাছাই করুন
+Clear all transactions|সব লেনদেন মুছুন
+Click for ledger|খতিয়ানের জন্য ক্লিক করুন
+Closing|সমাপনী
+Closing Value|সমাপনী মূল্য
+Closing balance|সমাপনী জের
+Code|কোড
+Code / Symbol|কোড / সিম্বল
+Collection|আদায়
+Collection & Payment|আদায় ও পরিশোধ
+Collection Report (Money Received)|আদায় রিপোর্ট (প্রাপ্ত টাকা)
+Contact Number|যোগাযোগ নম্বর
+Contact Person|যোগাযোগকারী ব্যক্তি
+Contact number|যোগাযোগ নম্বর
+Copied|কপি হয়েছে
+Copy backup text|ব্যাকআপ টেক্সট কপি
+Copy failed|কপি ব্যর্থ
+Cost (avg)|ক্রয়মূল্য (গড়)
+Cost Value|ক্রয়মূল্যে মূল্য
+Cost of goods uses weighted average purchase cost (opening stock + purchases).|বিক্রীত পণ্যের ব্যয় গড় ক্রয়মূল্যে (প্রারম্ভিক স্টক + ক্রয়) হিসাব করা হয়েছে।
+Cr|ক্রেডিট
+Credit|ক্রেডিট
+Credit (Bill)|ক্রেডিট (বিল)
+Credit (Paid)|ক্রেডিট (পরিশোধ)
+Credit Limit|বাকির সীমা
+Credit limit exceeded|বাকির সীমা অতিক্রম করেছে
+Current Balance|বর্তমান জের
+Current Market Rate|বর্তমান বাজার দর
+Current Password|বর্তমান পাসওয়ার্ড
+Current Qty|বর্তমান পরিমাণ
+Current balance|বর্তমান জের
+Current password is wrong|বর্তমান পাসওয়ার্ড ভুল
+Currently the Main Outlet is the only shop. Add more outlets later — an Outlet selector will then appear on invoices and reports.|বর্তমানে প্রধান আউটলেটই একমাত্র দোকান। পরে আরও আউটলেট যোগ করলে চালান ও রিপোর্টে আউটলেট বাছাইয়ের অপশন আসবে।
+Custom Range|নিজের পছন্দমতো তারিখ
+Customer|ক্রেতা
+Customer Balances (Due List)|ক্রেতার বকেয়া তালিকা
+Customer Ledger / Statement|ক্রেতার খতিয়ান / স্টেটমেন্ট
+Customer name|ক্রেতার নাম
+Customer-wise Sales|ক্রেতা অনুযায়ী বিক্রয়
+Customers|ক্রেতাগণ
+Daily Summary (Sales, Collection, Expense)|দৈনিক সারসংক্ষেপ (বিক্রয়, আদায়, খরচ)
+Damage|নষ্ট
+Danger Zone|সতর্ক এলাকা
+Dark|ডার্ক
+Dashboard|ড্যাশবোর্ড
+Data size|ডাটার আকার
+Date|তারিখ
+Day Book (All money in / out)|দৈনিক খাতা (সব টাকার আসা / যাওয়া)
+Debit|ডেবিট
+Debit (Bill)|ডেবিট (বিল)
+Debit (Paid)|ডেবিট (পরিশোধ)
+Deduction|কর্তন
+Default Fund Account|ডিফল্ট ফান্ড হিসাব
+Delete|মুছুন
+Delete all transactions but keep products, parties, settings and users. Opening stock and balances stay.|সব লেনদেন মুছে যাবে, কিন্তু পণ্য, পার্টি, সেটিংস ও ব্যবহারকারী থাকবে। প্রারম্ভিক স্টক ও জের থাকবে।
+Delete its payments first.|আগে এর পরিশোধগুলো মুছুন।
+Delete this record?|এই রেকর্ডটি মুছবেন?
+Delete this user?|এই ব্যবহারকারীকে মুছবেন?
+Deleted|মুছে ফেলা হয়েছে
+Delivery Address|ডেলিভারির ঠিকানা
+Deposit|জমা
+Deposit / Capital|জমা / মূলধন
+Description|বিবরণ
+Designation|পদবি
+Details|বিবরণ
+Disabled|নিষ্ক্রিয়
+Discount|ছাড়
+Discount (−)|ছাড় (−)
+Discount / Adjustment|ছাড় / সমন্বয়
+Discount Allowed|প্রদত্ত ছাড়
+Discount Received|প্রাপ্ত ছাড়
+Distribution Management System|ডিস্ট্রিবিউশন ম্যানেজমেন্ট সিস্টেম
+Dividend / Income|লভ্যাংশ / আয়
+Dividend / Other Income|লভ্যাংশ / অন্যান্য আয়
+Done|সম্পন্ন
+Download Backup|ব্যাকআপ ডাউনলোড
+Download is not available here|এখানে ডাউনলোড করা যাচ্ছে না
+Dr|ডেবিট
+Due|বাকি
+Due Seal (Bangla)|বাকি সিল (বাংলা)
+Due Seal Text|বাকি সিলের লেখা
+Due on this bill|এই বিলে বাকি
+Earning|আয়
+Earnings (negative entries)|আয় (ঋণাত্মক এন্ট্রি)
+Edit|সম্পাদনা
+Email|ইমেইল
+Enter a negative amount (e.g. -500) for an earning under this head — for example scrap sale or commission received. It will reduce the expense and add money to the account.|এই খাতে আয় হলে ঋণাত্মক অংক দিন (যেমন -500) — যেমন ভাঙারি বিক্রি বা কমিশন প্রাপ্তি। এতে খরচ কমবে এবং হিসাবে টাকা যোগ হবে।
+Enter amount|টাকার পরিমাণ দিন
+Enter password again when changing username|ইউজারনেম পরিবর্তনের সময় আবার পাসওয়ার্ড দিন
+Enter previous dues of customers (receivable) and suppliers (payable) as on your start date.|শুরুর তারিখ অনুযায়ী ক্রেতার পাওনা ও সরবরাহকারীর দেনা লিখুন।
+Enter the stock you had when you started using this software. Press Enter to move down the list.|সফটওয়্যার ব্যবহার শুরুর সময় যে স্টক ছিল তা লিখুন। Enter চাপলে পরের ঘরে যাবে।
+Enter your username and password to continue.|চালিয়ে যেতে ইউজারনেম ও পাসওয়ার্ড দিন।
+Entries|এন্ট্রি
+Erase EVERYTHING and start fresh? This cannot be undone.|সবকিছু মুছে নতুন করে শুরু করবেন? এটি ফেরত আনা যাবে না।
+Everything|সবকিছু
+Excel (CSV)|এক্সেল (CSV)
+Excess found|অতিরিক্ত পাওয়া গেছে
+Expense|খরচ
+Expense (net)|খরচ (নিট)
+Expense Details|খরচের বিবরণ
+Expense Head|খরচের খাত
+Expense Head Summary|খরচের খাত অনুযায়ী সারসংক্ষেপ
+Expense Heads|খরচের খাতসমূহ
+Expenses|খরচ
+Extra header line (e.g. Trade licence, BIN)|অতিরিক্ত হেডার লাইন (যেমন ট্রেড লাইসেন্স, BIN)
+Extra line (Bangla)|অতিরিক্ত লাইন (বাংলা)
+Factory reset|ফ্যাক্টরি রিসেট
+Fixed Allowance|নির্ধারিত ভাতা
+Font Size (px)|ফন্ট সাইজ (px)
+Footer|ফুটার
+Footer Note|ফুটার নোট
+Footer Note (Bangla)|ফুটার নোট (বাংলা)
+From|থেকে
+From Account|যে হিসাব থেকে
+Full|পূর্ণ
+Full Name|পূর্ণ নাম
+Full paid → PAID, part paid → PARTIALLY PAID|পূর্ণ পরিশোধ → পরিশোধিত, আংশিক → আংশিক পরিশোধিত
+Fully paid|সম্পূর্ণ পরিশোধিত
+Fund Account|ফান্ড হিসাব
+Fund Account (Outlet / Bank)|ফান্ড হিসাব (আউটলেট / ব্যাংক)
+Fund In / Out|ফান্ড জমা / উত্তোলন
+Fund Invested|ফান্ড বিনিয়োগ
+Fund Transfer|ফান্ড ট্রান্সফার
+Fund Transfer / Deposit / Withdrawal|ফান্ড ট্রান্সফার / জমা / উত্তোলন
+Fund Withdrawn|ফান্ড উত্তোলন
+Fund movement by account (in this period)|হিসাব অনুযায়ী ফান্ডের চলাচল (এই সময়ে)
+General|সাধারণ
+Gift / Sample|উপহার / নমুনা
+Given|প্রদত্ত
+Good afternoon|শুভ অপরাহ্ন
+Good evening|শুভ সন্ধ্যা
+Good morning|শুভ সকাল
+Grand Total|সর্বমোট
+Gross Profit|মোট মুনাফা
+Gross Sales|মোট বিক্রয়
+Head|খাত
+Head Name|খাতের নাম
+Head-wise Report|খাত অনুযায়ী রিপোর্ট
+Header — what to show|হেডার — কী দেখাবে
+Hide zero balances|শূন্য জের লুকান
+Holding (cost)|মজুদ (ক্রয়মূল্যে)
+Holding Value (cost)|মজুদের মূল্য (ক্রয়মূল্যে)
+Holdings|মজুদ
+In|আগত
+In (Purchase / Return)|আগত (ক্রয় / ফেরত)
+Inactive|নিষ্ক্রিয়
+Income|আয়
+Installment|কিস্তি
+Invalid backup file|ভুল ব্যাকআপ ফাইল
+Inventory|ইনভেন্টরি
+Invoice|চালান
+Invoice Design|চালানের ডিজাইন
+Invoice Language|চালানের ভাষা
+Invoice No|চালান নং
+Invoice design saved|চালানের ডিজাইন সংরক্ষিত হয়েছে
+Invoices|চালান
+Item|আইটেম
+Item Name|আইটেমের নাম
+Items|আইটেম
+Items & Opening Inventory|আইটেম ও প্রারম্ভিক মজুদ
+Joining|যোগদান
+Joining Date|যোগদানের তারিখ
+Labour Charge (+)|লেবার চার্জ (+)
+Language|ভাষা
+Last 3 Months|গত ৩ মাস
+Last 30 Days|গত ৩০ দিন
+Last 7 Days|গত ৭ দিন
+Last Fiscal Year|গত অর্থবছর
+Last Month|গত মাস
+Last Transaction|সর্বশেষ লেনদেন
+Last Year|গত বছর
+Last backup|সর্বশেষ ব্যাকআপ
+Leave blank to auto-name from brand + category + size|খালি রাখলে ব্র্যান্ড + ক্যাটাগরি + সাইজ থেকে নাম হবে
+Leave blank to keep current|বর্তমানটি রাখতে খালি রাখুন
+Ledger|খতিয়ান
+Left Signature|বাম পাশের স্বাক্ষর
+Left Signature (Bangla)|বাম পাশের স্বাক্ষর (বাংলা)
+Lender / Borrower|ঋণদাতা / ঋণগ্রহীতা
+Light|লাইট
+Lines|লাইন
+List|তালিকা
+Live Preview|সরাসরি প্রিভিউ
+Loan|ঋণ
+Loan / Account No|ঋণ / হিসাব নম্বর
+Loan Collection|ঋণ আদায়
+Loan Given|প্রদত্ত ঋণ
+Loan Given (we lent)|প্রদত্ত ঋণ (আমরা দিয়েছি)
+Loan Management|ঋণ ব্যবস্থাপনা
+Loan No|ঋণ নম্বর
+Loan Received|ঋণ গ্রহণ
+Loan Repayment|ঋণ পরিশোধ
+Loan Report|ঋণ রিপোর্ট
+Loan Statement|ঋণ স্টেটমেন্ট
+Loan Summary|ঋণের সারসংক্ষেপ
+Loan Taken|গৃহীত ঋণ
+Loan Taken (we borrowed)|গৃহীত ঋণ (আমরা নিয়েছি)
+Loan Type|ঋণের ধরন
+Loans|ঋণ
+Logo|লোগো
+Logo is too large (max 600 KB)|লোগো অনেক বড় (সর্বোচ্চ ৬০০ KB)
+Logo updated|লোগো আপডেট হয়েছে
+Logout|লগআউট
+Lost / Shortage|হারানো / ঘাটতি
+Low Stock|কম স্টক
+Low Stock / Reorder Report|কম স্টক / রি-অর্ডার রিপোর্ট
+Low stock|কম স্টক
+Main Outlet (Shop)|প্রধান আউটলেট (দোকান)
+Main outlet cannot be deleted.|প্রধান আউটলেট মোছা যাবে না।
+Mark as fully paid|সম্পূর্ণ পরিশোধিত চিহ্নিত করুন
+Market / Last Value|বাজার / সর্বশেষ মূল্য
+Market Rate|বাজার দর
+Market Value|বাজার মূল্য
+Meaning given in brief, simple words.|অর্থ সংক্ষেপে সহজ ভাষায় দেওয়া হয়েছে।
+Method|মাধ্যম
+Mobile|মোবাইল
+Mobile Banking|মোবাইল ব্যাংকিং
+Money|টাকা-পয়সা
+Money Receipt|মানি রসিদ
+Money added by the proprietor or from outside the business.|প্রোপ্রাইটর বা ব্যবসার বাইরে থেকে যোগ করা টাকা।
+Money taken out by the proprietor for personal use.|ব্যক্তিগত প্রয়োজনে প্রোপ্রাইটরের তোলা টাকা।
+Month|মাস
+Month-wise Expense by Head|মাস ও খাত অনুযায়ী খরচ
+Monthly Basic Salary|মাসিক মূল বেতন
+Monthly Installment|মাসিক কিস্তি
+Move money between Outlet cash and bank (e.g. deposit sales cash to Al-Arafah Islami Bank).|আউটলেট ক্যাশ ও ব্যাংকের মধ্যে টাকা স্থানান্তর (যেমন বিক্রয়ের নগদ আল-আরাফাহ ইসলামী ব্যাংকে জমা)।
+NID|এনআইডি
+Nagad|নগদ (মোবাইল)
+Name|নাম
+Name (Bangla)|নাম (বাংলা)
+Name and username are required|নাম ও ইউজারনেম আবশ্যক
+Negative|ঋণাত্মক
+Net|নিট
+Net Balance|নিট জের
+Net Expense|নিট খরচ
+Net Flow (+ in / − out)|নিট প্রবাহ (+ আগত / − বহির্গত)
+Net Payable|নিট প্রদেয়
+Net Profit|নিট মুনাফা
+Net Profit — Main Outlet|নিট মুনাফা — প্রধান আউটলেট
+Net Qty|নিট পরিমাণ
+Net Sales|নিট বিক্রয়
+Net of sales returns. Item discounts given on whole invoice are not split here.|বিক্রয় ফেরত বাদে। পুরো চালানের ছাড় এখানে পণ্যভিত্তিক ভাগ করা হয়নি।
+Never|কখনো না
+New|নতুন
+New Password|নতুন পাসওয়ার্ড
+Confirm New Password|নতুন পাসওয়ার্ড নিশ্চিত করুন
+New Purchase|নতুন ক্রয়
+New Sale|নতুন বিক্রয়
+New Sale / Invoice|নতুন বিক্রয় / চালান
+No|নং
+No dues.|কোনো বকেয়া নেই।
+No match|মিল পাওয়া যায়নি
+No records found|কোনো রেকর্ড পাওয়া যায়নি
+No staff added yet.|এখনো কোনো কর্মচারী যোগ করা হয়নি।
+No transactions yet.|এখনো কোনো লেনদেন নেই।
+None|কিছুই না
+No Access|অ্যাক্সেস নেই
+View|দেখা
+Add / Edit|যোগ / সম্পাদনা
+Full (Delete)|পূর্ণ (মোছাসহ)
+Not enough stock|পর্যাপ্ত স্টক নেই
+Not found|পাওয়া যায়নি
+Note|নোট
+Note / Details|নোট / বিবরণ
+Number Prefixes|নম্বরের প্রিফিক্স
+Number is required|নম্বর আবশ্যক
+Only when fully paid|শুধু সম্পূর্ণ পরিশোধ হলে
+Opening|প্রারম্ভিক
+Opening / Brought forward|প্রারম্ভিক / পূর্বের জের
+Opening Amount|প্রারম্ভিক টাকা
+Opening Balance|প্রারম্ভিক জের
+Opening Balances|প্রারম্ভিক জের
+Opening Date|প্রারম্ভিক তারিখ
+Opening Qty|প্রারম্ভিক পরিমাণ
+Opening Rate|প্রারম্ভিক দর
+Opening Rate (cost)|প্রারম্ভিক দর (ক্রয়মূল্য)
+Opening Stock|প্রারম্ভিক স্টক
+Opening balances saved|প্রারম্ভিক জের সংরক্ষিত হয়েছে
+Opening date|প্রারম্ভিক তারিখ
+Opening date (for all)|প্রারম্ভিক তারিখ (সবার জন্য)
+Opening stock saved|প্রারম্ভিক স্টক সংরক্ষিত হয়েছে
+Operating Expenses|পরিচালন ব্যয়
+Original invoice no|মূল চালান নং
+Other|অন্যান্য
+Other Contact Number|অন্য যোগাযোগ নম্বর
+Other Phone|অন্য ফোন
+Other Income (negative expense entries)|অন্যান্য আয় (ঋণাত্মক খরচ এন্ট্রি)
+Out|বহির্গত
+Out (Sale / Return)|বহির্গত (বিক্রয় / ফেরত)
+Outlet|আউটলেট
+Outlets|আউটলেটসমূহ
+Outstanding|বকেয়া
+Overtime|ওভারটাইম
+Overview|সারসংক্ষেপ
+Owner Withdrawal|মালিকের উত্তোলন
+POS 80mm (thermal)|POS ৮০ মিমি (থার্মাল)
+Page|পেজ
+Paid|পরিশোধ
+Paid / Received|পরিশোধ / গ্রহণ
+Paid / Refund|পরিশোধ / ফেরত
+Paid Seal|পরিশোধিত সিল
+Paid amount is more than the bill total. Save anyway?|পরিশোধের পরিমাণ বিলের চেয়ে বেশি। তবুও সংরক্ষণ করবেন?
+Paid at invoice|চালানে পরিশোধ
+Paid at voucher|ভাউচারে পরিশোধ
+Paid from|যে হিসাব থেকে পরিশোধ
+Paid from Account|যে হিসাব থেকে পরিশোধ
+Paid to|প্রদান করা হয়েছে
+Paid to Suppliers|সরবরাহকারীকে পরিশোধ
+Paper Size|কাগজের সাইজ
+Partial Seal (Bangla)|আংশিক সিল (বাংলা)
+Partial Seal Text|আংশিক সিলের লেখা
+Particulars|বিবরণ
+Parties|পার্টি
+Party|পার্টি
+Party / Note|পার্টি / নোট
+Party Period Summary (Opening, Bills, Paid, Closing)|পার্টির সময়ভিত্তিক সারসংক্ষেপ (প্রারম্ভিক, বিল, পরিশোধ, সমাপনী)
+Password|পাসওয়ার্ড
+Password changed|পাসওয়ার্ড পরিবর্তন হয়েছে
+Password must be at least 4 characters|পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে
+Passwords do not match|পাসওয়ার্ড মিলছে না
+Pay (to supplier)|পরিশোধ (সরবরাহকারীকে)
+Pay full|পূর্ণ পরিশোধ
+Pay to Supplier|সরবরাহকারীকে পরিশোধ
+Payable|দেনা
+Payable (Cr)|দেনা (ক্রেডিট)
+Payable (we owe them) — Cr|দেনা (আমরা তাদের কাছে ঋণী) — ক্রেডিট
+Payment|পরিশোধ
+Payment Account|পেমেন্ট হিসাব
+Payment Made|পরিশোধ করা হয়েছে
+Payment Received|টাকা গ্রহণ
+Payment date|পরিশোধের তারিখ
+Phone|ফোন
+Physical count correction|সরেজমিন গণনা অনুযায়ী সংশোধন
+Pick any report on the left. Every report can be filtered by date range (today, this month, fiscal year, custom...), printed and exported to Excel (CSV).|বাম পাশ থেকে যেকোনো রিপোর্ট বাছাই করুন। প্রতিটি রিপোর্ট তারিখ অনুযায়ী (আজ, এই মাস, অর্থবছর, নিজের পছন্দমতো...) ফিল্টার, প্রিন্ট ও এক্সেলে (CSV) রপ্তানি করা যায়।
+Please confirm|অনুগ্রহ করে নিশ্চিত করুন
+Please select|অনুগ্রহ করে বাছাই করুন
+Please select a party|অনুগ্রহ করে পার্টি বাছাই করুন
+Preferences|পছন্দসমূহ
+Previous & current balance|পূর্বের ও বর্তমান জের
+Previous Balance|পূর্বের জের
+Principal|আসল
+Principal Amount|আসলের পরিমাণ
+Principal Paid|আসল পরিশোধ
+Print|প্রিন্ট
+Print Receipt|রসিদ প্রিন্ট
+Printed by|প্রিন্ট করেছেন
+Printing is not available here|এখানে প্রিন্ট করা যাচ্ছে না
+Product|পণ্য
+Product Code|পণ্য কোড
+Product Name|পণ্যের নাম
+Product Stock History (Item Ledger)|পণ্যের স্টক ইতিহাস (আইটেম খতিয়ান)
+Product code|পণ্য কোড
+Product-wise Purchase Summary|পণ্য অনুযায়ী ক্রয় সারসংক্ষেপ
+Product-wise Sales Summary (with Profit)|পণ্য অনুযায়ী বিক্রয় সারসংক্ষেপ (মুনাফাসহ)
+Products|পণ্যসমূহ
+Profit|মুনাফা
+Profit & Loss Statement|লাভ-ক্ষতির হিসাব
+Profit / Interest Amount|মুনাফা / সুদের পরিমাণ
+Profit / Interest Rate % (yearly)|মুনাফা / সুদের হার % (বার্ষিক)
+Profit Paid|মুনাফা পরিশোধ
+Proprietor|প্রোপ্রাইটর
+Proprietor (Bangla)|প্রোপ্রাইটর (বাংলা)
+Proprietor name|প্রোপ্রাইটরের নাম
+Purchase|ক্রয়
+Purchase Detail (Item-wise)|ক্রয়ের বিবরণ (আইটেম অনুযায়ী)
+Purchase List|ক্রয়ের তালিকা
+Purchase Price|ক্রয়মূল্য
+Purchase Register|ক্রয় রেজিস্টার
+Purchase Return|ক্রয় ফেরত
+Purchase Return Register|ক্রয় ফেরত রেজিস্টার
+Purchase Title (Bangla)|ক্রয়ের শিরোনাম (বাংলা)
+Purchase Voucher Title|ক্রয় ভাউচারের শিরোনাম
+Purchases|ক্রয়
+Qty|পরিমাণ
+Quantity|পরিমাণ
+Quantity (+ add / − reduce)|পরিমাণ (+ যোগ / − বিয়োগ)
+Quantity cannot be zero|পরিমাণ শূন্য হতে পারবে না
+Rate|দর
+Rate (cost)|দর (ক্রয়মূল্য)
+Rate (optional)|দর (ঐচ্ছিক)
+Realized Profit|অর্জিত মুনাফা
+Reason|কারণ
+Receipt|রসিদ
+Receipt No|রসিদ নং
+Receivable|পাওনা
+Receivable (Dr)|পাওনা (ডেবিট)
+Receivable (they owe us) — Dr|পাওনা (তারা আমাদের কাছে ঋণী) — ডেবিট
+Receive (from customer)|গ্রহণ (ক্রেতার কাছ থেকে)
+Receive / Pay|গ্রহণ / পরিশোধ
+Receive from Customer|ক্রেতার কাছ থেকে আদায়
+Received|গৃহীত
+Received from|গ্রহণ করা হয়েছে
+Received into / Paid from Account|যে হিসাবে গ্রহণ / যে হিসাব থেকে পরিশোধ
+Recent Transactions|সাম্প্রতিক লেনদেন
+Ref|রেফারেন্স
+Reference / Site|রেফারেন্স / সাইট
+Refund|ফেরত
+Reminder: last backup was more than 3 days ago. Settings → Backup & Data.|স্মরণিকা: সর্বশেষ ব্যাকআপ ৩ দিনের বেশি আগে নেওয়া হয়েছে। সেটিংস → ব্যাকআপ ও ডাটা।
+Remove|সরান
+Remove logo|লোগো সরান
+Rename|নাম পরিবর্তন
+Rename the Stock Business or add other side businesses. Each one gets its own menu, items, opening inventory, transactions, expense heads and reports.|স্টক ব্যবসার নাম পরিবর্তন করুন বা অন্য পার্শ্ব ব্যবসা যোগ করুন। প্রতিটির নিজস্ব মেনু, আইটেম, প্রারম্ভিক মজুদ, লেনদেন, খরচের খাত ও রিপোর্ট থাকবে।
+Reorder|রি-অর্ডার
+Reorder Level|রি-অর্ডার লেভেল
+Report|রিপোর্ট
+Reports|রিপোর্ট
+Reset invoice design to default?|চালানের ডিজাইন ডিফল্টে ফেরত নেবেন?
+Reset to default|ডিফল্টে ফেরত
+Restore|পুনরুদ্ধার
+Restore this backup? Current data will be replaced.|এই ব্যাকআপ পুনরুদ্ধার করবেন? বর্তমান তথ্য প্রতিস্থাপিত হবে।
+Returns|ফেরত
+Returns List|ফেরতের তালিকা
+Right Signature|ডান পাশের স্বাক্ষর
+Right Signature (Bangla)|ডান পাশের স্বাক্ষর (বাংলা)
+Rocket|রকেট
+Role|ভূমিকা
+Salary|বেতন
+Salary Sheet|বেতন শিট
+Salary Sheet (Month)|বেতন শিট (মাস)
+Salary sheet saved. Paid amounts are posted to expenses (Staff Salary).|বেতন শিট সংরক্ষিত হয়েছে। পরিশোধিত টাকা খরচে (কর্মচারীর বেতন) যুক্ত হয়েছে।
+Sale|বিক্রয়
+Sale Price|বিক্রয়মূল্য
+Sale Value|বিক্রয়মূল্যে মূল্য
+Sales|বিক্রয়
+Sales Detail (Item-wise)|বিক্রয়ের বিবরণ (আইটেম অনুযায়ী)
+Sales Invoice|বিক্রয় চালান
+Sales Invoice Title|বিক্রয় চালানের শিরোনাম
+Sales List|বিক্রয়ের তালিকা
+Sales Register (Invoice-wise)|বিক্রয় রেজিস্টার (চালান অনুযায়ী)
+Sales Return|বিক্রয় ফেরত
+Sales Return Register|বিক্রয় ফেরত রেজিস্টার
+Sales Title (Bangla)|বিক্রয়ের শিরোনাম (বাংলা)
+Sales vs Purchase — last 14 days|বিক্রয় বনাম ক্রয় — গত ১৪ দিন
+Save|সংরক্ষণ
+Save & New|সংরক্ষণ ও নতুন
+Save & Print|সংরক্ষণ ও প্রিন্ট
+Save All|সব সংরক্ষণ
+Save Salary Sheet|বেতন শিট সংরক্ষণ
+Saved successfully|সফলভাবে সংরক্ষিত হয়েছে
+Seal Colour|সিলের রং
+Seal Text|সিলের লেখা
+Seal Text (Bangla)|সিলের লেখা (বাংলা)
+Search no, party, product...|নং, পার্টি, পণ্য খুঁজুন...
+Search products, parties, invoices, pages... (Ctrl+K)|পণ্য, পার্টি, চালান, পেজ খুঁজুন... (Ctrl+K)
+Search reports...|রিপোর্ট খুঁজুন...
+Select expense head|খরচের খাত বাছাই করুন
+Select item and quantity|আইটেম ও পরিমাণ বাছাই করুন
+Select payment account|পেমেন্ট হিসাব বাছাই করুন
+Sell|বিক্রয়
+Settings|সেটিংস
+Settings saved|সেটিংস সংরক্ষিত হয়েছে
+Shortage|ঘাটতি
+Show|দেখান
+Show DUE seal when unpaid|বাকি থাকলে বাকি সিল দেখান
+Show PAID seal|পরিশোধিত সিল দেখান
+Show software credit|সফটওয়্যার নির্মাতার নাম দেখান
+Side Business|পার্শ্ব ব্যবসা
+Side Business Fund by Account (Outlet / Bank)|হিসাব অনুযায়ী পার্শ্ব ব্যবসার ফান্ড (আউটলেট / ব্যাংক)
+Side Business Holdings / Inventory|পার্শ্ব ব্যবসার মজুদ
+Side Business Summary|পার্শ্ব ব্যবসার সারসংক্ষেপ
+Side Business Transactions|পার্শ্ব ব্যবসার লেনদেন
+Side Businesses|পার্শ্ব ব্যবসাসমূহ
+Sign in|লগইন
+Signature|স্বাক্ষর
+Signature lines|স্বাক্ষরের লাইন
+Size|সাইজ
+Sizes|সাইজসমূহ
+Software Language|সফটওয়্যারের ভাষা
+Software by|সফটওয়্যার নির্মাতা
+Staff|কর্মচারী
+Staff & Salary|কর্মচারী ও বেতন
+Staff List|কর্মচারীর তালিকা
+Staff-wise Salary History|কর্মচারী অনুযায়ী বেতনের ইতিহাস
+Start|শুরু
+Start Date|শুরুর তারিখ
+Statement|স্টেটমেন্ট
+Status|অবস্থা
+Stock|স্টক
+Stock Adjustment|স্টক সমন্বয়
+Stock Adjustment Report|স্টক সমন্বয় রিপোর্ট
+Stock History|স্টক ইতিহাস
+Stock Reports|স্টক রিপোর্ট
+Stock Status|স্টকের অবস্থা
+Stock Summary (Opening, In, Out, Closing)|স্টক সারসংক্ষেপ (প্রারম্ভিক, আগত, বহির্গত, সমাপনী)
+Stock Valuation (As of date)|স্টকের মূল্যায়ন (নির্দিষ্ট তারিখে)
+Stock Value|স্টকের মূল্য
+Stock and balances will be updated.|স্টক ও জের আপডেট হবে।
+Subtotal|মোট
+Supplier|সরবরাহকারী
+Supplier Balances (Payable List)|সরবরাহকারীর দেনার তালিকা
+Supplier Ledger / Statement|সরবরাহকারীর খতিয়ান / স্টেটমেন্ট
+Supplier Payment Report|সরবরাহকারীকে পরিশোধ রিপোর্ট
+Supplier-wise Purchase|সরবরাহকারী অনুযায়ী ক্রয়
+Suppliers|সরবরাহকারীগণ
+System|সিস্টেম
+Tagline|ট্যাগলাইন
+Tagline (Bangla)|ট্যাগলাইন (বাংলা)
+Taken|গৃহীত
+Term (months)|মেয়াদ (মাস)
+Terms & Conditions|শর্তাবলী
+Terms (Bangla)|শর্তাবলী (বাংলা)
+Test Print|টেস্ট প্রিন্ট
+The first administrator must stay admin|প্রথম অ্যাডমিনকে অ্যাডমিনই থাকতে হবে
+Theme|থিম
+Theme Colour|থিমের রং
+This Fiscal Year (Jul-Jun)|চলতি অর্থবছর (জুলাই-জুন)
+This Month|এই মাস
+This Week|এই সপ্তাহ
+This Year|এই বছর
+This account has transactions and cannot be deleted.|এই হিসাবে লেনদেন আছে, মোছা যাবে না।
+This business has items or transactions.|এই ব্যবসায় আইটেম বা লেনদেন আছে।
+This entry comes from the salary sheet. Edit it there.|এই এন্ট্রি বেতন শিট থেকে এসেছে। সেখানে সম্পাদনা করুন।
+This head has entries and cannot be deleted.|এই খাতে এন্ট্রি আছে, মোছা যাবে না।
+This item has transactions.|এই আইটেমের লেনদেন আছে।
+This number already exists|এই নম্বর আগে থেকেই আছে
+This party has transactions and cannot be deleted.|এই পার্টির লেনদেন আছে, মোছা যাবে না।
+This product is used in transactions. Mark it inactive instead.|এই পণ্য লেনদেনে ব্যবহৃত হয়েছে। মোছার বদলে নিষ্ক্রিয় করুন।
+This will delete ALL invoices, payments, expenses, loans and side business transactions. Take a backup first. Continue?|এতে সব চালান, পরিশোধ, খরচ, ঋণ ও পার্শ্ব ব্যবসার লেনদেন মুছে যাবে। আগে ব্যাকআপ নিন। চালিয়ে যাবেন?
+Till date|আজ পর্যন্ত
+Time|সময়
+To|প্রতি
+To Account|যে হিসাবে
+Today|আজ
+Today's Sales|আজকের বিক্রয়
+Today's Collection|আজকের আদায়
+This Month Sales|এই মাসের বিক্রয়
+This Month Purchase|এই মাসের ক্রয়
+Total Receivable|মোট পাওনা
+Total Payable|মোট দেনা
+Month Expenses|এই মাসের খরচ
+Loan Outstanding|ঋণ বকেয়া
+Top Customer Dues|সর্বোচ্চ ক্রেতা বকেয়া
+Total|মোট
+Total (all time)|মোট (শুরু থেকে)
+Total Expense|মোট খরচ
+Total Expenses|মোট খরচ
+Total Net Profit (all businesses)|মোট নিট মুনাফা (সব ব্যবসা)
+Transaction|লেনদেন
+Transactions|লেনদেন
+Transfer|ট্রান্সফার
+Transfer from|ট্রান্সফার এসেছে
+Transfer to|ট্রান্সফার গেছে
+Transfers / Deposits / Withdrawals|ট্রান্সফার / জমা / উত্তোলন
+Type|ধরন
+Type product name/code/size to search. Enter on Rate adds a new line; Enter on an empty product goes to Discount.|খুঁজতে পণ্যের নাম/কোড/সাইজ লিখুন। দরের ঘরে Enter দিলে নতুন লাইন যোগ হবে; খালি পণ্যে Enter দিলে ছাড়ের ঘরে যাবে।
+Type to search...|খুঁজতে লিখুন...
+Unit|একক
+Unit column|একক কলাম
+Units|এককসমূহ
+Unrealized Gain|অনর্জিত মুনাফা
+Use Bangla digits in Bangla mode|বাংলা মোডে বাংলা সংখ্যা ব্যবহার
+Used by products.|পণ্যে ব্যবহৃত হয়েছে।
+Used for|যার জন্য ব্যবহৃত
+Used in transactions.|লেনদেনে ব্যবহৃত হয়েছে।
+User|ব্যবহারকারী
+User (custom access)|ব্যবহারকারী (নির্দিষ্ট অ্যাক্সেস)
+User Activity Log|ব্যবহারকারীর কার্যকলাপ লগ
+Username|ইউজারনেম
+Username already exists|এই ইউজারনেম আগে থেকেই আছে
+Users|ব্যবহারকারীগণ
+Users & Access|ব্যবহারকারী ও অ্যাক্সেস
+Value|মূল্য
+Vehicle|গাড়ি
+Vehicle & delivery info|গাড়ি ও ডেলিভারির তথ্য
+Vehicle / Truck No|গাড়ি / ট্রাক নং
+Verse of the Day|আজকের আয়াত
+View / Print|দেখুন / প্রিন্ট
+Voucher|ভাউচার
+Voucher No|ভাউচার নং
+Vouchers|ভাউচার
+Warning: selling more than holding|সতর্কতা: মজুদের চেয়ে বেশি বিক্রি হচ্ছে
+Watermark Text|ওয়াটারমার্ক লেখা
+With due|বাকিসহ
+Withdrawal|উত্তোলন
+Wrong username or password|ভুল ইউজারনেম বা পাসওয়ার্ড
+Yes, continue|হ্যাঁ, চালিয়ে যান
+Yesterday|গতকাল
+You do not have access to this section.|এই অংশে আপনার অ্যাক্সেস নেই।
+Zero|শূন্য
+at average cost|গড় ক্রয়মূল্যে
+from customers|ক্রেতাদের কাছে
+to suppliers|সরবরাহকারীদের কাছে
+invoices|টি চালান
+is required|আবশ্যক
+moves to next field|পরের ঘরে যায়
+net of returns|ফেরত বাদে
+new purchase|নতুন ক্রয়
+new sale|নতুন বিক্রয়
+collection|আদায়
+save|সংরক্ষণ
+search|খোঁজ
+and press Show|এবং "দেখান" চাপুন
+customer|ক্রেতা
+supplier|সরবরাহকারী
+product|পণ্য
+loan|ঋণ
+Expense / Earning|খরচ / আয়
+Income|আয়
+Received|গৃহীত
+Customer Signature|ক্রেতার স্বাক্ষর
+Product|পণ্য
+Category specific details|ক্যাটাগরি অনুযায়ী বিবরণ
+Proprietor|প্রোপ্রাইটর
+Prepared by|প্রস্তুতকারী
+Edit|সম্পাদনা
+Language|ভাষা
+Holding (cost)|মজুদ (ক্রয়মূল্যে)
+Add: Carrying & Labour charged to customers|যোগ: ক্রেতার কাছ থেকে নেওয়া গাড়ি ভাড়া ও লেবার
+Less: Discount|বাদ: ছাড়
+Less: Sales Return|বাদ: বিক্রয় ফেরত
+Less: Cost of Goods Sold (avg cost)|বাদ: বিক্রীত পণ্যের ব্যয় (গড় মূল্যে)
+Less: Loan Profit / Interest Paid|বাদ: ঋণের মুনাফা / সুদ পরিশোধ
+Add: Profit received on loans given|যোগ: প্রদত্ত ঋণের প্রাপ্ত মুনাফা
+Fund Withdrawn|ফান্ড উত্তোলন
+Fund Invested|ফান্ড বিনিয়োগ
+Stock Business|স্টক ব্যবসা
+Choose|বাছাই
+Excel|এক্সেল
+Google Sheets|গুগল শিট
+Download as Excel (.xlsx)|এক্সেল (.xlsx) হিসেবে ডাউনলোড
+Open in Google Sheets|গুগল শিটে খুলুন
+Excel file downloaded. In Google Sheets choose File → Import → Upload and select that file.|এক্সেল ফাইল ডাউনলোড হয়েছে। গুগল শিটে File → Import → Upload থেকে ফাইলটি বাছাই করুন।
+Excel Backup (.xlsx)|এক্সেল ব্যাকআপ (.xlsx)
+JSON Backup|JSON ব্যাকআপ
+The Excel backup has one readable sheet for every part of the business (products, parties, sales, purchases, payments, expenses, loans, stock business, logs…) and can also be restored here. Google Sheets: upload the .xlsx file to Google Drive or use File → Import.|এক্সেল ব্যাকআপে ব্যবসার প্রতিটি অংশের (পণ্য, পার্টি, বিক্রয়, ক্রয়, পরিশোধ, খরচ, ঋণ, স্টক ব্যবসা, লগ…) আলাদা পাঠযোগ্য শিট থাকে এবং এখান থেকে পুনরুদ্ধারও করা যায়। গুগল শিট: .xlsx ফাইলটি গুগল ড্রাইভে আপলোড করুন বা File → Import ব্যবহার করুন।
+No backup taken yet.|এখনো কোনো ব্যাকআপ নেওয়া হয়নি।
+Choose an Excel (.xlsx) or JSON backup file to restore. This replaces all current data.|পুনরুদ্ধারের জন্য এক্সেল (.xlsx) বা JSON ব্যাকআপ ফাইল বাছাই করুন। এতে বর্তমান সব তথ্য প্রতিস্থাপিত হবে।
+Both actions need your password and automatically download a full Excel backup first.|দুটি কাজেই আপনার পাসওয়ার্ড লাগবে এবং আগে স্বয়ংক্রিয়ভাবে পূর্ণ এক্সেল ব্যাকআপ ডাউনলোড হবে।
+ALL invoices, payments, expenses, loans, salary and side business transactions will be deleted. Products, parties, opening balances, settings and users stay.|সব চালান, পরিশোধ, খরচ, ঋণ, বেতন ও পার্শ্ব ব্যবসার লেনদেন মুছে যাবে। পণ্য, পার্টি, প্রারম্ভিক জের, সেটিংস ও ব্যবহারকারী থাকবে।
+EVERYTHING will be erased — products, parties, transactions, settings and users — and the software will start fresh.|সবকিছু মুছে যাবে — পণ্য, পার্টি, লেনদেন, সেটিংস ও ব্যবহারকারী — এবং সফটওয়্যার নতুন করে শুরু হবে।
+Only the administrator can use these.|শুধু অ্যাডমিন এগুলো ব্যবহার করতে পারেন।
+Your password|আপনার পাসওয়ার্ড
+Enter your own login password.|আপনার নিজের লগইন পাসওয়ার্ড দিন।
+A full Excel backup (.xlsx) of all data will download automatically. Keep it safe — it can restore everything.|সব তথ্যের পূর্ণ এক্সেল ব্যাকআপ (.xlsx) স্বয়ংক্রিয়ভাবে ডাউনলোড হবে। নিরাপদে রাখুন — এটি দিয়ে সবকিছু ফেরত আনা যাবে।
+Then confirm once more to continue.|এরপর আরেকবার নিশ্চিত করুন।
+Wrong password|ভুল পাসওয়ার্ড
+Backup failed — nothing was deleted.|ব্যাকআপ ব্যর্থ — কিছুই মোছা হয়নি।
+Excel backup downloaded|এক্সেল ব্যাকআপ ডাউনলোড হয়েছে
+Check that the file is saved, then continue.|ফাইলটি সংরক্ষিত হয়েছে কিনা দেখে নিন, তারপর চালিয়ে যান।
+Cancelled — nothing was deleted.|বাতিল — কিছুই মোছা হয়নি।
+Download Excel Backup & Continue|এক্সেল ব্যাকআপ ডাউনলোড করে চালিয়ে যান
+Last backup was|সর্বশেষ ব্যাকআপ
+days ago|দিন আগে
+Download an Excel backup and keep it on a pen drive or Google Drive.|এক্সেল ব্যাকআপ ডাউনলোড করে পেনড্রাইভ বা গুগল ড্রাইভে রাখুন।
+Search|খোঁজ
+Money Receipt Design|মানি রসিদের ডিজাইন
+Use default logo|ডিফল্ট লোগো ব্যবহার
+Receipt Language|রসিদের ভাষা
+Same as invoice|চালানের মতো
+Money Receipt Title|মানি রসিদের শিরোনাম
+Money Receipt Title (Bangla)|মানি রসিদের শিরোনাম (বাংলা)
+Payment Voucher Title|পেমেন্ট ভাউচারের শিরোনাম
+Payment Voucher Title (Bangla)|পেমেন্ট ভাউচারের শিরোনাম (বাংলা)
+"Received from" text|"গ্রহণ করা হলো" লেখা
+"Received from" text (Bangla)|"গ্রহণ করা হলো" লেখা (বাংলা)
+"Paid to" text|"প্রাপক" লেখা
+"Paid to" text (Bangla)|"প্রাপক" লেখা (বাংলা)
+Show on receipt|রসিদে যা দেখাবে
+Previous balance|পূর্বের জের
+Balance after this|বর্তমান জের
+Payment method & account|পরিশোধের মাধ্যম ও হিসাব
+Extra header line|অতিরিক্ত হেডার লাইন
+Seal|সিল
+Show seal|সিল দেখান
+Seal on money receipt|মানি রসিদের সিল
+Seal on money receipt (Bangla)|মানি রসিদের সিল (বাংলা)
+Seal on payment voucher|পেমেন্ট ভাউচারের সিল
+Seal on payment voucher (Bangla)|পেমেন্ট ভাউচারের সিল (বাংলা)
+Signatures & Footer|স্বাক্ষর ও ফুটার
+Left signature (receipt)|বাম স্বাক্ষর (রসিদ)
+Left signature (receipt, Bangla)|বাম স্বাক্ষর (রসিদ, বাংলা)
+Left signature (payment)|বাম স্বাক্ষর (পরিশোধ)
+Left signature (payment, Bangla)|বাম স্বাক্ষর (পরিশোধ, বাংলা)
+Logo, colour and business details come from Business Info and Invoice Design.|লোগো, রং ও ব্যবসার তথ্য "ব্যবসার তথ্য" ও "চালানের ডিজাইন" থেকে নেওয়া হয়।
+Reset money receipt design to default?|মানি রসিদের ডিজাইন ডিফল্টে ফেরত নেবেন?
+Bangla Font|বাংলা ফন্ট
+Bangla font|বাংলা ফন্ট
+Font name|ফন্টের নাম
+Bangla text size (%)|বাংলা লেখার আকার (%)
+A font file is saved inside the software and will be used.|সফটওয়্যারের ভেতরে একটি ফন্ট ফাইল সংরক্ষিত আছে, সেটিই ব্যবহার হবে।
+This font is installed on this computer.|এই ফন্টটি এই কম্পিউটারে ইনস্টল করা আছে।
+This font may not be installed on this computer. Install it, or upload the font file below.|এই ফন্টটি সম্ভবত এই কম্পিউটারে নেই। ইনস্টল করুন অথবা নিচে ফন্ট ফাইল আপলোড করুন।
+Font file is too large (max 1.8 MB)|ফন্ট ফাইল অনেক বড় (সর্বোচ্চ ১.৮ MB)
+Font saved|ফন্ট সংরক্ষিত হয়েছে
+SutonnyMJ is a Bijoy (ANSI) font and cannot show Unicode Bangla. This software uses SutonnyOMJ — the Unicode version of the same Sutonny letters, installed with Bijoy 52 / Bijoy Bayanno. If it is not installed, upload the SutonnyOMJ .ttf file here once.|SutonnyMJ একটি বিজয় (ANSI) ফন্ট, এটি ইউনিকোড বাংলা দেখাতে পারে না। এই সফটওয়্যার SutonnyOMJ ব্যবহার করে — একই সুতন্বী অক্ষরের ইউনিকোড সংস্করণ, যা বিজয় ৫২ / বিজয় বায়ান্নর সাথে ইনস্টল হয়। ইনস্টল না থাকলে একবার SutonnyOMJ .ttf ফাইলটি এখানে আপলোড করুন।
+Upload font file|ফন্ট ফাইল আপলোড
+Remove saved font|সংরক্ষিত ফন্ট সরান
+Bangla Names|বাংলা নাম
+Products, brands and sizes get a Bangla name automatically so Bangla invoices are fully in Bangla. You can correct any name in Products → Edit → Name (Bangla).|বাংলা চালান সম্পূর্ণ বাংলায় করতে পণ্য, ব্র্যান্ড ও সাইজের বাংলা নাম স্বয়ংক্রিয়ভাবে দেওয়া হয়। যেকোনো নাম পণ্য → সম্পাদনা → নাম (বাংলা) থেকে ঠিক করা যায়।
+Fill missing Bangla names|অনুপস্থিত বাংলা নাম পূরণ
+Updated|আপডেট হয়েছে
+Add any missing standard rods, MS angle / flat / square / round / channel, MS sheets & CI sheets, cement brands, sand, stone and brick? Existing products are not changed.|তালিকায় না থাকা স্ট্যান্ডার্ড রড, এমএস অ্যাঙ্গেল / ফ্ল্যাট / স্কয়ার / রাউন্ড / চ্যানেল, এমএস শিট ও ঢেউ টিন, সিমেন্ট ব্র্যান্ড, বালু, পাথর ও ইট যোগ করবেন? আগের পণ্য পরিবর্তন হবে না।
+Standard product list added|স্ট্যান্ডার্ড পণ্য তালিকা যোগ হয়েছে
+products|টি পণ্য
+Add Standard List|স্ট্যান্ডার্ড তালিকা যোগ
+Add any missing standard rods, MS angle / flat / square / round / channel, cement brands, sand, stone and brick? Existing products are not changed.|তালিকায় না থাকা স্ট্যান্ডার্ড রড, এমএস অ্যাঙ্গেল / ফ্ল্যাট / স্কয়ার / রাউন্ড / চ্যানেল, সিমেন্ট ব্র্যান্ড, বালু, পাথর ও ইট যোগ করবেন? আগের পণ্য পরিবর্তন হবে না।
+Added|যোগ হয়েছে
+Everything is already in the list|সবকিছু আগে থেকেই তালিকায় আছে
+MS Angle|এমএস অ্যাঙ্গেল
+Type expense head to track... (empty = all)|কোন খরচের খাত দেখবেন লিখুন... (খালি = সব)
+All expense heads|সব খরচের খাত
+Note / details contains...|নোট / বিবরণে আছে...
+Heads|খাত
+Print Money Receipt|মানি রসিদ প্রিন্ট
+Saved|সংরক্ষিত
+Payment Voucher|পেমেন্ট ভাউচার
+Press Enter or click Print to print the money receipt. Press Esc to skip.|মানি রসিদ প্রিন্ট করতে Enter চাপুন বা প্রিন্টে ক্লিক করুন। বাদ দিতে Esc চাপুন।
+Press Enter or click Print to print now. Press Esc to skip.|এখনই প্রিন্ট করতে Enter চাপুন বা প্রিন্টে ক্লিক করুন। বাদ দিতে Esc চাপুন।
+Close|বন্ধ
+Old Balance|পূর্বের জের
+This Receipt (−)|এই গ্রহণ (−)
+This Payment (+)|এই পরিশোধ (+)
+New Balance|নতুন জের
+Type the party name, mobile or area and press Enter to select. Nothing is saved until you press Save.|পার্টির নাম, মোবাইল বা এলাকা লিখে Enter চাপুন। "সংরক্ষণ" না চাপা পর্যন্ত কিছুই সংরক্ষিত হবে না।
+Show print window automatically after saving a sale / purchase / payment|বিক্রয় / ক্রয় / পরিশোধ সংরক্ষণের পর স্বয়ংক্রিয়ভাবে প্রিন্ট উইন্ডো দেখান
+Menu|মেনু
+Home|হোম
+Company Commission|কোম্পানির কমিশন
+Commission|কমিশন
+Commission type|কমিশনের ধরন
+Rate / %  / Amount|দর / % / টাকা
+Commission amount|কমিশনের পরিমাণ
+Settlement|নিষ্পত্তি
+Per unit (Tk/ton, Tk/bag)|প্রতি একক (টাকা/টন, টাকা/ব্যাগ)
+Percent of subtotal (%)|মোটের শতাংশ (%)
+Fixed amount|নির্দিষ্ট টাকা
+Adjust now — less from this bill|এখনই সমন্বয় — এই বিল থেকে বাদ
+Receive / adjust later|পরে গ্রহণ / সমন্বয়
+pending|বাকি
+deducted|বাদ দেওয়া হয়েছে
+receivable later|পরে প্রাপ্য
+Commission adjusted with balance|কমিশন জেরের সাথে সমন্বয়
+Commission received from|কমিশন গ্রহণ
+Purchase Commission|ক্রয় কমিশন
+Adjust / Receive Commission|কমিশন সমন্বয় / গ্রহণ
+Commission Report|কমিশন রিপোর্ট
+Total Commission Earned|মোট অর্জিত কমিশন
+Adjusted on bill (now)|বিলে সমন্বয় (এখনই)
+Pending (to receive later)|বাকি (পরে প্রাপ্য)
+Received / Adjusted later|পরে গৃহীত / সমন্বিত
+Set commission on each purchase (per ton / per bag / % / fixed). "Adjust now" reduces that bill. "Receive later" keeps it pending here until you adjust it with the supplier balance or receive it in cash / bank.|প্রতিটি ক্রয়ে কমিশন দিন (প্রতি টন / প্রতি ব্যাগ / % / নির্দিষ্ট)। "এখনই সমন্বয়" দিলে সেই বিল কমবে। "পরে গ্রহণ" দিলে সরবরাহকারীর জেরের সাথে সমন্বয় বা নগদ / ব্যাংকে গ্রহণ না করা পর্যন্ত এখানে বাকি থাকবে।
+Supplier-wise|সরবরাহকারী অনুযায়ী
+Purchases with commission|কমিশনসহ ক্রয়
+Adjustments / Receipts|সমন্বয় / গ্রহণ
+Adjusted with balance|জেরের সাথে সমন্বয়
+Received cash / bank|নগদ / ব্যাংকে গ্রহণ
+Pending|বাকি
+Settle|নিষ্পত্তি
+Adjusted now|এখনই সমন্বিত
+Later|পরে
+Percent|শতাংশ
+Per unit|প্রতি একক
+Fixed|নির্দিষ্ট
+How|কীভাবে
+Received in cash / bank|নগদ / ব্যাংকে গ্রহণ
+Adjusted with supplier balance|সরবরাহকারীর জেরের সাথে সমন্বয়
+Pending commission|বাকি কমিশন
+Adjust with supplier balance (reduce payable)|সরবরাহকারীর জেরের সাথে সমন্বয় (দেনা কমবে)
+Received into Account|যে হিসাবে গ্রহণ
+How is it settled?|কীভাবে নিষ্পত্তি হলো?
+Reference|রেফারেন্স
+e.g. company credit note no|যেমন কোম্পানির ক্রেডিট নোট নং
+Purchase Commission Details|ক্রয় কমিশনের বিবরণ
+Commission Receivable by Supplier|সরবরাহকারী অনুযায়ী প্রাপ্য কমিশন
+Commission Adjustments / Receipts|কমিশন সমন্বয় / গ্রহণ
+Purchase Amount|ক্রয়ের পরিমাণ
+Adjusted Now|এখনই সমন্বিত
+Receivable Later|পরে প্রাপ্য
+Pending = receivable later − adjusted − received, for the selected period.|বাকি = পরে প্রাপ্য − সমন্বিত − গৃহীত (নির্বাচিত সময়ের জন্য)।
+Add: Purchase Commission from companies|যোগ: কোম্পানির ক্রয় কমিশন
+Commission Adjustment|কমিশন সমন্বয়
+Sample Invoice|নমুনা চালান
+Edit History|সম্পাদনার ইতিহাস
+Edited|সম্পাদিত
+time(s)|বার
+last by|সর্বশেষ
+This is a sample with demo data. Change the look in Settings → Invoice Design.|এটি ডেমো তথ্যসহ একটি নমুনা। ডিজাইন বদলাতে সেটিংস → চালানের ডিজাইন দেখুন।
+History|ইতিহাস
+Partly paid|আংশিক পরিশোধিত
+Unpaid|অপরিশোধিত
+Deleted — a copy is kept in Settings → Deleted Data|মুছে ফেলা হয়েছে — একটি কপি সেটিংস → মুছে ফেলা তথ্যে রাখা আছে
+Add New|নতুন যোগ
+Full (Edit & Delete)|পূর্ণ (সম্পাদনা ও মোছা)
+Edit Details|সম্পাদনার বিবরণ
+Edited by|সম্পাদনা করেছেন
+Field|ঘর
+Before (old)|আগে (পুরাতন)
+After (new)|পরে (নতুন)
+No visible field changed|দৃশ্যমান কোনো ঘর পরিবর্তন হয়নি
+Created by|তৈরি করেছেন
+Times edited|সম্পাদনার সংখ্যা
+This entry has never been edited.|এই এন্ট্রি কখনো সম্পাদনা করা হয়নি।
+Version|সংস্করণ
+Restored|পুনরুদ্ধার হয়েছে
+Restore|পুনরুদ্ধার
+Cannot restore this item|এটি পুনরুদ্ধার করা যাচ্ছে না
+This record already exists|এই রেকর্ড আগে থেকেই আছে
+Note: another entry now uses the same number|লক্ষ্য করুন: অন্য একটি এন্ট্রি এখন একই নম্বর ব্যবহার করছে
+Restored successfully|সফলভাবে পুনরুদ্ধার হয়েছে
+All transactions cleared|সব লেনদেন মুছে ফেলা হয়েছে
+All types|সব ধরন
+Created|তৈরি
+Login / Logout|লগইন / লগআউট
+All users|সব ব্যবহারকারী
+All sections|সব অংশ
+Every login, entry, edit, delete, restore and print is recorded here with user and time. It cannot be edited.|প্রতিটি লগইন, এন্ট্রি, সম্পাদনা, মোছা, পুনরুদ্ধার ও প্রিন্ট ব্যবহারকারী ও সময়সহ এখানে রেকর্ড থাকে। এটি সম্পাদনা করা যায় না।
+Every time a saved entry is edited, the old and new values are kept here. Click a row to see exactly what changed.|সংরক্ষিত কোনো এন্ট্রি সম্পাদনা করলেই পুরাতন ও নতুন মান এখানে থাকে। ঠিক কী বদলেছে দেখতে সারিতে ক্লিক করুন।
+Edited At|সম্পাদনার সময়
+Changed Fields|পরিবর্তিত ঘর
+View changes|পরিবর্তন দেখুন
+All versions|সব সংস্করণ
+Deleted At|মোছার সময়
+Deleted entries are not lost — they are kept here with who deleted them and when. You can view or restore them.|মুছে ফেলা এন্ট্রি হারায় না — কে, কখন মুছেছে তাসহ এখানে রাখা থাকে। দেখা বা পুনরুদ্ধার করা যায়।
+Restore this entry?|এই এন্ট্রি পুনরুদ্ধার করবেন?
+Remove permanently from Deleted Data? This cannot be undone.|মুছে ফেলা তথ্য থেকে স্থায়ীভাবে সরাবেন? এটি ফেরত আনা যাবে না।
+Remove permanently|স্থায়ীভাবে সরান
+Deleted Data|মুছে ফেলা তথ্য
+Invoices / Vouchers|চালান / ভাউচার
+Loan Payments|ঋণ পরিশোধ
+Side Business Items|পার্শ্ব ব্যবসার আইটেম
+Bulk Clear|একসাথে মোছা
+Section|অংশ
+Entry|এন্ট্রি
+Value|মান
+Distribution Management System|ডিস্ট্রিবিউশন ম্যানেজমেন্ট সিস্টেম`.split('\n').forEach(l=>{const i=l.indexOf('|');if(i>0)BN[l.slice(0,i)]=l.slice(i+1)});
