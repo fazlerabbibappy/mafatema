@@ -167,6 +167,11 @@ async def main():
     # offline login on a used computer with the NEW password works, with an unknown user fails
     await A.evaluate("logout()"); await A.wait_for_timeout(600); OFFLINE.add('A')
     await sign(A,'fazlerabbibappy','Shahin#2026'); check('offline login on used computer', await A.evaluate("ME&&ME.username"), 'fazlerabbibappy')
+    await A.evaluate("upsert('expenses',{id:'eOff',date:today(),scope:'outlet',headId:'h1',amount:111,acc:'a_cash',createdAt:new Date().toISOString()})")
+    check('no cloud sign-in asked (chip says offline)', (await A.locator('#cloudChip').inner_text()).strip(), '⚠ Offline — will sync')
+    OFFLINE.discard('A'); await A.evaluate("srvReconnect()"); await A.wait_for_timeout(3500)
+    check('reconnected by itself when internet returned', await A.evaluate("srvLive()"), True)
+    check('offline entry uploaded automatically', 'eOff' in srvdocs('expenses'), True); OFFLINE.add('A')
     await A.evaluate("logout()"); await A.wait_for_timeout(300); await sign(A,'user7','bappy1234'); check('offline login refused for user never signed in here', await A.evaluate("!!ME"), False)
     OFFLINE.discard('A'); await sign(A,'fazlerabbibappy','Shahin#2026'); await A.wait_for_timeout(800)
     # server backup + restore

@@ -734,8 +734,9 @@ Fund Withdrawn|ফান্ড উত্তোলন
 Fund Invested|ফান্ড বিনিয়োগ
 Stock Business|স্টক ব্যবসা
 Choose|বাছাই
+Server & Backup|সার্ভার ও ব্যাকআপ
+Not connected right now. It connects by itself as soon as the internet is available — nothing to do.|এখন সংযুক্ত নয়। ইন্টারনেট পেলেই নিজে থেকে সংযুক্ত হবে — কিছু করতে হবে না।
 Offline mode|অফলাইন মোড
-Sign in to sync|সিঙ্কের জন্য সাইন ইন
 Too many wrong passwords — account locked for 5 minutes|অনেকবার ভুল পাসওয়ার্ড — অ্যাকাউন্ট ৫ মিনিটের জন্য লক
 This user is disabled|এই ব্যবহারকারী নিষ্ক্রিয়
 Session expired — please sign in again|সেশনের মেয়াদ শেষ — আবার সাইন ইন করুন
@@ -767,15 +768,12 @@ Records|রেকর্ড
 Restore this server backup? The data on every computer will go back to this point. A backup of the current server data is taken automatically first, and an Excel copy downloads here.|এই সার্ভার ব্যাকআপ পুনরুদ্ধার করবেন? সব কম্পিউটারের তথ্য এই সময়ে ফিরে যাবে। আগে বর্তমান সার্ভার তথ্যের ব্যাকআপ স্বয়ংক্রিয়ভাবে নেওয়া হবে এবং এখানে একটি এক্সেল কপি ডাউনলোড হবে।
 Server backup restored|সার্ভার ব্যাকআপ পুনরুদ্ধার হয়েছে
 No server backups yet.|এখনো কোনো সার্ভার ব্যাকআপ নেই।
-Sign out and sign in again with your username and password (internet needed) to connect this computer to the server.|এই কম্পিউটারকে সার্ভারে যুক্ত করতে সাইন আউট করে আবার ইউজারনেম ও পাসওয়ার্ড দিয়ে সাইন ইন করুন (ইন্টারনেট লাগবে)।
 The server is switched off on this computer.|এই কম্পিউটারে সার্ভার বন্ধ আছে।
-Sign in again|আবার সাইন ইন
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
 No internet. This user can sign in offline only after signing in once on this computer with internet.|ইন্টারনেট নেই। ইন্টারনেট থাকা অবস্থায় এই কম্পিউটারে একবার সাইন ইন করার পরই অফলাইনে সাইন ইন করা যাবে।
 No internet — working offline. Data will sync when internet returns.|ইন্টারনেট নেই — অফলাইনে চলছে। ইন্টারনেট ফিরলে তথ্য সিঙ্ক হবে।
-Signs in with the MA-FATEMA server (internet). Without internet you can still sign in on a computer you used before.|এম.এ-ফাতেমা সার্ভারের মাধ্যমে সাইন ইন হয় (ইন্টারনেট)। ইন্টারনেট ছাড়াও আগে ব্যবহার করা কম্পিউটারে সাইন ইন করা যায়।
 Offline mode (server switched off on this computer).|অফলাইন মোড (এই কম্পিউটারে সার্ভার বন্ধ)।
 Could not take a server backup — nothing was deleted.|সার্ভার ব্যাকআপ নেওয়া যায়নি — কিছুই মোছা হয়নি।
 Cloud off|ক্লাউড বন্ধ
@@ -808,22 +806,11 @@ Status|অবস্থা
 Connected & synced|সংযুক্ত ও সিঙ্ক
 Connecting…|সংযোগ হচ্ছে…
 Not connected|সংযুক্ত নয়
-Cloud account|ক্লাউড অ্যাকাউন্ট
 Cloud version|ক্লাউড সংস্করণ
 Cloud Sync (Supabase)|ক্লাউড সিঙ্ক (সুপাবেস)
 Cloud Sync|ক্লাউড সিঙ্ক
 Keep the same data on every computer and phone. Every change is saved on this computer first and uploaded to your private Supabase database within a few seconds. Without internet the software keeps working and uploads later. A cloud backup copy is also kept automatically every day (last 60 days).|প্রতিটি কম্পিউটার ও ফোনে একই তথ্য রাখুন। প্রতিটি পরিবর্তন আগে এই কম্পিউটারে সংরক্ষিত হয় এবং কয়েক সেকেন্ডের মধ্যে আপনার নিজস্ব সুপাবেস ডাটাবেসে আপলোড হয়। ইন্টারনেট না থাকলেও সফটওয়্যার চলবে, পরে আপলোড হবে। প্রতিদিন স্বয়ংক্রিয়ভাবে একটি ক্লাউড ব্যাকআপও থাকে (শেষ ৬০ দিন)।
-Sign in to cloud|ক্লাউডে সাইন ইন
 Enter email and password|ইমেইল ও পাসওয়ার্ড দিন
-Create cloud account|ক্লাউড অ্যাকাউন্ট তৈরি
-Enter a real email and a password of at least 6 characters|সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন
-Confirm your email|আপনার ইমেইল নিশ্চিত করুন
-A confirmation email was sent to|নিশ্চিতকরণ ইমেইল পাঠানো হয়েছে
-Open it, click the link, then come back and press "Sign in to cloud".|ইমেইলটি খুলে লিংকে ক্লিক করুন, তারপর ফিরে এসে "ক্লাউডে সাইন ইন" চাপুন।
-Connect this computer|এই কম্পিউটার সংযুক্ত করুন
-Use ONE cloud account (email + password) for the whole shop. Sign in with the same account on every computer and phone. This is separate from the software users (user1, user2 …).|পুরো দোকানের জন্য একটি ক্লাউড অ্যাকাউন্ট (ইমেইল + পাসওয়ার্ড) ব্যবহার করুন। প্রতিটি কম্পিউটার ও ফোনে একই অ্যাকাউন্টে সাইন ইন করুন। এটি সফটওয়্যারের ব্যবহারকারী (user1, user2 …) থেকে আলাদা।
-Cloud email|ক্লাউড ইমেইল
-Cloud password|ক্লাউড পাসওয়ার্ড
 Sync now|এখনই সিঙ্ক
 Backup to cloud now|এখনই ক্লাউডে ব্যাকআপ
 Cloud backup saved|ক্লাউড ব্যাকআপ সংরক্ষিত
