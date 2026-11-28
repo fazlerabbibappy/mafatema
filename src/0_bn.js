@@ -734,6 +734,62 @@ Fund Withdrawn|ফান্ড উত্তোলন
 Fund Invested|ফান্ড বিনিয়োগ
 Stock Business|স্টক ব্যবসা
 Choose|বাছাই
+Cloud off|ক্লাউড বন্ধ
+Synced|সিঙ্ক হয়েছে
+Saving…|সংরক্ষণ হচ্ছে…
+Offline — will sync|অফলাইন — পরে সিঙ্ক হবে
+Sync error|সিঙ্ক ত্রুটি
+Confirm email|ইমেইল নিশ্চিত করুন
+Last sync|সর্বশেষ সিঙ্ক
+No internet connection|ইন্টারনেট সংযোগ নেই
+Not signed in to cloud|ক্লাউডে সাইন ইন করা নেই
+Cloud sign-in expired — please sign in again|ক্লাউড সাইন-ইনের মেয়াদ শেষ — আবার সাইন ইন করুন
+Your user was removed or disabled on another computer.|অন্য কম্পিউটারে আপনার ব্যবহারকারী মুছে বা নিষ্ক্রিয় করা হয়েছে।
+New data arrived from another computer. The screen will refresh when you finish this entry.|অন্য কম্পিউটার থেকে নতুন তথ্য এসেছে। এই এন্ট্রি শেষ হলে স্ক্রিন রিফ্রেশ হবে।
+Too many changes at the same time — try Sync now|একই সময়ে অনেক পরিবর্তন — "এখনই সিঙ্ক" চাপুন
+Updated with changes from|পরিবর্তন আপডেট হয়েছে —
+another computer|অন্য কম্পিউটার
+This computer’s data was uploaded to the cloud.|এই কম্পিউটারের তথ্য ক্লাউডে আপলোড হয়েছে।
+Cloud already has data|ক্লাউডে আগে থেকেই তথ্য আছে
+The cloud already has business data, last saved by|ক্লাউডে আগে থেকেই ব্যবসার তথ্য আছে, সর্বশেষ সংরক্ষণ করেছেন
+Choose what to do with the data on THIS computer. An Excel backup of this computer’s data is downloaded first, to be safe.|এই কম্পিউটারের তথ্য নিয়ে কী করবেন বাছাই করুন। নিরাপত্তার জন্য আগে এই কম্পিউটারের তথ্যের এক্সেল ব্যাকআপ ডাউনলোড হবে।
+Merge both|দুটো একসাথে মেলান
+Upload this computer (replace cloud)|এই কম্পিউটারেরটা আপলোড (ক্লাউড প্রতিস্থাপন)
+Use cloud data (recommended)|ক্লাউডের তথ্য ব্যবহার (প্রস্তাবিত)
+Cloud sync paused until you choose.|আপনি বাছাই না করা পর্যন্ত ক্লাউড সিঙ্ক বন্ধ।
+Cloud data loaded on this computer|ক্লাউডের তথ্য এই কম্পিউটারে আনা হয়েছে
+Data merged|তথ্য মেলানো হয়েছে
+Cloud replaced with this computer’s data|ক্লাউডে এই কম্পিউটারের তথ্য রাখা হয়েছে
+Status|অবস্থা
+Connected & synced|সংযুক্ত ও সিঙ্ক
+Connecting…|সংযোগ হচ্ছে…
+Not connected|সংযুক্ত নয়
+Cloud account|ক্লাউড অ্যাকাউন্ট
+Cloud version|ক্লাউড সংস্করণ
+Cloud Sync (Supabase)|ক্লাউড সিঙ্ক (সুপাবেস)
+Cloud Sync|ক্লাউড সিঙ্ক
+Keep the same data on every computer and phone. Every change is saved on this computer first and uploaded to your private Supabase database within a few seconds. Without internet the software keeps working and uploads later. A cloud backup copy is also kept automatically every day (last 60 days).|প্রতিটি কম্পিউটার ও ফোনে একই তথ্য রাখুন। প্রতিটি পরিবর্তন আগে এই কম্পিউটারে সংরক্ষিত হয় এবং কয়েক সেকেন্ডের মধ্যে আপনার নিজস্ব সুপাবেস ডাটাবেসে আপলোড হয়। ইন্টারনেট না থাকলেও সফটওয়্যার চলবে, পরে আপলোড হবে। প্রতিদিন স্বয়ংক্রিয়ভাবে একটি ক্লাউড ব্যাকআপও থাকে (শেষ ৬০ দিন)।
+Sign in to cloud|ক্লাউডে সাইন ইন
+Enter email and password|ইমেইল ও পাসওয়ার্ড দিন
+Create cloud account|ক্লাউড অ্যাকাউন্ট তৈরি
+Enter a real email and a password of at least 6 characters|সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন
+Confirm your email|আপনার ইমেইল নিশ্চিত করুন
+A confirmation email was sent to|নিশ্চিতকরণ ইমেইল পাঠানো হয়েছে
+Open it, click the link, then come back and press "Sign in to cloud".|ইমেইলটি খুলে লিংকে ক্লিক করুন, তারপর ফিরে এসে "ক্লাউডে সাইন ইন" চাপুন।
+Connect this computer|এই কম্পিউটার সংযুক্ত করুন
+Use ONE cloud account (email + password) for the whole shop. Sign in with the same account on every computer and phone. This is separate from the software users (user1, user2 …).|পুরো দোকানের জন্য একটি ক্লাউড অ্যাকাউন্ট (ইমেইল + পাসওয়ার্ড) ব্যবহার করুন। প্রতিটি কম্পিউটার ও ফোনে একই অ্যাকাউন্টে সাইন ইন করুন। এটি সফটওয়্যারের ব্যবহারকারী (user1, user2 …) থেকে আলাদা।
+Cloud email|ক্লাউড ইমেইল
+Cloud password|ক্লাউড পাসওয়ার্ড
+Sync now|এখনই সিঙ্ক
+Backup to cloud now|এখনই ক্লাউডে ব্যাকআপ
+Cloud backup saved|ক্লাউড ব্যাকআপ সংরক্ষিত
+Disconnect this computer|এই কম্পিউটার বিচ্ছিন্ন করুন
+Stop syncing on this computer? Data stays here and in the cloud.|এই কম্পিউটারে সিঙ্ক বন্ধ করবেন? তথ্য এখানে ও ক্লাউডে থাকবে।
+Cloud Backups|ক্লাউড ব্যাকআপ
+Restore this cloud backup? Current data on all computers will be replaced. An Excel backup of the current data downloads first.|এই ক্লাউড ব্যাকআপ পুনরুদ্ধার করবেন? সব কম্পিউটারের বর্তমান তথ্য প্রতিস্থাপিত হবে। আগে বর্তমান তথ্যের এক্সেল ব্যাকআপ ডাউনলোড হবে।
+Cloud backup restored|ক্লাউড ব্যাকআপ পুনরুদ্ধার হয়েছে
+No cloud backups yet.|এখনো কোনো ক্লাউড ব্যাকআপ নেই।
+Advanced: Supabase project|অ্যাডভান্সড: সুপাবেস প্রজেক্ট
 Excel|এক্সেল
 Google Sheets|গুগল শিট
 Download as Excel (.xlsx)|এক্সেল (.xlsx) হিসেবে ডাউনলোড

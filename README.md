@@ -28,8 +28,15 @@ Business software for **M/S MA-FATEMA ENTERPRISE** (মেসার্স মা
 - Clearing data or a factory reset needs the password and takes an automatic Excel backup first
 - Enter key moves to the next field, and every selection box is type-to-search
 
+## Cloud sync (Supabase)
+- **Settings → Cloud Sync**: create or sign in to ONE cloud account for the shop, then sign in with it on every computer and phone.
+- Every change is saved locally first and uploaded within seconds. The software keeps working offline and uploads later. Changes made on two computers at once are merged record by record: the newest edit wins and deletions are respected.
+- A daily cloud backup is kept for the last 60 days and can be restored from the same page.
+- Database: Supabase project `ma-fatema`. The schema is in `supabase/migrations/`, and Row Level Security means each cloud account can only read and write its own data.
+
 ## For developers
 - `src/` contains the source parts. Rebuild the single file with `sh src/build.sh`.
 - `tests/full_test.py` is an end-to-end browser test (Playwright + Chrome) covering 84 checks.
+- `tests/cloud_test.py` tests multi-device sync against a mocked Supabase API (32 checks).
 
 © M/S MA-FATEMA ENTERPRISE. Software by FRB.
