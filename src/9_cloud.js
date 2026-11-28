@@ -37,11 +37,11 @@ function localRec(c,i){if(c==='meta')return settingsDoc();if(c==='salary')return
 const stampOf=r=>(r&&(r.editedAt||r.updatedAt||r.createdAt||r.t||r.at))||'';
 function busyUI(){return !!(document.querySelector('.ov')||/^voucher\//.test(CUR)||(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('input,textarea,select')&&document.activeElement.closest('.page')))}
 function rawStore(){store.set(KEY,JSON.stringify(DB))}
-function afterRemote(){if(!ME)return;const u=byId('users',ME.id);if(u)ME={...ME,...u};if(busyUI())PENDING_RENDER=true;else{const y=scrollY;renderApp();scrollTo(0,y)}}
+function afterRemote(msg){if(!ME)return;const u=byId('users',ME.id);if(u)ME={...ME,...u};if(busyUI()){PENDING_RENDER=true;toast('☁ '+t('New data arrived from another computer. The screen will refresh when you finish this entry.'))}else{renderApp();if(msg)toast('☁ '+msg)}}
 addEventListener('hashchange',()=>{if(PENDING_RENDER){PENDING_RENDER=false;setTimeout(()=>{if(!busyUI())renderApp();else PENDING_RENDER=true},50)}});
 
 /* ---------- PUSH: send only the records that changed ---------- */
-function srvDirty(){if(APPLYING||!srvLive())return;clearTimeout(PT);PT=setTimeout(()=>srvPush(),300)}
+function srvDirty(){if(APPLYING||!srvLive())return;clearTimeout(PT);PT=setTimeout(()=>srvPush(),2000)}
 async function srvPush(){
   if(!srvLive())return;if(PUSHING||PULLING){clearTimeout(PT);PT=setTimeout(()=>srvPush(),1500);return}
   const cur={},changed=[];
@@ -86,15 +86,15 @@ function mergeServerUsers(list){if(!Array.isArray(list)||!list.length)return;con
 function srvSessionLost(){if(SRV){SRV.token=null;srvSave()}setCState('signin',t('Session expired — please sign in again'));if(ME){toast(t('Session expired — please sign in again'),'err');ME=null;try{sessionStorage.removeItem('mfe_user')}catch(e){}clearInterval(CPOLL);location.hash='';renderApp()}}
 let RELOGIN=null; // remembered only in memory after an offline sign-in, so the server connects by itself later
 async function srvReconnect(){if(!RELOGIN||srvLive()||!ME)return;try{const r=await rpc('app_login',{p_uid:RELOGIN.u,p_pw:RELOGIN.p},20000);if(r&&r.ok){SRV.token=r.token;SRV.user=r.user;srvSave();RELOGIN=null;const first=!num(SRV.lastSeq)&&!Object.keys(SRV.hashes||{}).length;if(first)await srvFirstSync();else await srvSyncNow();setCState('ok')}else if(r&&!r.ok){RELOGIN=null;srvSessionLost()}}catch(e){}}
-function srvStartLoop(){clearInterval(CPOLL);CPOLL=setInterval(()=>{if(document.visibilityState!=='visible')return;if(srvLive())srvSyncNow();else srvReconnect()},8000)}
+function srvStartLoop(){clearInterval(CPOLL);CPOLL=setInterval(()=>{if(document.visibilityState!=='visible')return;if(srvLive())srvSyncNow();else srvReconnect()},20000)}
 addEventListener('online',()=>{if(srvLive())srvSyncNow();else srvReconnect()});addEventListener('focus',()=>{if(srvLive())srvPull()});
 
 /* ---------- FIRST SYNC ON THIS COMPUTER ---------- */
 async function srvFirstSync(){
   const r=await rpc('doc_changes',{p_token:SRV.token,p_since:0,p_limit:50},60000);const serverHasData=((r&&r.rows)||[]).some(x=>x.c!=='log');
-  if(!serverHasData){SRV.lastSeq=0;SRV.hashes={};srvSave();await srvPush();await srvPull();logAct('Uploaded this computer’s data to the server (first device)');return}
+  if(!serverHasData){SRV.lastSeq=0;SRV.hashes={};srvSave();await srvPush();await srvPull();logAct('Uploaded this computer’s data to the server (first device)');toast('☁ '+t('This computer’s data was uploaded to the server.'));return}
   const hasLocalWork=['vouchers','payments','expenses','adjustments','transfers','loanPays','sideTxns','commAdj'].some(c=>(DB[c]||[]).length);
-  if(hasLocalWork){try{downloadExcelBackup('before loading server data')}catch(e){}}
+  if(hasLocalWork){try{downloadExcelBackup('before loading server data')}catch(e){}toast(t('This computer’s old data was saved to an Excel file before loading the server data.'))}
   APPLYING=true;try{SYNC_COLLS.forEach(c=>DB[c]=[]);DB.salary={}}finally{APPLYING=false}
   SRV.lastSeq=0;SRV.hashes={};srvSave();setCState('sync');await srvPull();rawStore();if(ME){const u=byId('users',ME.id);if(u)ME={...ME,...u}}renderApp()}
 

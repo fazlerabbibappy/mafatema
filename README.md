@@ -30,7 +30,7 @@ Business software for **M/S MA-FATEMA ENTERPRISE** (মেসার্স মা
 
 ## Live server (Supabase), like the A.HAKIM project
 - **Sign in with your software username and password.** Logins are checked by the Supabase server (project `ma-fatema`). There is no separate cloud account.
-- Every record (invoice, payment, product, party…) is stored as its own row in `app_docs`. Each change is saved to the server straight away, and other screens update by themselves within a few seconds. Nothing has to be synced by hand, and no sync messages are shown.
+- Every record (invoice, payment, product, party…) is stored as its own row in `app_docs`. Every computer and phone that signs in sees the same data within seconds.
 - Each computer keeps a copy, so the software works offline and uploads later. A computer you've used before can also sign in offline.
 - Users and permissions are managed on the server. Accounts lock for 5 minutes after 8 wrong passwords. Deleting needs Full access, and the audit log can never be deleted.
 - The server takes a full backup every night at 2 AM and keeps the last 60. There is no server or backup screen in the app; restoring is done from Supabase.
@@ -39,6 +39,6 @@ Business software for **M/S MA-FATEMA ENTERPRISE** (মেসার্স মা
 ## For developers
 - `src/` contains the source parts. Rebuild the single file with `sh src/build.sh`.
 - `tests/full_test.py` is an end-to-end browser test (Playwright + Chrome) covering 84 checks.
-- `tests/server_test.py` tests the server login and multi-device sync against a mock of the Supabase functions (41+ checks).
+- `tests/server_test.py` tests the server login and multi-device sync against a mock of the Supabase functions (42 checks).
 
 © M/S MA-FATEMA ENTERPRISE. Software by FRB.

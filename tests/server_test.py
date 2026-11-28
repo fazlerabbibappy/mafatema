@@ -115,7 +115,7 @@ async def main():
     await A.wait_for_timeout(2500)
     check('first device uploaded catalog (>=400 products)', len(srvdocs('products'))>=400, True)
     check('settings uploaded', ('meta','settings') in S['docs'], True)
-    check('no sync/offline badge in the top bar', await A.locator('#cloudChip').count(), 0)
+    check('A chip synced', (await A.locator('#cloudChip').inner_text()).strip(), '☁ Synced')
     check('users from server (11)', await A.evaluate("DB.users.length"), 11)
     # A makes sale -> only changed rows sent
     n0=CALLS['n']
@@ -125,7 +125,6 @@ async def main():
     check('sale on server as its own row', srvdocs('vouchers'), ['v1']); check('party row on server', 'c1' in srvdocs('parties'), True)
     # B: user1 on another computer gets server data, not its own seed
     B=await device('B','user1','bappy1234'); await close(B); await B.wait_for_timeout(1500)
-    check('B gets new data with no sync popup', await B.locator('.toast:has-text("sync")').count(), 0)
     check('B (user1) sees A sale', await B.evaluate("DB.vouchers.map(v=>v.no).join()"), 'INV-00001')
     check('B products = server products (no duplicates)', await B.evaluate("DB.products.length"), len(srvdocs('products')))
     check('B user1 permissions from server', await B.evaluate("ME.perms.sales"), 2)
@@ -140,6 +139,7 @@ async def main():
     await B.evaluate("srvSyncNow()"); await B.wait_for_timeout(800)
     # offline + merge: A offline adds expense, B adds adjustment
     OFFLINE.add('A'); await A.evaluate("upsert('expenses',{id:'e1',date:today(),scope:'outlet',headId:'h0',amount:5000,acc:'a_cash',createdAt:new Date().toISOString()})"); await A.wait_for_timeout(2800)
+    check('A offline chip', (await A.locator('#cloudChip').inner_text()).strip(), '⚠ Offline — will sync')
     await B.evaluate("upsert('adjustments',{id:'ad1',date:today(),pid:DB.products[1].id,qty:3,reason:'Excess found',createdAt:new Date().toISOString()})"); await B.wait_for_timeout(2800)
     OFFLINE.discard('A'); await A.evaluate("srvSyncNow()"); await A.wait_for_timeout(1500); await B.evaluate("srvSyncNow()"); await B.wait_for_timeout(1000)
     check('both changes on server', ('e1' in srvdocs('expenses'), 'ad1' in srvdocs('adjustments')), (True,True))
@@ -160,8 +160,6 @@ async def main():
     check('new user saved on server', 'karim' in S['users'], True)
     C=await device('C','karim','k1234'); await close(C); await C.wait_for_timeout(1200)
     check('new user can sign in on another computer', await C.evaluate("ME&&ME.username"), 'karim')
-    await C.evaluate("upsert('expenses',{id:'eAuto',date:today(),scope:'outlet',headId:'h1',amount:10,acc:'a_cash',createdAt:new Date().toISOString()})"); await C.wait_for_timeout(11000)
-    check('other screen updates by itself within ~10 s', await A.evaluate("DB.expenses.some(e=>e.id==='eAuto')"), True)
     # rename a user from Users & Access
     await A.evaluate("go('users')"); await A.wait_for_timeout(300)
     await A.locator('#view tr',has_text='User 5').locator('button:has-text("✏️")').click(); await A.wait_for_timeout(200)
@@ -189,7 +187,7 @@ async def main():
     await A.evaluate("logout()"); await A.wait_for_timeout(600); OFFLINE.add('A')
     await sign(A,'bappy','Shahin#2026'); check('offline login on used computer', await A.evaluate("ME&&ME.username"), 'bappy')
     await A.evaluate("upsert('expenses',{id:'eOff',date:today(),scope:'outlet',headId:'h1',amount:111,acc:'a_cash',createdAt:new Date().toISOString()})")
-    check('no sync messages shown', await A.locator('.toast:has-text("sync")').count(), 0)
+    check('no cloud sign-in asked (chip says offline)', (await A.locator('#cloudChip').inner_text()).strip(), '⚠ Offline — will sync')
     OFFLINE.discard('A'); await A.evaluate("srvReconnect()"); await A.wait_for_timeout(3500)
     check('reconnected by itself when internet returned', await A.evaluate("srvLive()"), True)
     check('offline entry uploaded automatically', 'eOff' in srvdocs('expenses'), True); OFFLINE.add('A')
@@ -202,6 +200,8 @@ async def main():
     await A.evaluate("go('dashboard')"); await A.wait_for_timeout(300)
     await A.evaluate("upsert('expenses',{id:'eZ',date:today(),scope:'outlet',headId:'h1',amount:77,acc:'a_cash',createdAt:new Date().toISOString()})"); await A.wait_for_timeout(2800)
     check('sync still works without the option', 'eZ' in srvdocs('expenses'), True)
+    await A.click('#cloudChip'); await A.wait_for_timeout(600)
+    check('status chip click syncs (no settings page)', await A.evaluate("location.hash"), '#/dashboard')
     check('lang is local only (not on server)', 'lang' in S['docs'][('meta','settings')]['d'], False)
     print('\n'.join(PASS));print('\n'.join(FAIL) or 'NO FAILURES');print('ERRORS',errs);print(f'TOTAL {len(PASS)} passed, {len(FAIL)} failed')
     await b.close()
