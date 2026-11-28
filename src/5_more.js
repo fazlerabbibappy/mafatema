@@ -141,7 +141,7 @@ function sideBizCfg(){return{coll:'sideBiz',title:'Side Business',mod:'settings'
 ROUTES.settings=(v,tab)=>{
   if(!guard(v,'settings'))return;const pg=h('div',{class:'page'});v.append(pg);pg.append(pageHead(t('Settings')));
   const box=h('div');
-  const T=[['biz','Business Info'],['invoice','Invoice Design'],['receipt','Money Receipt Design'],['pref','Preferences'],['categories','Categories'],['brands','Brands'],['sizes','Sizes'],['units','Units'],['heads','Expense Heads'],['accounts','Accounts'],['outlets','Outlets'],['side','Side Businesses'],['data','Backup & Data']];if(ME.role==='admin'||can('settings',3))T.push(['cloud','Server & Backup'],['log','Activity Log'],['history','Edit History'],['trash','Deleted Data']);
+  const T=[['biz','Business Info'],['invoice','Invoice Design'],['receipt','Money Receipt Design'],['pref','Preferences'],['categories','Categories'],['brands','Brands'],['sizes','Sizes'],['units','Units'],['heads','Expense Heads'],['accounts','Accounts'],['outlets','Outlets'],['side','Side Businesses'],['data','Backup & Data']];if(ME.role==='admin'||can('settings',3))T.push(['log','Activity Log'],['history','Edit History'],['trash','Deleted Data']);
   pg.append(tabs(T,k=>{box.innerHTML='';(SET[k]||(()=>{}))(box)},tab),box);
 };
 const SET={};

@@ -12,7 +12,7 @@ const srvLive=()=>!!(srvOn()&&SRV.token);
 function setCState(s,msg){CSTATE=s;CMSG=msg||'';const el=document.getElementById('cloudChip');if(el)paintChip(el)}
 function paintChip(el){const M={off:['☁','Offline mode','badge'],ok:['☁','Synced','badge ok'],sync:['⟳','Saving…','badge warn'],offline:['⚠','Offline — will sync','badge warn'],error:['⚠','Sync error','badge bad'],signin:['⚠','Offline — will sync','badge warn']};const m=M[CSTATE]||M.off;
   el.className=m[2];el.textContent=m[0]+' '+t(m[1]);el.title=(CMSG||'')+(SRV&&SRV.lastSync?' • '+t('Last sync')+': '+new Date(SRV.lastSync).toLocaleString():'')}
-function cloudChip(){const el=h('span',{id:'cloudChip',style:{cursor:'pointer',whiteSpace:'nowrap'},onclick:()=>{if(ME.role==='admin'||can('settings',3))go('settings/cloud');else srvSyncNow()}});paintChip(el);return el}
+function cloudChip(){const el=h('span',{id:'cloudChip',style:{cursor:'pointer',whiteSpace:'nowrap'},onclick:()=>{srvSyncNow().then(()=>toast('☁ '+t('Synced')))}});paintChip(el);return el}
 const SRV_ERR={wrong_password:'Wrong username or password',locked:'Too many wrong passwords — account locked for 5 minutes',off:'This user is disabled',not_signed_in:'Session expired — please sign in again',no_permission_delete:'You do not have permission to delete this',no_permission:'You do not have permission for this',admins_only:'Only an administrator can do this',name_taken:'Username already exists',password_short:'Password must be at least 4 characters',bad_username:'Username: use only English letters, numbers, dot, dash or underscore',need_admin:'At least one active administrator is required',cannot_delete_self:'You cannot delete your own user',username_cannot_change:'Username cannot be changed',name_required:'Name and username are required'};
 const srvMsg=e=>{const s=String(e&&e.message||e);const k=Object.keys(SRV_ERR).find(k=>s.includes(k));return k?t(SRV_ERR[k]):s};
 async function rpc(fn,args,timeout){
@@ -119,25 +119,3 @@ async function srvChangePw(o,n){await rpc('app_change_pw',{p_token:SRV.token,p_o
 /* hook every local save */
 {const _s=save;save=function(){_s();srvDirty()}}
 
-/* ---------- SETTINGS → SERVER ---------- */
-SET.cloud=box=>{
-  srvLoad();const live=srvLive();
-  const kp=(l,v,c)=>h('div',{class:'kpi noic '+c},h('small',null,t(l)),h('b',{style:{fontSize:'15px',whiteSpace:'normal'}},v));
-  box.append(h('div',{class:'card'},h('h3',null,'☁ '+t('Server (Supabase)')),
-    h('p',{class:'hint'},t('Logins and all business data are kept on your private Supabase server (project “ma-fatema”), one row per record, like the A.HAKIM project. Every computer and phone that signs in sees the same data. This computer also keeps a copy, so the software keeps working without internet and uploads later. The server takes a full backup automatically every night at 2 AM (last 60 kept).')),
-    h('div',{class:'kpis',style:{gridTemplateColumns:'repeat(auto-fill,minmax(190px,1fr))'}},
-      kp('Status',live?(CSTATE==='ok'?'✅ '+t('Connected & synced'):CSTATE==='offline'?'⚠ '+t('Offline — will sync'):CSTATE==='error'?'⚠ '+(CMSG||t('Sync error')):'⟳ '+t('Connecting…')):srvOn()?'⚠ '+t('Offline — will sync'):'○ '+t('Offline mode'),live?'c1':'c3'),
-      kp('Signed in as',(SRV.user&&SRV.user.username)||'—','c4'),kp('Last sync',SRV.lastSync?new Date(SRV.lastSync).toLocaleString():'—','c2'),kp('Records on this computer',dg(Object.keys(SRV.hashes||{}).length),'c4'))));
-  if(live){
-    const b1=btn('🔄 '+t('Sync now'),async()=>{b1.disabled=true;await srvSyncNow();b1.disabled=false;toast('☁ '+t('Synced'));route()},'pri');
-    const b2=btn('💾 '+t('Backup on server now'),async()=>{try{await rpc('app_backup',{p_token:SRV.token,p_note:'Manual backup by '+ME.username},60000);toast('☁ '+t('Server backup saved'));route()}catch(e){toast(srvMsg(e),'err')}});
-    const b3=btn('⬇ '+t('Download everything again'),async()=>{if(!await confirmBox(t('Reload all data from the server onto this computer? Unsent changes on this computer are sent first.')))return;await srvPush();APPLYING=true;try{SYNC_COLLS.forEach(c=>DB[c]=[]);DB.salary={}}finally{APPLYING=false}SRV.lastSeq=0;SRV.hashes={};srvSave();await srvPull();rawStore();renderApp();toast('☁ '+t('Done'))});
-    box.append(h('div',{class:'card'},h('div',{class:'pa'},b1,b2,b3)));
-    const list=h('div');box.append(h('div',{class:'card'},h('h3',null,'🗄 '+t('Server Backups')),list));
-    (async()=>{try{const rows=await rpc('app_backups',{p_token:SRV.token});list.innerHTML='';
-      list.append(tbl([{l:'Time',v:r=>new Date(r.at).toLocaleString()},{l:'Note',k:'note'},{l:'By',k:'by'},{l:'Records',k:'docs',t:'num'},{l:'Actions',f:r=>ME.role==='admin'?btn('♻ '+t('Restore'),async()=>{if(!await confirmBox(t('Restore this server backup? The data on every computer will go back to this point. A backup of the current server data is taken automatically first, and an Excel copy downloads here.'),t('Restore')))return;try{downloadExcelBackup('before server restore')}catch(e){}try{await srvPush();await rpc('app_restore',{p_token:SRV.token,p_run:r.id},120000);await srvPull();logAct('Restored server backup '+new Date(r.at).toLocaleString());toast('☁ '+t('Server backup restored'));route()}catch(e){toast(srvMsg(e),'err')}},'sm'):''}],rows||[],{foot:false,empty:t('No server backups yet.')}))}catch(e){list.textContent='⚠ '+srvMsg(e)}})();
-  }else box.append(h('div',{class:'card'},h('p',null,srvOn()?t('Not connected right now. It connects by itself as soon as the internet is available — nothing to do.'):t('The server is switched off on this computer.'))));
-  const url=h('input',{class:'inp',value:SRV.url}),key=h('input',{class:'inp',value:SRV.key}),en=h('input',{type:'checkbox'});en.checked=SRV.enabled!==false;
-  box.append(h('details',{class:'card'},h('summary',{style:{cursor:'pointer'}},t('Advanced: Supabase project')),h('div',{class:'fgrid',style:{marginTop:'10px'}},h('label',{class:'fld'},h('span',null,'Project URL'),url),h('label',{class:'fld'},h('span',null,'Publishable key'),key),h('label',{class:'fld chk'},en,h('span',null,t('Use the server on this computer')))),
-    h('div',{class:'pa',style:{marginTop:'8px'}},btn(t('Save'),async()=>{const ch=SRV.url!==url.value.trim();SRV.url=url.value.trim();SRV.key=key.value.trim();SRV.enabled=en.checked;if(ch){SRV.lastSeq=0;SRV.hashes={};SRV.token=null}srvSave();toast(t('Saved'));if(ch||!en.checked)logout();else route()},'sm'),btn(t('Reset to default'),()=>{SRV.url=SRV_DEFAULT.url;SRV.key=SRV_DEFAULT.key;srvSave();route()},'sm ghost'))));
-};
