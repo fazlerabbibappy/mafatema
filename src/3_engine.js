@@ -178,10 +178,25 @@ function renderLogin(){
     ME=usr;try{sessionStorage.setItem('mfe_user',usr.id)}catch(e){}logAct('Logged in'+(r.mode==='offline'?' (offline)':''));renderApp();
     if(r.mode==='server')srvAfterLogin(r.first);else if(r.mode==='offline'){toast(t('No internet — working offline. Data will sync when internet returns.'));if(typeof srvBoot==='function'){RELOGIN={u:un,p:pw};srvBoot();srvStartLoop();setCState('offline')}}};
   p.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();submit()}});
+  /* username: type to search existing users, pick with click or arrow keys + Enter */
+  const ulist=h('div',{class:'ulist',style:{display:'none'}});let uitems=[],uidx=0;
+  const allUsers=()=>(DB.users||[]).filter(x=>x.active!==false&&x.username).sort((a,b)=>(b.role==='admin')-(a.role==='admin')||a.username.localeCompare(b.username,undefined,{numeric:true}));
+  const pickU=x=>{u.value=x.username;ulist.style.display='none';p.focus()};
+  const drawU=()=>{const q=u.value.trim().toLowerCase();uitems=allUsers().filter(x=>!q||x.username.toLowerCase().includes(q)||String(x.name||'').toLowerCase().includes(q));
+    if(uidx>=uitems.length)uidx=0;ulist.innerHTML='';
+    if(!uitems.length||(uitems.length===1&&uitems[0].username.toLowerCase()===q)){ulist.style.display='none';return}
+    uitems.forEach((x,i)=>ulist.append(h('div',{class:'uopt'+(i===uidx?' on':''),onmousedown:e=>{e.preventDefault();pickU(x)}},h('b',null,x.username),x.name&&x.name!==x.username?h('span',null,' — '+x.name):null,x.role==='admin'?h('small',null,t('Admin')):null)));
+    ulist.style.display='block';const on=ulist.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'})};
+  u.addEventListener('focus',()=>{uidx=0;drawU()});u.addEventListener('input',()=>{uidx=0;drawU()});u.addEventListener('blur',()=>setTimeout(()=>ulist.style.display='none',120));
+  u.addEventListener('keydown',e=>{const open=ulist.style.display!=='none'&&uitems.length;
+    if(e.key==='ArrowDown'&&open){e.preventDefault();uidx=(uidx+1)%uitems.length;drawU()}
+    else if(e.key==='ArrowUp'&&open){e.preventDefault();uidx=(uidx-1+uitems.length)%uitems.length;drawU()}
+    else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(open)pickU(uitems[uidx]);else p.focus()}
+    else if(e.key==='Escape'){ulist.style.display='none'}});
   const S=DB.settings;
   $('#root').append(h('div',{class:'login'},
     h('div',{class:'login-l'},h('div',null,S.invoice.logo?h('img',{src:S.invoice.logo,style:{width:'96px',height:'96px',marginBottom:'10px',filter:'drop-shadow(0 6px 18px rgba(0,0,0,.35))'},alt:''}):null,h('div',{style:{opacity:.7,fontSize:'13px',letterSpacing:'1px'}},t('Distribution Management System')),h('h1',null,S.bizName),h('div',{style:{fontSize:'20px',marginTop:'6px'}},S.bizNameBn),h('div',{style:{opacity:.85,marginTop:'8px'}},S.tagline),h('div',{style:{opacity:.85}},t('Proprietor')+': '+S.proprietor+' • '+S.proprietorBn)),quranWidget(),h('div',{style:{fontSize:'12px',opacity:.6}},'Software by '+S.developer)),
-    h('div',{class:'login-r'},h('div',{class:'login-box page',style:{padding:0}},h('h2',null,t('Sign in')),h('p',{class:'mut'},t('Enter your username and password to continue.')),h('label',{class:'fld'},h('span',null,t('Username')),u),h('label',{class:'fld'},h('span',null,t('Password')),p),
+    h('div',{class:'login-r'},h('div',{class:'login-box page',style:{padding:0}},h('h2',null,t('Sign in')),h('p',{class:'mut'},t('Enter your username and password to continue.')),h('label',{class:'fld'},h('span',null,t('Username')),h('div',{class:'uwrap'},u,ulist)),h('label',{class:'fld'},h('span',null,t('Password')),p),
       btn(t('Sign in'),submit,'pri',{style:'width:100%;padding:10px','data-submit':1}),
       h('div',{class:'pa',style:{marginTop:'14px',justifyContent:'space-between'}},btn(isBn()?'English':'বাংলা',()=>{DB.settings.lang=isBn()?'en':'bn';save();renderApp()},'sm'),btn(S.theme==='dark'?'☀ '+t('Light'):'🌙 '+t('Dark'),()=>{S.theme=S.theme==='dark'?'light':'dark';save();renderApp()},'sm'))))));
   setTimeout(()=>u.focus(),50);

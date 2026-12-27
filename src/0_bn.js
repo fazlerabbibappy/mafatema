@@ -773,6 +773,7 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Admin|অ্যাডমিন
 No internet. This user can sign in offline only after signing in once on this computer with internet.|ইন্টারনেট নেই। ইন্টারনেট থাকা অবস্থায় এই কম্পিউটারে একবার সাইন ইন করার পরই অফলাইনে সাইন ইন করা যাবে।
 No internet — working offline. Data will sync when internet returns.|ইন্টারনেট নেই — অফলাইনে চলছে। ইন্টারনেট ফিরলে তথ্য সিঙ্ক হবে।
 Offline mode (server switched off on this computer).|অফলাইন মোড (এই কম্পিউটারে সার্ভার বন্ধ)।
