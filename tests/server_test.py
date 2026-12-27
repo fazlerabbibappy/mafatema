@@ -2,7 +2,7 @@ import asyncio, json, re, time, uuid, hashlib, os
 from urllib.parse import urlparse
 from playwright.async_api import async_playwright
 URL='file://'+os.path.abspath(os.environ.get('APP',os.path.join(os.path.dirname(__file__),'..','MA-FATEMA-DMS.html')))
-HOST='wbjjlrghbvzffcpzjmxm.supabase.co'
+HOST='wnilzxskhavcbcarfgns.supabase.co'
 PASS=[];FAIL=[]
 def check(n,g,e):(PASS if g==e else FAIL).append(f"{'OK ' if g==e else 'XX '}{n}: got {g} expected {e}")
 # ---------- fake of the real SQL functions (same rules) ----------

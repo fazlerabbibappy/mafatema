@@ -1,13 +1,14 @@
 /* ===== SUPABASE SERVER (A.HAKIM style): server login + one row per record + server backups =====
    Data is kept in this browser too (works offline) and synced with Supabase within seconds. */
 const SRV_KEY='mfe_srv_v1';
-const SRV_DEFAULT={url:'https://wbjjlrghbvzffcpzjmxm.supabase.co',key:'sb_publishable_YgKpfCp2D6n9WVNe3T5zRw_r-cqQNlo'};
+const SRV_DEFAULT={url:'https://wnilzxskhavcbcarfgns.supabase.co',key:'sb_publishable_-t3IP9giKR-RnOUPFK71lw_-IgYJBcX'};
 const SYNC_COLLS=COLLS.filter(c=>c!=='users');
 const LOCAL_ONLY_SETTINGS=['lang','theme','bnFont','bnFontCustom','bnFontData','bnFontScale','lastBackup'];
 let SRV=null,CSTATE='off',CMSG='',APPLYING=false,PUSHING=false,PULLING=false,PT=null,PENDING_RENDER=false,CPOLL=null,LAST_USERS=0;
-function srvLoad(){try{SRV=JSON.parse(store.get(SRV_KEY)||'null')}catch(e){SRV=null}SRV=Object.assign({url:SRV_DEFAULT.url,key:SRV_DEFAULT.key,enabled:true,lastSeq:0,hashes:{}},SRV||{})}
+function srvLoad(){try{SRV=JSON.parse(store.get(SRV_KEY)||'null')}catch(e){SRV=null}if(SRV&&SRV.url&&SRV.url!==SRV_DEFAULT.url)SRV=null; /* moved to a new Supabase project: start fresh there and upload this browser's data */
+  SRV=Object.assign({url:SRV_DEFAULT.url,key:SRV_DEFAULT.key,enabled:true,lastSeq:0,hashes:{}},SRV||{})}
 function srvSave(){store.set(SRV_KEY,JSON.stringify(SRV))}
-const SERVER_ON=false; // Supabase switched off for now: everything runs in this browser only
+const SERVER_ON=true; // connected to Supabase project "mafatema" (mafatemaent@gmail.com)
 const srvOn=()=>!!(SERVER_ON&&SRV&&SRV.enabled!==false&&SRV.url&&SRV.key);
 const srvLive=()=>!!(srvOn()&&SRV.token);
 function setCState(s,msg){CSTATE=s;CMSG=msg||'';const el=document.getElementById('cloudChip');if(el)paintChip(el)}
