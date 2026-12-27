@@ -7,7 +7,8 @@ const LOCAL_ONLY_SETTINGS=['lang','theme','bnFont','bnFontCustom','bnFontData','
 let SRV=null,CSTATE='off',CMSG='',APPLYING=false,PUSHING=false,PULLING=false,PT=null,PENDING_RENDER=false,CPOLL=null,LAST_USERS=0;
 function srvLoad(){try{SRV=JSON.parse(store.get(SRV_KEY)||'null')}catch(e){SRV=null}SRV=Object.assign({url:SRV_DEFAULT.url,key:SRV_DEFAULT.key,enabled:true,lastSeq:0,hashes:{}},SRV||{})}
 function srvSave(){store.set(SRV_KEY,JSON.stringify(SRV))}
-const srvOn=()=>!!(SRV&&SRV.enabled!==false&&SRV.url&&SRV.key);
+const SERVER_ON=false; // Supabase switched off for now: everything runs in this browser only
+const srvOn=()=>!!(SERVER_ON&&SRV&&SRV.enabled!==false&&SRV.url&&SRV.key);
 const srvLive=()=>!!(srvOn()&&SRV.token);
 function setCState(s,msg){CSTATE=s;CMSG=msg||'';const el=document.getElementById('cloudChip');if(el)paintChip(el)}
 function paintChip(el){const M={off:['☁','Offline mode','badge'],ok:['☁','Synced','badge ok'],sync:['⟳','Saving…','badge warn'],offline:['⚠','Offline — will sync','badge warn'],error:['⚠','Sync error','badge bad'],signin:['⚠','Offline — will sync','badge warn']};const m=M[CSTATE]||M.off;

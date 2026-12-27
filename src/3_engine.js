@@ -109,10 +109,10 @@ function topbar(){
   gi.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hi+1,R.length-1)}else if(e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,hi-1)}else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();R[hi]&&open(R[hi]);return}else if(e.key==='Escape'){gi.value='';res.style.display='none';return}else return;[...res.children].forEach((c,i)=>c.classList.toggle('hi',i===hi));res.children[hi]&&res.children[hi].scrollIntoView({block:'nearest'})});
   return h('header',{class:'top'},btn('☰',()=>document.body.classList.toggle('nav-open'),'ghost burger'),h('div',{class:'gs no-enter'},gi,res),
     can('sales',2)?btn('+ '+t('Sale'),()=>go('voucher/sale'),'pri sm'):null,
-    typeof cloudChip==='function'?cloudChip():null,
+    typeof cloudChip==='function'&&srvOn()?cloudChip():null,
     btn(isBn()?'English':'বাংলা',()=>{DB.settings.lang=isBn()?'en':'bn';save();renderApp()},'sm',{title:t('Language')}),
     btn(DB.settings.theme==='dark'?'☀':'🌙',()=>{DB.settings.theme=DB.settings.theme==='dark'?'light':'dark';save();applyTheme();renderApp()},'sm',{title:t('Theme')}),
-    h('span',{class:'uchip'},'👤 '+ME.name),btn(t('Logout'),logout,'sm ghost'));
+    h('span',{class:'uchip'},'👤 '+ME.name+(ME.username&&ME.username!==ME.name?' ('+ME.username+')':'')),btn(t('Logout'),logout,'sm ghost'));
 }
 function globalSearch(q){
   const out=[];const add=(l,s,g,text)=>{if(matchQ(q,l+' '+s+' '+(text||'')))out.push({l,s,go:g})};
