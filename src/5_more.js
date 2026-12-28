@@ -89,7 +89,8 @@ function loanDetail(l,done){const st=loanStatus(l);const box=h('div');const draw
 ROUTES.side=(v,id)=>{
   if(!guard(v,'side'))return;const b=byId('sideBiz',id);if(!b){v.append(h('div',{class:'page'},t('Not found')));return}
   const pg=h('div',{class:'page'});v.append(pg);
-  pg.append(pageHead('📈 '+nm(b),can('side',2)?btn('+ '+t('Buy'),()=>sideTxnModal(b,'buy',null,()=>route()),'pri'):null,can('side',2)?btn('+ '+t('Sell'),()=>sideTxnModal(b,'sell',null,()=>route())):null,can('side',2)?btn(t('Fund In / Out'),()=>sideTxnModal(b,'invest',null,()=>route())):null,can('expenses',2)?btn('💸 '+t('Expense'),()=>expenseModal(null,()=>route(),b.id)):null,can('settings',3)?btn('✏️ '+t('Rename'),()=>editModal(sideBizCfg(),b,()=>renderApp())):null));
+  pg.append(pageHead('📈 '+nm(b),can('side',2)?btn('+ '+t('Buy'),()=>sideTxnModal(b,'buy',null,()=>route()),'pri'):null,can('side',2)?btn('+ '+t('Sell'),()=>sideTxnModal(b,'sell',null,()=>route())):null,can('side',2)?btn(t('Fund In / Out'),()=>sideTxnModal(b,'invest',null,()=>route())):null,can('expenses',2)?btn('💸 '+t('Expense'),()=>expenseModal(null,()=>route(),b.id)):null,btn('🔎 '+t('Fund Trace'),()=>sbTraceModal(b)),can('side',2)?(b.status==='closed'?btn('🔓 '+t('Reopen'),()=>sbReopen(b,()=>route())):btn('🔒 '+t('Close'),()=>sbCloseModal(b,()=>route()))):null,btn('📋 '+t('All Stock Businesses'),()=>go('stockbiz')),can('settings',3)?btn('✏️ '+t('Rename'),()=>editModal(sideBizCfg(),b,()=>renderApp())):null));
+  if(b.status==='closed')pg.append(h('div',{class:'card',style:{borderLeft:'5px solid var(--danger)'}},'🔒 '+t('This business is closed')+(b.closedOn?' — '+fd(b.closedOn):'')+(b.closeNote?' • '+b.closeNote:'')));
   const dr=dateRange('all',()=>draw());const box=h('div');pg.append(h('div',{class:'toolbar'},dr.el),box);
   let tab='ov';const tb=tabs([['ov','Overview'],['items','Items & Opening Inventory'],['txn','Transactions'],['exp','Expenses']],k=>{tab=k;draw()});pg.insertBefore(tb,box);
   function draw(){box.innerHTML='';const R=dr.get();const c=sideCalc(b.id,R);
@@ -105,7 +106,7 @@ ROUTES.side=(v,id)=>{
 };
 const SIDE_T={buy:'Buy',sell:'Sell',invest:'Fund Invested',withdraw:'Fund Withdrawn',income:'Dividend / Income'};
 function sideTxnModal(b,type,rec,done){
-  const d=rec?{...rec}:{id:uid(),bizId:b.id,type,date:today(),itemId:'',qty:'',rate:'',charges:'',amount:'',acc:b.acc||'a_aibl',note:''};
+  const d=rec?{...rec}:{id:uid(),bizId:b.id,type,date:today(),itemId:'',qty:'',rate:'',charges:'',amount:'',acc:b.acc||defAcc(),note:''};
   const fType=select(Object.entries(SIDE_T).map(([k,l])=>[k,t(l)]),d.type);
   const it=()=>DB.sideItems.filter(x=>x.bizId===b.id).map(x=>({v:x.id,l:nm(x),s:x.code||''}));
   const cI=combo({items:it,value:d.itemId}),fDate=h('input',{type:'date',class:'inp',value:d.date}),fQ=numInp(d.qty),fR=numInp(d.rate),fC=numInp(d.charges),fA=numInp(d.amount),cA=combo({items:accItems,value:d.acc,allowEmpty:false}),fN=h('input',{class:'inp',value:d.note||''});

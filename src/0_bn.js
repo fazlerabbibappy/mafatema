@@ -773,6 +773,35 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Stock Business|স্টক ব্যবসা
+New Stock Business|নতুন স্টক ব্যবসা
+Fund Trace|ফান্ড ট্রেস
+Open business|ব্যবসা খুলুন
+Every taka that left the shop funds for this business, and every taka that came back, with the amount still in the business after each entry.|এই ব্যবসার জন্য ফান্ড থেকে যত টাকা গেছে ও ফিরেছে, প্রতিটি এন্ট্রির পর ব্যবসায় কত টাকা আছে।
+Still in business|ব্যবসায় আছে
+Close Stock Business|স্টক ব্যবসা বন্ধ
+This business still holds stock|এই ব্যবসায় এখনো স্টক আছে
+Sell it first, or close anyway to keep it as it is.|আগে বিক্রি করুন, অথবা যেমন আছে তেমন বন্ধ করুন।
+Closing Date|বন্ধের তারিখ
+Closing Note|বন্ধের নোট
+A closed business is kept with all its history. It leaves the menu, and you can reopen it at any time.|বন্ধ ব্যবসার সব ইতিহাস থাকবে। মেনু থেকে সরে যাবে, যেকোনো সময় আবার খোলা যাবে।
+Close Business|ব্যবসা বন্ধ করুন
+Business closed|ব্যবসা বন্ধ হয়েছে
+Business reopened|ব্যবসা আবার খোলা হয়েছে
+Running businesses|চলমান ব্যবসা
+closed|বন্ধ
+Money now in businesses|এখন ব্যবসায় টাকা
+Net Profit (all)|নিট লাভ (সব)
+Holding (cost)|হোল্ডিং (খরচ)
+Started|শুরু
+Open|খুলুন
+Close|বন্ধ
+Reopen|আবার খুলুন
+All Stock Businesses|সব স্টক ব্যবসা
+This business is closed|এই ব্যবসা বন্ধ
+No running stock business. Click ➕ New Stock Business to start one.|কোনো চলমান স্টক ব্যবসা নেই। ➕ নতুন স্টক ব্যবসা চাপুন।
+No closed business yet.|এখনো কোনো বন্ধ ব্যবসা নেই।
+No transactions yet|এখনো কোনো লেনদেন নেই
 BANKING|ব্যাংকিং
 Bank, DPS / FDR & loan|ব্যাংক, ডিপিএস / এফডিআর ও ঋণ
 Deposit to Bank|ব্যাংকে জমা

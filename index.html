@@ -384,6 +384,10 @@ h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:cent
 .bk-t .qa-ic{width:42px;height:42px;font-size:21px}.bk-t .qa-t b{font-size:14.5px}.bk-t.on{border-color:var(--pri);background:rgba(15,118,110,.07);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
 .qa.q5{border-left:5px solid #6366f1}.qa.q5 .qa-ic{background:rgba(99,102,241,.14)}
 .bk-form .fgrid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.sb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.sb-card{border:1px solid var(--bd);border-top:4px solid var(--pri);border-radius:14px;background:var(--card);padding:14px;display:flex;flex-direction:column;gap:10px}
+.sb-card.closed{border-top-color:#94a3b8;opacity:.85}.sb-h{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}.sb-h b{font-size:16px}
+.sb-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sb-m small{display:block;font-size:11.5px;opacity:.7}.sb-m b{font-size:14.5px}.sb-f{font-size:12px}
 </style>
 </head>
 <body>
@@ -1168,6 +1172,35 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Stock Business|স্টক ব্যবসা
+New Stock Business|নতুন স্টক ব্যবসা
+Fund Trace|ফান্ড ট্রেস
+Open business|ব্যবসা খুলুন
+Every taka that left the shop funds for this business, and every taka that came back, with the amount still in the business after each entry.|এই ব্যবসার জন্য ফান্ড থেকে যত টাকা গেছে ও ফিরেছে, প্রতিটি এন্ট্রির পর ব্যবসায় কত টাকা আছে।
+Still in business|ব্যবসায় আছে
+Close Stock Business|স্টক ব্যবসা বন্ধ
+This business still holds stock|এই ব্যবসায় এখনো স্টক আছে
+Sell it first, or close anyway to keep it as it is.|আগে বিক্রি করুন, অথবা যেমন আছে তেমন বন্ধ করুন।
+Closing Date|বন্ধের তারিখ
+Closing Note|বন্ধের নোট
+A closed business is kept with all its history. It leaves the menu, and you can reopen it at any time.|বন্ধ ব্যবসার সব ইতিহাস থাকবে। মেনু থেকে সরে যাবে, যেকোনো সময় আবার খোলা যাবে।
+Close Business|ব্যবসা বন্ধ করুন
+Business closed|ব্যবসা বন্ধ হয়েছে
+Business reopened|ব্যবসা আবার খোলা হয়েছে
+Running businesses|চলমান ব্যবসা
+closed|বন্ধ
+Money now in businesses|এখন ব্যবসায় টাকা
+Net Profit (all)|নিট লাভ (সব)
+Holding (cost)|হোল্ডিং (খরচ)
+Started|শুরু
+Open|খুলুন
+Close|বন্ধ
+Reopen|আবার খুলুন
+All Stock Businesses|সব স্টক ব্যবসা
+This business is closed|এই ব্যবসা বন্ধ
+No running stock business. Click ➕ New Stock Business to start one.|কোনো চলমান স্টক ব্যবসা নেই। ➕ নতুন স্টক ব্যবসা চাপুন।
+No closed business yet.|এখনো কোনো বন্ধ ব্যবসা নেই।
+No transactions yet|এখনো কোনো লেনদেন নেই
 BANKING|ব্যাংকিং
 Bank, DPS / FDR & loan|ব্যাংক, ডিপিএস / এফডিআর ও ঋণ
 Deposit to Bank|ব্যাংকে জমা
@@ -2012,7 +2045,7 @@ function navDef(){return[
   {g:'Inventory'},['products','🧱','Products','products'],['stock','📦','Stock Status','inventory'],['opening-stock','🗃','Opening Stock','inventory'],['adjust','⚖','Stock Adjustment','inventory'],
   {g:'Parties'},['parties/customer','👥','Customers','parties'],['parties/supplier','🚚','Suppliers','parties'],['opening-bal','📒','Opening Balances','parties'],
   {g:'Staff'},['staff','🧑‍💼','Staff List','salary'],['salary','🗓','Salary Sheet','salary'],
-  {g:'Side Business'},...DB.sideBiz.map(b=>['side/'+b.id,'📈',nm(b),'side',true]),
+  {g:'Stock Business'},['stockbiz','📈','Stock Business','side'],...DB.sideBiz.filter(b=>b.status!=='closed').map(b=>['side/'+b.id,'▫',nm(b),'side',true]),
   {g:'System'},['reports','📑','Reports','reports'],['settings','⚙','Settings','settings'],['users','🔐','Users & Access','users']]}
 function sidebar(){
   const nav=h('nav',{class:'nav'});let pendingG=null;
@@ -2691,7 +2724,8 @@ function loanDetail(l,done){const st=loanStatus(l);const box=h('div');const draw
 ROUTES.side=(v,id)=>{
   if(!guard(v,'side'))return;const b=byId('sideBiz',id);if(!b){v.append(h('div',{class:'page'},t('Not found')));return}
   const pg=h('div',{class:'page'});v.append(pg);
-  pg.append(pageHead('📈 '+nm(b),can('side',2)?btn('+ '+t('Buy'),()=>sideTxnModal(b,'buy',null,()=>route()),'pri'):null,can('side',2)?btn('+ '+t('Sell'),()=>sideTxnModal(b,'sell',null,()=>route())):null,can('side',2)?btn(t('Fund In / Out'),()=>sideTxnModal(b,'invest',null,()=>route())):null,can('expenses',2)?btn('💸 '+t('Expense'),()=>expenseModal(null,()=>route(),b.id)):null,can('settings',3)?btn('✏️ '+t('Rename'),()=>editModal(sideBizCfg(),b,()=>renderApp())):null));
+  pg.append(pageHead('📈 '+nm(b),can('side',2)?btn('+ '+t('Buy'),()=>sideTxnModal(b,'buy',null,()=>route()),'pri'):null,can('side',2)?btn('+ '+t('Sell'),()=>sideTxnModal(b,'sell',null,()=>route())):null,can('side',2)?btn(t('Fund In / Out'),()=>sideTxnModal(b,'invest',null,()=>route())):null,can('expenses',2)?btn('💸 '+t('Expense'),()=>expenseModal(null,()=>route(),b.id)):null,btn('🔎 '+t('Fund Trace'),()=>sbTraceModal(b)),can('side',2)?(b.status==='closed'?btn('🔓 '+t('Reopen'),()=>sbReopen(b,()=>route())):btn('🔒 '+t('Close'),()=>sbCloseModal(b,()=>route()))):null,btn('📋 '+t('All Stock Businesses'),()=>go('stockbiz')),can('settings',3)?btn('✏️ '+t('Rename'),()=>editModal(sideBizCfg(),b,()=>renderApp())):null));
+  if(b.status==='closed')pg.append(h('div',{class:'card',style:{borderLeft:'5px solid var(--danger)'}},'🔒 '+t('This business is closed')+(b.closedOn?' — '+fd(b.closedOn):'')+(b.closeNote?' • '+b.closeNote:'')));
   const dr=dateRange('all',()=>draw());const box=h('div');pg.append(h('div',{class:'toolbar'},dr.el),box);
   let tab='ov';const tb=tabs([['ov','Overview'],['items','Items & Opening Inventory'],['txn','Transactions'],['exp','Expenses']],k=>{tab=k;draw()});pg.insertBefore(tb,box);
   function draw(){box.innerHTML='';const R=dr.get();const c=sideCalc(b.id,R);
@@ -2707,7 +2741,7 @@ ROUTES.side=(v,id)=>{
 };
 const SIDE_T={buy:'Buy',sell:'Sell',invest:'Fund Invested',withdraw:'Fund Withdrawn',income:'Dividend / Income'};
 function sideTxnModal(b,type,rec,done){
-  const d=rec?{...rec}:{id:uid(),bizId:b.id,type,date:today(),itemId:'',qty:'',rate:'',charges:'',amount:'',acc:b.acc||'a_aibl',note:''};
+  const d=rec?{...rec}:{id:uid(),bizId:b.id,type,date:today(),itemId:'',qty:'',rate:'',charges:'',amount:'',acc:b.acc||defAcc(),note:''};
   const fType=select(Object.entries(SIDE_T).map(([k,l])=>[k,t(l)]),d.type);
   const it=()=>DB.sideItems.filter(x=>x.bizId===b.id).map(x=>({v:x.id,l:nm(x),s:x.code||''}));
   const cI=combo({items:it,value:d.itemId}),fDate=h('input',{type:'date',class:'inp',value:d.date}),fQ=numInp(d.qty),fR=numInp(d.rate),fC=numInp(d.charges),fA=numInp(d.amount),cA=combo({items:accItems,value:d.acc,allowEmpty:false}),fN=h('input',{class:'inp',value:d.note||''});
@@ -3127,6 +3161,47 @@ function printNames(L,cls){const S=DB.settings;const mode=PRINT_AS||S.printNames
   return{h1:`<h1 class="two-lic"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></h1>`,l2:(b1||b2)?`<div class="l2">${esc(b1)}${b1&&b2?' &amp; ':''}${esc(b2)}</div>`:''}}
 
 function renderSideLogo(){const im=document.querySelector('.side .logo-img');if(im)im.src=DB.settings.invoice.logo}
+/* ===== STOCK BUSINESS HUB: many stock businesses, open / close them, trace their funds ===== */
+const sbOpen=b=>b&&b.status!=='closed';
+function sbCfg(){return{coll:'sideBiz',title:'Stock Business',mod:'side',fields:[{k:'name',l:'Business Name',req:1,ph:'e.g. Share Business 2027 / Rod Stock Lot-3'},{k:'nameBn',l:'Name (Bangla)'},{k:'acc',l:'Default Fund Account',type:'combo',items:accItems},{k:'startDate',l:'Start Date',type:'date'},{k:'note',l:'Note',span:1}],defaults:()=>({acc:defAcc(),startDate:today(),status:'active'})}}
+/* every taka that moved between the shop's funds and this business, oldest first, with the running amount still in the business */
+function sbTrace(b){const R=[];const it=id=>nm(byId('sideItems',id));
+  for(const s of DB.sideTxns.filter(x=>x.bizId===b.id)){const amt=num(s.qty)*num(s.rate),ch=num(s.charges);let out=0,back=0,what='';
+    if(s.type==='buy'){out=amt+ch;what=t('Buy')+' — '+it(s.itemId)+' ('+fq(s.qty)+' × '+fmt(s.rate)+')'}else if(s.type==='sell'){back=amt-ch;what=t('Sell')+' — '+it(s.itemId)+' ('+fq(s.qty)+' × '+fmt(s.rate)+')'}
+    else if(s.type==='invest'){out=num(s.amount);what=t('Fund Invested')}else if(s.type==='withdraw'){back=num(s.amount);what=t('Fund Withdrawn')}else if(s.type==='income'){back=num(s.amount);what=t('Dividend / Income')}
+    R.push({date:s.date,at:s.createdAt||'',what:what+(s.note?' • '+s.note:''),acc:s.acc,out,back})}
+  for(const e of DB.expenses.filter(x=>x.scope===b.id)){const a=num(e.amount);R.push({date:e.date,at:e.createdAt||'',what:t('Expense')+' — '+nm(byId('heads',e.headId))+(e.note?' • '+e.note:''),acc:e.acc,out:a>0?a:0,back:a<0?-a:0})}
+  R.sort((a,c)=>(a.date+a.at)<(c.date+c.at)?-1:1);let run=0;for(const r of R){run=r2(run+r.out-r.back);r.run=run}return R}
+function sbSum(b){const c=sideCalc(b.id);const tr=sbTrace(b);const out=sum(tr,r=>r.out),back=sum(tr,r=>r.back);const qty=sum(c.items,i=>c.st[i.id].qty);
+  return{c,out,back,inBiz:r2(out-back),hold:c.hold,mkt:c.mkt,net:c.net,qty,tr}}
+function sbTraceModal(b){const tr=sbTrace(b);
+  modal('🔎 '+t('Fund Trace')+' — '+nm(b),h('div',null,h('p',{class:'hint'},t('Every taka that left the shop funds for this business, and every taka that came back, with the amount still in the business after each entry.')),
+    tbl([{l:'Date',k:'date',t:'date'},{l:'Details',k:'what'},{l:'Fund Account',v:r=>accName(r.acc)},{l:'Fund Out',k:'out',t:'money',tot:1},{l:'Fund In',k:'back',t:'money',tot:1},{l:'Still in business',k:'run',t:'money'}],tr,{empty:t('No transactions yet')})),
+    [btn('📈 '+t('Open business'),()=>{document.querySelectorAll('.ov').forEach(o=>o.remove());go('side/'+b.id)})],{wide:true})}
+function sbCloseModal(b,done){const s=sbSum(b);const fD=h('input',{type:'date',class:'inp',value:today()}),fN=h('textarea',{class:'inp',rows:2,placeholder:t('e.g. all shares sold, profit taken')});
+  const m=modal('🔒 '+t('Close Stock Business')+' — '+nm(b),h('div',null,
+    h('div',{class:'kpis k4'},h('div',{class:'kpi c3'},h('small',null,t('Fund Out')),h('b',null,tk(s.out))),h('div',{class:'kpi c1'},h('small',null,t('Fund In')),h('b',null,tk(s.back))),h('div',{class:'kpi c4'},h('small',null,t('Holding Value (cost)')),h('b',null,tk(s.hold))),h('div',{class:'kpi c2'},h('small',null,t('Net Profit')),h('b',{class:s.net<0?'neg':'pos'},tk(s.net)))),
+    s.qty>0.0005?h('p',{class:'neg b'},'⚠ '+t('This business still holds stock')+' ('+fq(s.qty)+'). '+t('Sell it first, or close anyway to keep it as it is.')):null,
+    h('label',{class:'fld'},h('span',null,t('Closing Date')),fD),h('label',{class:'fld'},h('span',null,t('Closing Note')),fN),h('p',{class:'hint'},t('A closed business is kept with all its history. It leaves the menu, and you can reopen it at any time.'))),
+    [btn(t('Cancel'),()=>m.close(),'ghost'),btn('🔒 '+t('Close Business'),()=>{upsert('sideBiz',{...b,status:'closed',closedOn:fD.value||today(),closeNote:fN.value.trim(),closeSummary:{out:s.out,back:s.back,hold:s.hold,net:s.net}});logAct('Closed stock business '+nm(b)+' — net '+fmt(s.net));toast(t('Business closed'));m.close();renderApp();done&&done()},'danger',{'data-submit':1})])}
+function sbReopen(b,done){upsert('sideBiz',{...b,status:'active',reopenedOn:today()});logAct('Reopened stock business '+nm(b));toast(t('Business reopened'));renderApp();done&&done()}
+ROUTES.stockbiz=v=>{if(!guard(v,'side'))return;const pg=h('div',{class:'page'});v.append(pg);const W=can('side',2);
+  pg.append(pageHead('📈 '+t('Stock Business'),W?btn('➕ '+t('New Stock Business'),()=>editModal(sbCfg(),null,r=>{logAct('New stock business '+r.name);renderApp();go('side/'+r.id)}),'pri'):null));
+  const all=DB.sideBiz.map(b=>({b,s:sbSum(b)}));const run=all.filter(x=>sbOpen(x.b));
+  pg.append(h('div',{class:'kpis k4'},h('div',{class:'kpi c1'},h('span',{class:'ic'},'📈'),h('small',null,t('Running businesses')),h('b',null,dg(run.length)),h('em',null,dg(all.length-run.length)+' '+t('closed'))),
+    h('div',{class:'kpi c3'},h('span',{class:'ic'},'💸'),h('small',null,t('Money now in businesses')),h('b',null,tk(sum(run,x=>x.s.inBiz)))),
+    h('div',{class:'kpi c4'},h('span',{class:'ic'},'📦'),h('small',null,t('Holding Value (cost)')),h('b',null,tk(sum(run,x=>x.s.hold)))),
+    h('div',{class:'kpi c2'},h('span',{class:'ic'},'💰'),h('small',null,t('Net Profit (all)')),h('b',{class:sum(all,x=>x.s.net)<0?'neg':'pos'},tk(sum(all,x=>x.s.net))))));
+  const box=h('div');
+  const card=({b,s})=>h('div',{class:'sb-card'+(sbOpen(b)?'':' closed')},
+    h('div',{class:'sb-h',onclick:()=>go('side/'+b.id)},h('b',null,'📈 '+nm(b)),h('span',{class:'badge '+(sbOpen(b)?'ok':'')},sbOpen(b)?t('Running'):t('Closed')+(b.closedOn?' • '+fd(b.closedOn):''))),
+    h('div',{class:'sb-m'},[['Fund Out',s.out,'neg'],['Fund In',s.back,'pos'],['Still in business',s.inBiz,''],['Holding (cost)',s.hold,''],['Net Profit',s.net,s.net<0?'neg':'pos']].map(([l,val,c])=>h('div',null,h('small',null,t(l)),h('b',{class:c},tk(val))))),
+    h('div',{class:'sb-f mut'},[b.startDate?t('Started')+' '+fd(b.startDate):'',accName(b.acc),b.closeNote||b.note||''].filter(Boolean).join(' • ')),
+    h('div',{class:'acts'},btn('📈 '+t('Open'),()=>go('side/'+b.id),'sm act a-edit'),btn('🔎 '+t('Fund Trace'),()=>sbTraceModal(b),'sm act a-view'),
+      W&&sbOpen(b)?btn('🔒 '+t('Close'),()=>sbCloseModal(b,()=>route()),'sm act a-del'):null,W&&!sbOpen(b)?btn('🔓 '+t('Reopen'),()=>sbReopen(b,()=>route()),'sm act a-pay'):null,
+      can('side',3)?btn('✏️ '+t('Edit'),()=>editModal(sbCfg(),b,()=>{renderApp();route()}),'sm act a-view'):null));
+  pg.append(tabs([['run','Running'],['closed','Closed'],['all','All']],k=>{box.innerHTML='';const L=all.filter(x=>k==='all'||(k==='run'?sbOpen(x.b):!sbOpen(x.b)));
+    box.append(L.length?h('div',{class:'sb-grid'},L.map(card)):h('div',{class:'card empty'},k==='run'?t('No running stock business. Click ➕ New Stock Business to start one.'):t('No closed business yet.')))}),box)};
 /* ===== EXCEL (.xlsx) WRITER / READER — no internet needed ===== */
 const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
