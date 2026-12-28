@@ -10,7 +10,7 @@ const LOGO_SVGS=[
 ];
 const logoURI=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 function logoGallery(onPick){const I=DB.settings.invoice;const box=h('div',{class:'logos'});
-  const card=(name,src,id)=>h('button',{type:'button',class:'logo-c'+(I.logo===src?' on':''),onclick:()=>{I.logo=src;I.showLogo=true;DB.settings.logoId=id;save();logAct('Logo changed to '+name);toast('✅ '+t('Logo changed')+': '+t(name));onPick&&onPick()}},h('img',{src,alt:''}),h('span',null,t(name)),I.logo===src?h('em',null,'✓ '+t('In use')):null);
+  const card=(name,src,id)=>h('button',{type:'button',class:'logo-c'+(I.logo===src?' on':''),onclick:()=>{I.logo=src;I.showLogo=true;DB.settings.logoId=id;save();applyAppIcon();logAct('Logo changed to '+name);toast('✅ '+t('Logo changed')+': '+t(name));onPick&&onPick()}},h('img',{src,alt:''}),h('span',null,t(name)),I.logo===src?h('em',null,'✓ '+t('In use')):null);
   if(typeof DEFAULT_LOGO!=='undefined')box.append(card('Original logo',DEFAULT_LOGO,'lg_default'));
   LOGO_SVGS.forEach(l=>box.append(card(l.name,logoURI(l.svg),l.id)));
   return h('div',{class:'card'},h('h3',null,'🎨 '+t('Choose a Logo')),h('p',{class:'hint'},t('Click a logo to use it on invoices, money receipts, reports, the sign-in page and the side menu. You can still upload your own logo below.')),box)}
@@ -23,3 +23,7 @@ function printNames(L,cls){const S=DB.settings;const mode=PRINT_AS||S.printNames
   return{h1:`<h1 class="two-lic"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></h1>`,l2:(b1||b2)?`<div class="l2">${esc(b1)}${b1&&b2?' &amp; ':''}${esc(b2)}</div>`:''}}
 
 function renderSideLogo(){const im=document.querySelector('.side .logo-img');if(im)im.src=DB.settings.invoice.logo}
+
+/* the browser tab and phone home-screen icon follow the logo chosen in Settings */
+function applyAppIcon(){const src=DB.settings&&DB.settings.invoice&&DB.settings.invoice.logo;if(!src)return;const img=new Image();img.onload=()=>{try{const mk=(n,pad,bg)=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,n,n)}const p=Math.round(n*pad);x.drawImage(img,p,p,n-2*p,n-2*p);return c.toDataURL('image/png')};
+  const f=document.getElementById('favicon');if(f)f.href=mk(64,0);const a=document.getElementById('appleicon');if(a)a.href=mk(180,.08,'#ffffff')}catch(e){}};img.src=src}

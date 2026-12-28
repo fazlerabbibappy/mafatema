@@ -61,14 +61,15 @@ function quickParty(type,done){editModal(partyCfg(type),null,done)}
 ROUTES.voucher=(v,kind,mode,id)=>{
   const K=KIND[kind];if(!K)return;if(!guard(v,K.mod,mode==='edit'?3:2))return;
   const old=mode==='edit'?DB.vouchers.find(x=>x.id===id):null;
-  const d=old?JSON.parse(JSON.stringify(old)):{id:uid(),kind,no:nextNo(kind),date:today(),partyId:kind==='sale'?'p_walk':'',outletId:DB.outlets[0]?.id||'o_main',items:[],discount:0,carrying:0,labour:0,paid:0,acc:defAcc(),note:''};
+  const d=old?JSON.parse(JSON.stringify(old)):{id:uid(),kind,no:nextNo(kind),date:today(),partyId:kind==='sale'?'p_walk':'',outletId:(typeof VOUCHER_LOT!=='undefined'&&VOUCHER_LOT)||DB.outlets[0]?.id||'o_main',items:[],discount:0,carrying:0,labour:0,paid:0,acc:defAcc(),note:''};
   const pg=h('div',{class:'page'});v.append(pg);
   pg.append(pageHead(t(old?'Edit':'New')+' '+t(K.l)+(old?' — '+old.no:''),old?btn('🕘 '+t('Edit History'),()=>showRecHistory('vouchers',old.id)):null,kind==='sale'?btn('👁 '+t('Sample Invoice'),()=>showSampleInvoice()):null,btn('📄 '+t('List'),()=>go('vouchers/'+K.list))));
   const fDate=h('input',{type:'date',class:'inp',value:d.date}),fNo=h('input',{class:'inp',value:d.no});
   const pInfo=h('div',{class:'pinfo'});
   const fRef=h('input',{class:'inp',value:d.ref||'',placeholder:kind.includes('ret')?t('Original invoice no'):''});
   const cParty=combo({items:partyItemsFor(K.party),value:d.partyId,allowEmpty:false,onSelect:()=>{showParty();calc()}});
-  const fOutlet=select(DB.outlets.map(o=>[o.id,nm(o)]),d.outletId);
+  if(typeof VOUCHER_LOT!=='undefined')VOUCHER_LOT=null;
+  const fOutlet=select(DB.outlets.filter(o=>o.status!=='closed'||o.id===d.outletId).map(o=>[o.id,(o.kind==='lot'?'📦 '+t('Stock Lot')+': ':'')+nm(o)]),d.outletId);fOutlet.addEventListener('change',()=>rows.forEach(r=>r.upd&&r.upd()));
   const walk=h('div',{class:'fgrid c3',style:{marginTop:'8px'}});
   const fCN=h('input',{class:'inp',value:d.custName||'',placeholder:t('Customer name')}),fCP=h('input',{class:'inp',value:d.custPhone||'',placeholder:t('Mobile')}),fCA=h('input',{class:'inp',value:d.custAddr||'',placeholder:t('Address')});
   walk.append(h('label',{class:'fld'},h('span',null,t('Customer name')),fCN),h('label',{class:'fld'},h('span',null,t('Mobile')),fCP),h('label',{class:'fld'},h('span',null,t('Address')),fCA));
@@ -77,7 +78,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   pg.append(h('div',{class:'card'},h('div',{class:'vhead'},
     h('label',{class:'fld'},h('span',null,t('Date')),fDate),h('label',{class:'fld'},h('span',null,(kind==='sale'?t('Invoice No'):t('Voucher No'))),fNo),
     h('label',{class:'fld'},h('span',null,K.party==='customer'?t('Customer'):t('Supplier')),h('div',{style:{display:'flex',gap:'4px'}},cParty.el,addP)),
-    DB.outlets.length>1?h('label',{class:'fld'},h('span',null,t('Outlet')),fOutlet):h('label',{class:'fld'},h('span',null,t('Reference / Site')),fRef)),
+    DB.outlets.length>1?h('label',{class:'fld'},h('span',null,t('Outlet / Stock Lot')),fOutlet):h('label',{class:'fld'},h('span',null,t('Reference / Site')),fRef)),
     pInfo,walk));
   // items
   const rowsBox=h('tbody');const rows=[];
@@ -99,10 +100,10 @@ ROUTES.voucher=(v,kind,mode,id)=>{
     const cP=combo({items:prodItems,value:r.pid,width:420,onSelect:pid=>{r.pid=pid;const p=byId('products',pid);if(p){const pr=(kind==='sale'||kind==='sret')?p.salePrice:p.purchasePrice;if(num(pr))rate.value=pr}upd()},onEmptyEnter:()=>{if(rows.length>1&&!r.pid&&rows[rows.length-1]===r){fDisc.focus()}else focusNext(cP.el)}});
     rate.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();if(rows[rows.length-1]===r){if(r.pid)addRow({},true);else fDisc.focus()}else focusNext(rate)});
     const del=h('button',{type:'button',class:'btn sm ghost',tabindex:-1,title:t('Remove'),onclick:()=>{tr.remove();rows.splice(rows.indexOf(r),1);if(!rows.length)addRow();renum();calc()}},'✕');
-    function upd(){const p=byId('products',r.pid);r.qty=qty.value;r.rate=rate.value;if(p){const s=stockOf(p.id,null,d.id);stTd.textContent=fq(s);stTd.className='r '+((K.stock<0&&s<num(qty.value))?'neg b':'mut');unTd.textContent=unitName(p.unit)}else{stTd.textContent='';unTd.textContent=''}amTd.textContent=fmt(num(qty.value)*num(rate.value));calc()}
+    function upd(){const p=byId('products',r.pid);r.qty=qty.value;r.rate=rate.value;if(p){const s=DB.outlets.length>1?(stockMap(null,fOutlet.value,d.id)[p.id]||0):stockOf(p.id,null,d.id);stTd.textContent=fq(s);stTd.className='r '+((K.stock<0&&s<num(qty.value))?'neg b':'mut');unTd.textContent=unitName(p.unit)}else{stTd.textContent='';unTd.textContent=''}amTd.textContent=fmt(num(qty.value)*num(rate.value));calc()}
     qty.addEventListener('input',upd);rate.addEventListener('input',upd);
     stTd.dataset.l=t('Stock');unTd.dataset.l=t('Unit');amTd.dataset.l=t('Amount');tr.append(sn,h('td',{class:'pcell'},cP.el),stTd,h('td',{style:{width:'110px'},'data-l':t('Qty')},qty),unTd,h('td',{style:{width:'130px'},'data-l':t('Rate')},rate),amTd,h('td',{class:'delc'},del));
-    rowsBox.append(tr);Object.assign(r,{tr,sn,qtyEl:qty,rateEl:rate,cP});rows.push(r);renum();upd();if(focus)cP.el.focus();
+    rowsBox.append(tr);Object.assign(r,{tr,sn,qtyEl:qty,rateEl:rate,cP,upd});rows.push(r);renum();upd();if(focus)cP.el.focus();
   }
   /* automatic loading / labour charge from the total weight (kg / ton) and bags */
   const LS=DB.settings;const labOn=()=>!!LS.labourAuto&&(num(LS.labourRate)>0||num(LS.labourBag)>0)&&(kind==='sale'||(kind==='purchase'&&LS.labourPurchase));
@@ -134,7 +135,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
     const no=fNo.value.trim();if(!no){toast(t('Number is required'),'err');return}
     if(DB.vouchers.some(x=>x.kind===kind&&x.no===no&&x.id!==d.id)){toast(t('This number already exists'),'err');fNo.focus();return}
     if(num(fPaid.value)&&!cAcc.get()){toast(t('Select payment account'),'err');return}
-    let shortList=[];if(K.stock<0){const sm=stockMap(null,null,d.id);shortList=items.filter(i=>(sm[i.pid]||0)<i.qty).map(i=>({pid:i.pid,have:r2(sm[i.pid]||0),qty:i.qty}));
+    let shortList=[];if(K.stock<0){const sm=stockMap(null,DB.outlets.length>1?fOutlet.value:null,d.id);shortList=items.filter(i=>(sm[i.pid]||0)<i.qty).map(i=>({pid:i.pid,have:r2(sm[i.pid]||0),qty:i.qty}));
       if(shortList.length&&!DB.settings.allowNegative){toast(t('Not enough stock')+': '+pname(shortList[0].pid),'err');return}}
     const sub=sum(items,i=>i.amount);const cm=commCalc(sub);const tot=r2(sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(isP&&fCM.value==='now'?cm:0));
     const rec={...d,no,date:fDate.value||today(),partyId:cParty.get(),outletId:fOutlet.value,items,subtotal:r2(sub),discount:num(fDisc.value),carrying:num(fCar.value),labour:num(fLab.value),labourAuto:labAuto.checked,commType:isP?fCT.value:'',commRate:isP?num(fCR.value):0,commission:isP?cm:0,commMode:isP?fCM.value:'',total:tot,paid:num(fPaid.value),acc:cAcc.get(),
@@ -196,7 +197,7 @@ function invoiceHTML(v,L){
   <div class="inv-title"><span>${title}</span></div>
   <div class="inv-meta"><table><tr><td>${lb(K.party==='customer'?'Customer':'Supplier',K.party==='customer'?'ক্রেতা':'সরবরাহকারী')}:</td><td><b>${esc(pn)}</b></td></tr>${pp?`<tr><td>${lb('Mobile','মোবাইল')}:</td><td>${esc(dg(pp,bd))}</td></tr>`:''}${pa?`<tr><td>${lb('Address','ঠিকানা')}:</td><td>${esc(pa)}</td></tr>`:''}</table>
    <table><tr><td>${lb(v.kind==='sale'?'Invoice No':'Voucher No',v.kind==='sale'?'চালান নং':'ভাউচার নং')}:</td><td><b>${esc(v.no)}</b></td></tr><tr><td>${lb('Date','তারিখ')}:</td><td>${esc(D(v.date))}</td></tr>
-   ${I.showDelivery&&v.vehicle?`<tr><td>${lb('Vehicle','গাড়ি নং')}:</td><td>${esc(v.vehicle)}</td></tr>`:''}${I.showDelivery&&v.delivery?`<tr><td>${lb('Delivery','ডেলিভারি')}:</td><td>${esc(v.delivery)}</td></tr>`:''}${v.ref?`<tr><td>${lb('Ref','রেফারেন্স')}:</td><td>${esc(v.ref)}</td></tr>`:''}</table></div>
+   ${(()=>{const o=byId('outlets',v.outletId);return o&&o.kind==='lot'?`<tr><td>${lb('Stock Lot','স্টক লট')}:</td><td><b>${esc(o.name)}</b></td></tr>`:''})()}   ${I.showDelivery&&v.vehicle?`<tr><td>${lb('Vehicle','গাড়ি নং')}:</td><td>${esc(v.vehicle)}</td></tr>`:''}${I.showDelivery&&v.delivery?`<tr><td>${lb('Delivery','ডেলিভারি')}:</td><td>${esc(v.delivery)}</td></tr>`:''}${v.ref?`<tr><td>${lb('Ref','রেফারেন্স')}:</td><td>${esc(v.ref)}</td></tr>`:''}</table></div>
   <table class="inv-t"><thead><tr><th>${lb('SL','ক্রম')}</th>${I.showCode?`<th>${lb('Code','কোড')}</th>`:''}<th>${lb('Description','বিবরণ')}</th><th class="r">${lb('Qty','পরিমাণ')}</th>${I.showUnit?`<th>${lb('Unit','একক')}</th>`:''}<th class="r">${lb('Rate','দর')}</th><th class="r">${lb('Amount','টাকা')}</th></tr></thead><tbody>${rows}</tbody></table>
   <div class="inv-sum"><div class="words">${v.commission&&v.commMode==='later'?`<div style="margin-bottom:4px"><b>${lb('Commission receivable later','পরে প্রাপ্য কমিশন')}:</b> ৳ ${esc(F(v.commission))}</div>`:''}${I.showWords?`<div><b>${lb('In words','কথায়')}:</b> ${esc(words).replace(/&lt;br&gt;/g,'<br>')}</div>`:''}${I.showNote&&v.note?`<div style="margin-top:6px"><b>${lb('Note','নোট')}:</b> ${esc(v.note)}</div>`:''}
     ${(L==='bn'?I.termsBn||I.terms:L==='both'?[I.terms,I.termsBn].filter(Boolean).join('<br>'):I.terms)?`<div class="inv-terms">${L==='both'?[esc(I.terms),esc(I.termsBn)].filter(Boolean).join('<br>'):esc(L==='bn'?I.termsBn||I.terms:I.terms)}</div>`:''}</div>

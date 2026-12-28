@@ -93,7 +93,7 @@ function navDef(){return[
   {g:'Inventory'},['products','🧱','Products','products'],['stock','📦','Stock Status','inventory'],['opening-stock','🗃','Opening Stock','inventory'],['adjust','⚖','Stock Adjustment','inventory'],
   {g:'Parties'},['parties/customer','👥','Customers','parties'],['parties/supplier','🚚','Suppliers','parties'],['opening-bal','📒','Opening Balances','parties'],
   {g:'Staff'},['staff','🧑‍💼','Staff List','salary'],['salary','🗓','Salary Sheet','salary'],
-  {g:'Stock Business'},['stockbiz','📈','Stock Business','side'],...DB.sideBiz.filter(b=>b.status!=='closed').map(b=>['side/'+b.id,'▫',nm(b),'side',true]),
+  {g:'Stock Business'},['stockbiz','📦','Stock Business','side'],...DB.outlets.filter(o=>o.kind==='lot'&&o.status!=='closed').map(o=>['lot/'+o.id,'▫',nm(o),'side',true]),...DB.sideBiz.filter(b=>b.status!=='closed'&&DB.sideTxns.some(x=>x.bizId===b.id)).map(b=>['side/'+b.id,'📈',nm(b),'side',true]),
   {g:'System'},['reports','📑','Reports','reports'],['settings','⚙','Settings','settings'],['users','🔐','Users & Access','users']]}
 function sidebar(){
   const nav=h('nav',{class:'nav'});let pendingG=null;

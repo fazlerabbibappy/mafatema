@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" id="favicon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" id="appleicon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MA-FATEMA"><meta name="application-name" content="MA-FATEMA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>M/S MA-FATEMA ENTERPRISE — Distribution Management System</title>
@@ -2045,7 +2050,7 @@ function navDef(){return[
   {g:'Inventory'},['products','🧱','Products','products'],['stock','📦','Stock Status','inventory'],['opening-stock','🗃','Opening Stock','inventory'],['adjust','⚖','Stock Adjustment','inventory'],
   {g:'Parties'},['parties/customer','👥','Customers','parties'],['parties/supplier','🚚','Suppliers','parties'],['opening-bal','📒','Opening Balances','parties'],
   {g:'Staff'},['staff','🧑‍💼','Staff List','salary'],['salary','🗓','Salary Sheet','salary'],
-  {g:'Stock Business'},['stockbiz','📈','Stock Business','side'],...DB.sideBiz.filter(b=>b.status!=='closed').map(b=>['side/'+b.id,'▫',nm(b),'side',true]),
+  {g:'Stock Business'},['stockbiz','📦','Stock Business','side'],...DB.outlets.filter(o=>o.kind==='lot'&&o.status!=='closed').map(o=>['lot/'+o.id,'▫',nm(o),'side',true]),...DB.sideBiz.filter(b=>b.status!=='closed'&&DB.sideTxns.some(x=>x.bizId===b.id)).map(b=>['side/'+b.id,'📈',nm(b),'side',true]),
   {g:'System'},['reports','📑','Reports','reports'],['settings','⚙','Settings','settings'],['users','🔐','Users & Access','users']]}
 function sidebar(){
   const nav=h('nav',{class:'nav'});let pendingG=null;
@@ -2316,14 +2321,15 @@ function quickParty(type,done){editModal(partyCfg(type),null,done)}
 ROUTES.voucher=(v,kind,mode,id)=>{
   const K=KIND[kind];if(!K)return;if(!guard(v,K.mod,mode==='edit'?3:2))return;
   const old=mode==='edit'?DB.vouchers.find(x=>x.id===id):null;
-  const d=old?JSON.parse(JSON.stringify(old)):{id:uid(),kind,no:nextNo(kind),date:today(),partyId:kind==='sale'?'p_walk':'',outletId:DB.outlets[0]?.id||'o_main',items:[],discount:0,carrying:0,labour:0,paid:0,acc:defAcc(),note:''};
+  const d=old?JSON.parse(JSON.stringify(old)):{id:uid(),kind,no:nextNo(kind),date:today(),partyId:kind==='sale'?'p_walk':'',outletId:(typeof VOUCHER_LOT!=='undefined'&&VOUCHER_LOT)||DB.outlets[0]?.id||'o_main',items:[],discount:0,carrying:0,labour:0,paid:0,acc:defAcc(),note:''};
   const pg=h('div',{class:'page'});v.append(pg);
   pg.append(pageHead(t(old?'Edit':'New')+' '+t(K.l)+(old?' — '+old.no:''),old?btn('🕘 '+t('Edit History'),()=>showRecHistory('vouchers',old.id)):null,kind==='sale'?btn('👁 '+t('Sample Invoice'),()=>showSampleInvoice()):null,btn('📄 '+t('List'),()=>go('vouchers/'+K.list))));
   const fDate=h('input',{type:'date',class:'inp',value:d.date}),fNo=h('input',{class:'inp',value:d.no});
   const pInfo=h('div',{class:'pinfo'});
   const fRef=h('input',{class:'inp',value:d.ref||'',placeholder:kind.includes('ret')?t('Original invoice no'):''});
   const cParty=combo({items:partyItemsFor(K.party),value:d.partyId,allowEmpty:false,onSelect:()=>{showParty();calc()}});
-  const fOutlet=select(DB.outlets.map(o=>[o.id,nm(o)]),d.outletId);
+  if(typeof VOUCHER_LOT!=='undefined')VOUCHER_LOT=null;
+  const fOutlet=select(DB.outlets.filter(o=>o.status!=='closed'||o.id===d.outletId).map(o=>[o.id,(o.kind==='lot'?'📦 '+t('Stock Lot')+': ':'')+nm(o)]),d.outletId);fOutlet.addEventListener('change',()=>rows.forEach(r=>r.upd&&r.upd()));
   const walk=h('div',{class:'fgrid c3',style:{marginTop:'8px'}});
   const fCN=h('input',{class:'inp',value:d.custName||'',placeholder:t('Customer name')}),fCP=h('input',{class:'inp',value:d.custPhone||'',placeholder:t('Mobile')}),fCA=h('input',{class:'inp',value:d.custAddr||'',placeholder:t('Address')});
   walk.append(h('label',{class:'fld'},h('span',null,t('Customer name')),fCN),h('label',{class:'fld'},h('span',null,t('Mobile')),fCP),h('label',{class:'fld'},h('span',null,t('Address')),fCA));
@@ -2332,7 +2338,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   pg.append(h('div',{class:'card'},h('div',{class:'vhead'},
     h('label',{class:'fld'},h('span',null,t('Date')),fDate),h('label',{class:'fld'},h('span',null,(kind==='sale'?t('Invoice No'):t('Voucher No'))),fNo),
     h('label',{class:'fld'},h('span',null,K.party==='customer'?t('Customer'):t('Supplier')),h('div',{style:{display:'flex',gap:'4px'}},cParty.el,addP)),
-    DB.outlets.length>1?h('label',{class:'fld'},h('span',null,t('Outlet')),fOutlet):h('label',{class:'fld'},h('span',null,t('Reference / Site')),fRef)),
+    DB.outlets.length>1?h('label',{class:'fld'},h('span',null,t('Outlet / Stock Lot')),fOutlet):h('label',{class:'fld'},h('span',null,t('Reference / Site')),fRef)),
     pInfo,walk));
   // items
   const rowsBox=h('tbody');const rows=[];
@@ -2354,10 +2360,10 @@ ROUTES.voucher=(v,kind,mode,id)=>{
     const cP=combo({items:prodItems,value:r.pid,width:420,onSelect:pid=>{r.pid=pid;const p=byId('products',pid);if(p){const pr=(kind==='sale'||kind==='sret')?p.salePrice:p.purchasePrice;if(num(pr))rate.value=pr}upd()},onEmptyEnter:()=>{if(rows.length>1&&!r.pid&&rows[rows.length-1]===r){fDisc.focus()}else focusNext(cP.el)}});
     rate.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();if(rows[rows.length-1]===r){if(r.pid)addRow({},true);else fDisc.focus()}else focusNext(rate)});
     const del=h('button',{type:'button',class:'btn sm ghost',tabindex:-1,title:t('Remove'),onclick:()=>{tr.remove();rows.splice(rows.indexOf(r),1);if(!rows.length)addRow();renum();calc()}},'✕');
-    function upd(){const p=byId('products',r.pid);r.qty=qty.value;r.rate=rate.value;if(p){const s=stockOf(p.id,null,d.id);stTd.textContent=fq(s);stTd.className='r '+((K.stock<0&&s<num(qty.value))?'neg b':'mut');unTd.textContent=unitName(p.unit)}else{stTd.textContent='';unTd.textContent=''}amTd.textContent=fmt(num(qty.value)*num(rate.value));calc()}
+    function upd(){const p=byId('products',r.pid);r.qty=qty.value;r.rate=rate.value;if(p){const s=DB.outlets.length>1?(stockMap(null,fOutlet.value,d.id)[p.id]||0):stockOf(p.id,null,d.id);stTd.textContent=fq(s);stTd.className='r '+((K.stock<0&&s<num(qty.value))?'neg b':'mut');unTd.textContent=unitName(p.unit)}else{stTd.textContent='';unTd.textContent=''}amTd.textContent=fmt(num(qty.value)*num(rate.value));calc()}
     qty.addEventListener('input',upd);rate.addEventListener('input',upd);
     stTd.dataset.l=t('Stock');unTd.dataset.l=t('Unit');amTd.dataset.l=t('Amount');tr.append(sn,h('td',{class:'pcell'},cP.el),stTd,h('td',{style:{width:'110px'},'data-l':t('Qty')},qty),unTd,h('td',{style:{width:'130px'},'data-l':t('Rate')},rate),amTd,h('td',{class:'delc'},del));
-    rowsBox.append(tr);Object.assign(r,{tr,sn,qtyEl:qty,rateEl:rate,cP});rows.push(r);renum();upd();if(focus)cP.el.focus();
+    rowsBox.append(tr);Object.assign(r,{tr,sn,qtyEl:qty,rateEl:rate,cP,upd});rows.push(r);renum();upd();if(focus)cP.el.focus();
   }
   /* automatic loading / labour charge from the total weight (kg / ton) and bags */
   const LS=DB.settings;const labOn=()=>!!LS.labourAuto&&(num(LS.labourRate)>0||num(LS.labourBag)>0)&&(kind==='sale'||(kind==='purchase'&&LS.labourPurchase));
@@ -2389,7 +2395,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
     const no=fNo.value.trim();if(!no){toast(t('Number is required'),'err');return}
     if(DB.vouchers.some(x=>x.kind===kind&&x.no===no&&x.id!==d.id)){toast(t('This number already exists'),'err');fNo.focus();return}
     if(num(fPaid.value)&&!cAcc.get()){toast(t('Select payment account'),'err');return}
-    let shortList=[];if(K.stock<0){const sm=stockMap(null,null,d.id);shortList=items.filter(i=>(sm[i.pid]||0)<i.qty).map(i=>({pid:i.pid,have:r2(sm[i.pid]||0),qty:i.qty}));
+    let shortList=[];if(K.stock<0){const sm=stockMap(null,DB.outlets.length>1?fOutlet.value:null,d.id);shortList=items.filter(i=>(sm[i.pid]||0)<i.qty).map(i=>({pid:i.pid,have:r2(sm[i.pid]||0),qty:i.qty}));
       if(shortList.length&&!DB.settings.allowNegative){toast(t('Not enough stock')+': '+pname(shortList[0].pid),'err');return}}
     const sub=sum(items,i=>i.amount);const cm=commCalc(sub);const tot=r2(sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(isP&&fCM.value==='now'?cm:0));
     const rec={...d,no,date:fDate.value||today(),partyId:cParty.get(),outletId:fOutlet.value,items,subtotal:r2(sub),discount:num(fDisc.value),carrying:num(fCar.value),labour:num(fLab.value),labourAuto:labAuto.checked,commType:isP?fCT.value:'',commRate:isP?num(fCR.value):0,commission:isP?cm:0,commMode:isP?fCM.value:'',total:tot,paid:num(fPaid.value),acc:cAcc.get(),
@@ -2451,7 +2457,7 @@ function invoiceHTML(v,L){
   <div class="inv-title"><span>${title}</span></div>
   <div class="inv-meta"><table><tr><td>${lb(K.party==='customer'?'Customer':'Supplier',K.party==='customer'?'ক্রেতা':'সরবরাহকারী')}:</td><td><b>${esc(pn)}</b></td></tr>${pp?`<tr><td>${lb('Mobile','মোবাইল')}:</td><td>${esc(dg(pp,bd))}</td></tr>`:''}${pa?`<tr><td>${lb('Address','ঠিকানা')}:</td><td>${esc(pa)}</td></tr>`:''}</table>
    <table><tr><td>${lb(v.kind==='sale'?'Invoice No':'Voucher No',v.kind==='sale'?'চালান নং':'ভাউচার নং')}:</td><td><b>${esc(v.no)}</b></td></tr><tr><td>${lb('Date','তারিখ')}:</td><td>${esc(D(v.date))}</td></tr>
-   ${I.showDelivery&&v.vehicle?`<tr><td>${lb('Vehicle','গাড়ি নং')}:</td><td>${esc(v.vehicle)}</td></tr>`:''}${I.showDelivery&&v.delivery?`<tr><td>${lb('Delivery','ডেলিভারি')}:</td><td>${esc(v.delivery)}</td></tr>`:''}${v.ref?`<tr><td>${lb('Ref','রেফারেন্স')}:</td><td>${esc(v.ref)}</td></tr>`:''}</table></div>
+   ${(()=>{const o=byId('outlets',v.outletId);return o&&o.kind==='lot'?`<tr><td>${lb('Stock Lot','স্টক লট')}:</td><td><b>${esc(o.name)}</b></td></tr>`:''})()}   ${I.showDelivery&&v.vehicle?`<tr><td>${lb('Vehicle','গাড়ি নং')}:</td><td>${esc(v.vehicle)}</td></tr>`:''}${I.showDelivery&&v.delivery?`<tr><td>${lb('Delivery','ডেলিভারি')}:</td><td>${esc(v.delivery)}</td></tr>`:''}${v.ref?`<tr><td>${lb('Ref','রেফারেন্স')}:</td><td>${esc(v.ref)}</td></tr>`:''}</table></div>
   <table class="inv-t"><thead><tr><th>${lb('SL','ক্রম')}</th>${I.showCode?`<th>${lb('Code','কোড')}</th>`:''}<th>${lb('Description','বিবরণ')}</th><th class="r">${lb('Qty','পরিমাণ')}</th>${I.showUnit?`<th>${lb('Unit','একক')}</th>`:''}<th class="r">${lb('Rate','দর')}</th><th class="r">${lb('Amount','টাকা')}</th></tr></thead><tbody>${rows}</tbody></table>
   <div class="inv-sum"><div class="words">${v.commission&&v.commMode==='later'?`<div style="margin-bottom:4px"><b>${lb('Commission receivable later','পরে প্রাপ্য কমিশন')}:</b> ৳ ${esc(F(v.commission))}</div>`:''}${I.showWords?`<div><b>${lb('In words','কথায়')}:</b> ${esc(words).replace(/&lt;br&gt;/g,'<br>')}</div>`:''}${I.showNote&&v.note?`<div style="margin-top:6px"><b>${lb('Note','নোট')}:</b> ${esc(v.note)}</div>`:''}
     ${(L==='bn'?I.termsBn||I.terms:L==='both'?[I.terms,I.termsBn].filter(Boolean).join('<br>'):I.terms)?`<div class="inv-terms">${L==='both'?[esc(I.terms),esc(I.termsBn)].filter(Boolean).join('<br>'):esc(L==='bn'?I.termsBn||I.terms:I.terms)}</div>`:''}</div>
@@ -3148,7 +3154,7 @@ const LOGO_SVGS=[
 ];
 const logoURI=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 function logoGallery(onPick){const I=DB.settings.invoice;const box=h('div',{class:'logos'});
-  const card=(name,src,id)=>h('button',{type:'button',class:'logo-c'+(I.logo===src?' on':''),onclick:()=>{I.logo=src;I.showLogo=true;DB.settings.logoId=id;save();logAct('Logo changed to '+name);toast('✅ '+t('Logo changed')+': '+t(name));onPick&&onPick()}},h('img',{src,alt:''}),h('span',null,t(name)),I.logo===src?h('em',null,'✓ '+t('In use')):null);
+  const card=(name,src,id)=>h('button',{type:'button',class:'logo-c'+(I.logo===src?' on':''),onclick:()=>{I.logo=src;I.showLogo=true;DB.settings.logoId=id;save();applyAppIcon();logAct('Logo changed to '+name);toast('✅ '+t('Logo changed')+': '+t(name));onPick&&onPick()}},h('img',{src,alt:''}),h('span',null,t(name)),I.logo===src?h('em',null,'✓ '+t('In use')):null);
   if(typeof DEFAULT_LOGO!=='undefined')box.append(card('Original logo',DEFAULT_LOGO,'lg_default'));
   LOGO_SVGS.forEach(l=>box.append(card(l.name,logoURI(l.svg),l.id)));
   return h('div',{class:'card'},h('h3',null,'🎨 '+t('Choose a Logo')),h('p',{class:'hint'},t('Click a logo to use it on invoices, money receipts, reports, the sign-in page and the side menu. You can still upload your own logo below.')),box)}
@@ -3161,6 +3167,10 @@ function printNames(L,cls){const S=DB.settings;const mode=PRINT_AS||S.printNames
   return{h1:`<h1 class="two-lic"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></h1>`,l2:(b1||b2)?`<div class="l2">${esc(b1)}${b1&&b2?' &amp; ':''}${esc(b2)}</div>`:''}}
 
 function renderSideLogo(){const im=document.querySelector('.side .logo-img');if(im)im.src=DB.settings.invoice.logo}
+
+/* the browser tab and phone home-screen icon follow the logo chosen in Settings */
+function applyAppIcon(){const src=DB.settings&&DB.settings.invoice&&DB.settings.invoice.logo;if(!src)return;const img=new Image();img.onload=()=>{try{const mk=(n,pad,bg)=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,n,n)}const p=Math.round(n*pad);x.drawImage(img,p,p,n-2*p,n-2*p);return c.toDataURL('image/png')};
+  const f=document.getElementById('favicon');if(f)f.href=mk(64,0);const a=document.getElementById('appleicon');if(a)a.href=mk(180,.08,'#ffffff')}catch(e){}};img.src=src}
 /* ===== STOCK BUSINESS HUB: many stock businesses, open / close them, trace their funds ===== */
 const sbOpen=b=>b&&b.status!=='closed';
 function sbCfg(){return{coll:'sideBiz',title:'Stock Business',mod:'side',fields:[{k:'name',l:'Business Name',req:1,ph:'e.g. Share Business 2027 / Rod Stock Lot-3'},{k:'nameBn',l:'Name (Bangla)'},{k:'acc',l:'Default Fund Account',type:'combo',items:accItems},{k:'startDate',l:'Start Date',type:'date'},{k:'note',l:'Note',span:1}],defaults:()=>({acc:defAcc(),startDate:today(),status:'active'})}}
@@ -3202,6 +3212,59 @@ ROUTES.stockbiz=v=>{if(!guard(v,'side'))return;const pg=h('div',{class:'page'});
       can('side',3)?btn('✏️ '+t('Edit'),()=>editModal(sbCfg(),b,()=>{renderApp();route()}),'sm act a-view'):null));
   pg.append(tabs([['run','Running'],['closed','Closed'],['all','All']],k=>{box.innerHTML='';const L=all.filter(x=>k==='all'||(k==='run'?sbOpen(x.b):!sbOpen(x.b)));
     box.append(L.length?h('div',{class:'sb-grid'},L.map(card)):h('div',{class:'card empty'},k==='run'?t('No running stock business. Click ➕ New Stock Business to start one.'):t('No closed business yet.')))}),box)};
+/* ===== RAW-MATERIALS STOCK BUSINESS: lots with their own stock, bills, profit and fund trace ===== */
+let VOUCHER_LOT=null;
+const lots=()=>DB.outlets.filter(o=>o.kind==='lot');
+const lotOpen=o=>o&&o.status!=='closed';
+function lotCfg(){return{coll:'outlets',title:'Stock Lot',mod:'side',wide:true,fields:[{k:'name',l:'Lot / Business Name',req:1,ph:'e.g. BSRM 60-grade Lot Jan-2027, Cement Stock Dec-2026'},{k:'nameBn',l:'Name (Bangla)'},{k:'startDate',l:'Start Date',type:'date'},{k:'acc',l:'Main Fund Account',type:'combo',items:accItems},{k:'address',l:'Godown / Place'},{k:'note',l:'Note',span:1}],defaults:()=>({kind:'lot',status:'active',startDate:today(),acc:defAcc()})}}
+function lotCalc(o){const V=DB.vouchers.filter(v=>v.outletId===o.id);const S=k=>V.filter(v=>v.kind===k);
+  const buy=sum(S('purchase'),v=>v.total)-sum(S('pret'),v=>v.total),sell=sum(S('sale'),v=>v.total)-sum(S('sret'),v=>v.total);
+  const paidOut=sum(S('purchase'),v=>v.paid)-sum(S('pret'),v=>v.paid),recvIn=sum(S('sale'),v=>v.paid)-sum(S('sret'),v=>v.paid);
+  const q={},a={};for(const v of S('purchase'))for(const it of v.items||[]){q[it.pid]=(q[it.pid]||0)+num(it.qty);a[it.pid]=(a[it.pid]||0)+num(it.amount)}
+  const sm=stockMap(null,o.id);const stock=Object.keys(sm).filter(pid=>Math.abs(sm[pid])>0.0005).map(pid=>{const avg=q[pid]?a[pid]/q[pid]:num((byId('products',pid)||{}).purchasePrice);return{pid,qty:r2(sm[pid]),avg,value:r2(sm[pid]*avg)}});
+  const stockVal=sum(stock,x=>x.value);const E=DB.expenses.filter(e=>e.outletId===o.id&&e.lotExp);const exp=sum(E,e=>e.amount);
+  return{V,buy:r2(buy),sell:r2(sell),paidOut:r2(paidOut),recvIn:r2(recvIn),payDue:r2(buy-paidOut),recDue:r2(sell-recvIn),stock,stockVal:r2(stockVal),exp:r2(exp),E,profit:r2(sell-buy+stockVal-exp),cashIn:r2(paidOut+exp-recvIn)}}
+function lotTrace(o){const c=lotCalc(o);const R=[];
+  for(const v of c.V){const K=KIND[v.kind];const out=(v.kind==='purchase'||v.kind==='sret')?num(v.paid):0,back=(v.kind==='sale'||v.kind==='pret')?num(v.paid):0;
+    R.push({date:v.date,at:v.createdAt||'',what:t(K.l)+' '+v.no+' — '+vParty(v)+' ('+t('bill')+' '+fmt(v.total)+')',acc:v.acc,out,back,v})}
+  for(const e of c.E)R.push({date:e.date,at:e.createdAt||'',what:t('Expense')+' — '+nm(byId('heads',e.headId))+(e.note?' • '+e.note:''),acc:e.acc,out:num(e.amount)>0?num(e.amount):0,back:num(e.amount)<0?-num(e.amount):0});
+  R.sort((x,y)=>(x.date+x.at)<(y.date+y.at)?-1:1);let run=0;for(const r of R){run=r2(run+r.out-r.back);r.run=run}return R}
+function lotGo(o,kind){VOUCHER_LOT=o.id;go('voucher/'+kind)}
+function lotExpModal(o,done){const heads=()=>DB.heads.filter(x=>!x.sys&&(x.scope||'outlet')==='outlet').map(x=>({v:x.id,l:nm(x)}));
+  const F=buildForm([{k:'date',l:'Date',type:'date',req:1},{k:'headId',l:'Expense Head',type:'combo',items:heads,req:1},{k:'amount',l:'Amount',type:'number',req:1},{k:'acc',l:'Paid from Fund',type:'combo',items:accItems,req:1},{k:'note',l:'Note',span:1}],{date:today(),acc:o.acc||defAcc()});
+  const m=modal('💸 '+t('Lot Expense')+' — '+nm(o),h('div',null,h('p',{class:'hint'},t('e.g. godown rent, unloading, transport for this lot. It is counted in this lot\'s profit.')),F.el),[btn(t('Cancel'),()=>m.close(),'ghost'),btn(t('Save'),()=>{const x=F.get();if(!x)return;upsert('expenses',{id:uid(),...x,amount:num(x.amount),scope:'outlet',outletId:o.id,lotExp:true,note:x.note||nm(o),createdAt:new Date().toISOString(),createdBy:ME.username});logAct('Lot expense '+nm(o)+' '+fmt(x.amount));toast(t('Saved successfully'));m.close();done&&done()},'pri',{'data-submit':1})])}
+function lotCloseModal(o,done){const c=lotCalc(o);const fD=h('input',{type:'date',class:'inp',value:today()}),fN=h('textarea',{class:'inp',rows:2,placeholder:t('e.g. all rod sold, profit taken')});
+  const m=modal('🔒 '+t('Close Stock Lot')+' — '+nm(o),h('div',null,lotKpis(c),c.stock.length?h('p',{class:'neg b'},'⚠ '+t('This lot still has stock')+': '+c.stock.map(x=>pname(x.pid)+' '+fq(x.qty)+' '+unitName((byId('products',x.pid)||{}).unit)).join(', ')+'. '+t('Sell or move it first, or close anyway.')):null,(c.payDue>0.5||c.recDue>0.5)?h('p',{class:'hint'},t('Unpaid on lot bills')+': '+t('receivable')+' '+tk(c.recDue)+' • '+t('payable')+' '+tk(c.payDue)):null,
+    h('label',{class:'fld'},h('span',null,t('Closing Date')),fD),h('label',{class:'fld'},h('span',null,t('Closing Note')),fN),h('p',{class:'hint'},t('A closed lot keeps all its bills and history and can be reopened at any time. New bills cannot be made in a closed lot.'))),
+    [btn(t('Cancel'),()=>m.close(),'ghost'),btn('🔒 '+t('Close Lot'),()=>{upsert('outlets',{...o,status:'closed',closedOn:fD.value||today(),closeNote:fN.value.trim(),closeSummary:{buy:c.buy,sell:c.sell,stockVal:c.stockVal,exp:c.exp,profit:c.profit}});logAct('Closed stock lot '+nm(o)+' — profit '+fmt(c.profit));toast(t('Lot closed'));m.close();renderApp();done&&done()},'danger',{'data-submit':1})])}
+function lotReopen(o,done){upsert('outlets',{...o,status:'active',reopenedOn:today()});logAct('Reopened stock lot '+nm(o));toast(t('Lot reopened'));renderApp();done&&done()}
+const lotKpis=c=>h('div',{class:'kpis k4'},h('div',{class:'kpi c3'},h('span',{class:'ic'},'📥'),h('small',null,t('Bought')),h('b',null,tk(c.buy)),h('em',null,t('paid')+' '+tk(c.paidOut))),h('div',{class:'kpi c1'},h('span',{class:'ic'},'🧾'),h('small',null,t('Sold')),h('b',null,tk(c.sell)),h('em',null,t('received')+' '+tk(c.recvIn))),
+  h('div',{class:'kpi c4'},h('span',{class:'ic'},'📦'),h('small',null,t('Stock left (cost)')),h('b',null,tk(c.stockVal)),h('em',null,dg(c.stock.length)+' '+t('items'))),h('div',{class:'kpi c2'},h('span',{class:'ic'},'💰'),h('small',null,t('Profit')),h('b',{class:c.profit<0?'neg':'pos'},tk(c.profit)),h('em',null,t('after lot expenses')+' '+tk(c.exp))));
+ROUTES.lot=(v,id)=>{if(!guard(v,'side'))return;const o=byId('outlets',id);if(!o){v.append(h('div',{class:'page'},t('Not found')));return}const pg=h('div',{class:'page'});v.append(pg);const W=can('side',2)&&lotOpen(o);const c=lotCalc(o);
+  pg.append(pageHead('📦 '+nm(o),W&&can('purchases',2)?btn('📥 '+t('Buy into lot'),()=>lotGo(o,'purchase'),'pri'):null,W&&can('sales',2)?btn('🧾 '+t('Sell from lot'),()=>lotGo(o,'sale')):null,W?btn('💸 '+t('Lot Expense'),()=>lotExpModal(o,()=>route())):null,
+    can('side',2)?(lotOpen(o)?btn('🔒 '+t('Close'),()=>lotCloseModal(o,()=>route())):btn('🔓 '+t('Reopen'),()=>lotReopen(o,()=>route()))):null,btn('📋 '+t('All Lots'),()=>go('stockbiz'))));
+  if(!lotOpen(o))pg.append(h('div',{class:'card',style:{borderLeft:'5px solid var(--danger)'}},'🔒 '+t('This lot is closed')+(o.closedOn?' — '+fd(o.closedOn):'')+(o.closeNote?' • '+o.closeNote:'')));
+  pg.append(lotKpis(c),h('div',{class:'kpis k4'},h('div',{class:'kpi c3'},h('small',null,t('Money now in this lot')),h('b',null,tk(c.cashIn)),h('em',null,t('paid out − received'))),h('div',{class:'kpi c1'},h('small',null,t('Receivable on lot sales')),h('b',null,tk(c.recDue))),h('div',{class:'kpi c3'},h('small',null,t('Payable on lot purchases')),h('b',null,tk(c.payDue))),h('div',{class:'kpi c4'},h('small',null,t('Started')),h('b',{style:{fontSize:'16px'}},o.startDate?fd(o.startDate):'—'),h('em',null,accName(o.acc)))));
+  const box=h('div');pg.append(tabs([['stock','Stock in this lot'],['bills','Bills'],['trace','Fund Trace'],['exp','Lot Expenses']],k=>{box.innerHTML='';
+    if(k==='stock')box.append(tbl([{l:'Product',v:x=>pname(x.pid)},{l:'Qty',v:x=>fq(x.qty)+' '+unitName((byId('products',x.pid)||{}).unit),cls:x=>x.qty<0?'neg b':'b'},{l:'Avg Cost',k:'avg',t:'money'},{l:'Value',k:'value',t:'money',tot:1}],c.stock,{empty:t('No stock in this lot')}));
+    else if(k==='bills')searchList(box,{rows:()=>[...c.V].sort((a,b)=>ts(b)<ts(a)?-1:1),cols:[{l:'Date',k:'date',t:'date'},{l:'No',k:'no'},{l:'Type',v:r=>t(KIND[r.kind].l)},{l:'Party',v:r=>vParty(r)},{l:'Total',k:'total',t:'money',tot:1},{l:'Paid',k:'paid',t:'money',tot:1},{l:'Due',v:r=>r2(r.total-r.paid),t:'money',tot:1}],click:r=>previewVoucher(r),text:r=>r.no+' '+vParty(r)});
+    else if(k==='trace')box.append(h('p',{class:'hint'},t('Money paid and received on this lot\'s bills and expenses, with the money still in the lot after each entry.')),tbl([{l:'Date',k:'date',t:'date'},{l:'Details',k:'what'},{l:'Fund Account',v:r=>accName(r.acc)},{l:'Fund Out',k:'out',t:'money',tot:1},{l:'Fund In',k:'back',t:'money',tot:1},{l:'Still in lot',k:'run',t:'money'}],lotTrace(o),{empty:t('No transactions yet'),click:r=>r.v&&previewVoucher(r.v)}));
+    else box.append(tbl([{l:'Date',k:'date',t:'date'},{l:'Head',v:r=>nm(byId('heads',r.headId))},{l:'Note',k:'note'},{l:'Fund',v:r=>accName(r.acc)},{l:'Amount',k:'amount',t:'money',tot:1},{l:'Actions',f:r=>can('side',3)?btn('🗑 '+t('Delete'),async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('expenses',r.id);route()}},'sm act a-del'):''}],c.E,{empty:t('No lot expenses')}))}),box)};
+ROUTES.stockbiz=v=>{if(!guard(v,'side'))return;const pg=h('div',{class:'page'});v.append(pg);const W=can('side',2);
+  pg.append(pageHead('📦 '+t('Stock Business'),W?btn('➕ '+t('New Stock Lot'),()=>editModal(lotCfg(),null,r=>{logAct('New stock lot '+r.name);renderApp();go('lot/'+r.id)}),'pri'):null));
+  pg.append(h('p',{class:'hint'},t('Buy rod, cement and other raw materials into a lot, sell from it, and see that lot\'s own stock, profit and money. Close the lot when it is done.')));
+  const all=lots().map(o=>({o,c:lotCalc(o)}));const run=all.filter(x=>lotOpen(x.o));
+  pg.append(h('div',{class:'kpis k4'},h('div',{class:'kpi c1'},h('span',{class:'ic'},'📦'),h('small',null,t('Running lots')),h('b',null,dg(run.length)),h('em',null,dg(all.length-run.length)+' '+t('closed'))),
+    h('div',{class:'kpi c3'},h('span',{class:'ic'},'💸'),h('small',null,t('Money now in lots')),h('b',null,tk(sum(run,x=>x.c.cashIn)))),h('div',{class:'kpi c4'},h('span',{class:'ic'},'🏗'),h('small',null,t('Stock left (cost)')),h('b',null,tk(sum(run,x=>x.c.stockVal)))),
+    h('div',{class:'kpi c2'},h('span',{class:'ic'},'💰'),h('small',null,t('Profit (all lots)')),h('b',{class:sum(all,x=>x.c.profit)<0?'neg':'pos'},tk(sum(all,x=>x.c.profit))))));
+  const box=h('div');
+  const card=({o,c})=>h('div',{class:'sb-card'+(lotOpen(o)?'':' closed')},h('div',{class:'sb-h',onclick:()=>go('lot/'+o.id)},h('b',null,'📦 '+nm(o)),h('span',{class:'badge '+(lotOpen(o)?'ok':'')},lotOpen(o)?t('Running'):t('Closed')+(o.closedOn?' • '+fd(o.closedOn):''))),
+    h('div',{class:'sb-m'},[['Bought',c.buy,'neg'],['Sold',c.sell,'pos'],['Stock left (cost)',c.stockVal,''],['Money in lot',c.cashIn,''],['Lot expenses',c.exp,'neg'],['Profit',c.profit,c.profit<0?'neg':'pos']].map(([l,val,cl])=>h('div',null,h('small',null,t(l)),h('b',{class:cl},tk(val))))),
+    h('div',{class:'sb-f mut'},[o.startDate?t('Started')+' '+fd(o.startDate):'',o.address,o.closeNote||o.note].filter(Boolean).join(' • ')),
+    h('div',{class:'acts'},btn('📂 '+t('Open'),()=>go('lot/'+o.id),'sm act a-edit'),lotOpen(o)&&W&&can('purchases',2)?btn('📥 '+t('Buy'),()=>lotGo(o,'purchase'),'sm act a-del'):null,lotOpen(o)&&W&&can('sales',2)?btn('🧾 '+t('Sell'),()=>lotGo(o,'sale'),'sm act a-pay'):null,
+      W?(lotOpen(o)?btn('🔒 '+t('Close'),()=>lotCloseModal(o,()=>route()),'sm act a-view'):btn('🔓 '+t('Reopen'),()=>lotReopen(o,()=>route()),'sm act a-view')):null,can('side',3)?btn('✏️ '+t('Edit'),()=>editModal(lotCfg(),o,()=>{renderApp();route()}),'sm act a-view'):null));
+  pg.append(tabs([['run','Running'],['closed','Closed'],['all','All']],k=>{box.innerHTML='';const L=all.filter(x=>k==='all'||(k==='run'?lotOpen(x.o):!lotOpen(x.o)));
+    box.append(L.length?h('div',{class:'sb-grid'},L.map(card)):h('div',{class:'card empty'},k==='run'?t('No running stock lot. Click ➕ New Stock Lot to start one.'):t('No closed lot yet.')))}),box)};
 /* ===== EXCEL (.xlsx) WRITER / READER — no internet needed ===== */
 const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
@@ -3608,7 +3671,7 @@ function csvReport({R,res}){const cols=res.cols;const q=s=>'"'+String(s??'').rep
 /* ===== BOOT ===== */
 loadDB();catalogMigrate();kgMigrate();negStockMigrate();usersMigrate();bappyUserMigrate();bnNamesMigrate();logoMigrate();srvLoad();
 try{const id=sessionStorage.getItem('mfe_user');if(id){const u=byId('users',id);if(u&&u.active!==false)ME=u}}catch(e){}
-renderApp();srvBoot();
+renderApp();srvBoot();try{applyAppIcon()}catch(e){}
 
 </script>
 </body></html>
