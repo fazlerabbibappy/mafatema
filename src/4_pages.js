@@ -25,9 +25,7 @@ ROUTES.dashboard=v=>{
       kp('👥','Total Receivable',tk(rec),'c3',t('from customers'),()=>openReport('custBal')),
       kp('🚚','Total Payable',tk(pay),'c2',t('to suppliers'),()=>openReport('suppBal')),
       kp('📦','Stock Value',tk(stockVal),'c4',t('at average cost'),()=>openReport('stockAsOf')),
-      kp('💸','Month Expenses',tk(monthExp),'c3','',()=>openReport('expHead')),
-      ...(can('accounts')?(()=>{const fb=accBalances();const fund=sum(DB.accounts.filter(a=>a.active!==false),a=>fb[a.id]||0);const dps=sum((DB.dps||[]).filter(d=>d.status!=='closed'),d=>dpsStatus(d).balance);const lo=sum(DB.loans.filter(l=>l.kind==='taken'),l=>loanStatus(l).outstanding);
-        return[kp('🏦','Total Funds',tk(fund),'c4',t('all bank & cash accounts'),()=>go('accounts')),kp('🏛','DPS & Deposits',tk(dps),'c1',dg((DB.dps||[]).filter(d=>d.status!=='closed').length)+' '+t('running'),()=>go('dps')),kp('🤝','Loans Taken',tk(lo),'c3',t('outstanding'),()=>go('loans')),kp('⚖','Net Position',tk(fund+dps+rec-pay-lo),'c2',t('funds + deposits + receivable − payable − loans'),()=>go('accounts'))]})():[])));
+      kp('💸','Month Expenses',tk(monthExp),'c3','',()=>openReport('expHead'))));
   // chart
   const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(iso(d))}
   const sv=days.map(d=>sum(S.filter(x=>x.date===d),x=>x.total)),pv=days.map(d=>sum(P.filter(x=>x.date===d),x=>x.total));
