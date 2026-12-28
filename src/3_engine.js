@@ -104,7 +104,7 @@ function sidebar(){
 function topbar(){
   const gi=h('input',{id:'gsearch',class:'inp',placeholder:t('Search products, parties, invoices, pages... (Ctrl+K)'),autocomplete:'off'});
   const res=h('div',{class:'gs-res'});let R=[],hi=0;
-  const draw=()=>{const q=gi.value.trim();R=q?globalSearch(q):[];hi=0;res.innerHTML='';R.slice(0,40).forEach((r,i)=>res.append(h('div',{class:i===hi?'hi':'',onmousedown:e=>{e.preventDefault();open(r)}},r.l,h('small',null,r.s))));res.style.display=R.length?'block':'none'};
+  const draw=()=>{const q=gi.value.trim();R=q?globalSearch(q):[];hi=0;res.innerHTML='';R.slice(0,40).forEach((r,i)=>res.append(h('div',{class:i===hi?'hi':'',onmousedown:e=>{e.preventDefault();open(r)}},r.l,h('small',null,drcr(r.s)))));res.style.display=R.length?'block':'none'};
   const open=r=>{res.style.display='none';gi.value='';gi.blur();r.go()};
   gi.addEventListener('input',draw);gi.addEventListener('blur',()=>setTimeout(()=>res.style.display='none',150));
   gi.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hi+1,R.length-1)}else if(e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,hi-1)}else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();R[hi]&&open(R[hi]);return}else if(e.key==='Escape'){gi.value='';res.style.display='none';return}else return;[...res.children].forEach((c,i)=>c.classList.toggle('hi',i===hi));res.children[hi]&&res.children[hi].scrollIntoView({block:'nearest'})});
@@ -125,7 +125,7 @@ function globalSearch(q){
   for(const n of navDef())if(Array.isArray(n)&&can(n[3])&&!(n[0]==='adjust'&&!isAdmin()))add((n[4]?n[2]:t(n[2])),t('Page'),()=>go(n[0]),n[2]);
   if(can('reports'))for(const r of REPORTS)add(t(r.l),t('Report')+' • '+t(r.g),()=>openReport(r.k),r.l);
   if(can('products'))for(const p of DB.products)add(nm(p),t('Product')+' • '+prodSub(p)+' • '+t('Stock')+': '+fq(stockOf(p.id))+' '+unitName(p.unit),()=>openReport('productHistory',{product:p.id}),p.code+' '+p.name+' '+(p.nameBn||''));
-  if(can('parties'))for(const p of DB.parties)add(nm(p),(p.type==='supplier'?t('Supplier'):t('Customer'))+' • '+(p.phone||'')+' • '+balTxt(partyBalance(p.id),true),()=>openReport(p.type==='supplier'?'suppLedger':'custLedger',{party:p.id}),p.name+' '+(p.nameBn||'')+' '+(p.address||''));
+  if(can('parties'))for(const p of DB.parties)add(nm(p),[p.type==='supplier'?t('Supplier'):t('Customer'),p.phone,balTxt(partyBalance(p.id),true)].filter(Boolean).join(' • '),()=>openReport(p.type==='supplier'?'suppLedger':'custLedger',{party:p.id}),p.name+' '+(p.nameBn||'')+' '+(p.address||''));
   const hits=[];for(const v of DB.vouchers){const k=KIND[v.kind];if(!can(k.mod))continue;if(invMatch(v,q)){hits.push({l:v.no+' — '+vParty(v),s:'🔎 '+t(k.l)+' • '+fd(v.date)+' • '+tk(v.total),go:()=>previewVoucher(v)});continue}add(v.no+' — '+vParty(v),t(k.l)+' • '+fd(v.date)+' • '+tk(v.total),()=>previewVoucher(v),v.custPhone||'')}
   return[...hits,...out];
 }

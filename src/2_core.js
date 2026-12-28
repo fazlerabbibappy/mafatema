@@ -97,6 +97,11 @@ function fq(n,bd){n=Math.round(num(n)*1000)/1000;const s=String(Math.abs(n)).spl
 function fd(d,bd){if(!d||d.length<10)return d||'';return dg(d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4),bd)}
 const tk=n=>'৳\u00a0'+fmt(n);
 function balTxt(b,short){b=r2(b);if(Math.abs(b)<0.005)return fmt(0);return fmt(Math.abs(b))+' '+(b>0?t('Dr'):t('Cr'))+(short?'':' ('+(b>0?t('Receivable'):t('Payable'))+')')}
+/* green for money coming in / receivable (Dr), red for money going out / payable (Cr) */
+function drcr(str){const s=String(str??'');const D=t('Dr'),C=t('Cr');const re=new RegExp('([-\\d,.\u09E6-\u09EF]+\\s(?:'+D+'|'+C+'|Dr|Cr)(?![A-Za-z])(?:\\s\\([^)]*\\))?)','g');if(!re.test(s))return s;re.lastIndex=0;
+  const f=document.createDocumentFragment();let last=0,m;while((m=re.exec(s))){f.append(s.slice(last,m.index));const isCr=new RegExp('\\s('+C+'|Cr)(?![A-Za-z])').test(m[0]);f.append(h('b',{class:isCr?'neg':'pos'},m[0]));last=m.index+m[0].length}f.append(s.slice(last));return f}
+const IN_RE=/receiv|received|collect|fund in|profit|deposit|income|earning|sales|পাওনা|জমা|আদায়/i,OUT_RE=/payable|due|outstanding|fund out|expense|loss|withdraw|purchase|loan|দেনা|বাকি|খরচ/i;
+function autoCls(c,v){if(!isNumCol(c)||c.f)return'';const n=num(v);if(c.t==='bal')return n>0.004?'pos':n<-0.004?'neg':'';if(c.t!=='money'||Math.abs(n)<0.005)return'';if(n<0)return'neg';const l=String(c.l||'');if(/balance|opening|rate|price|cost|amount|value|total|subtotal|installment/i.test(l)&&!/due|payable|receiv|outstanding/i.test(l))return'';return OUT_RE.test(l)?'neg':IN_RE.test(l)||/paid/i.test(l)?'pos':''}
 /* number to words — English (Lakh/Crore) */
 const ONES=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
 const TENS=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
@@ -139,7 +144,7 @@ function combo({items,value='',ph,onSelect,allowEmpty=true,cls='',onEmptyEnter,w
   let cur=value||'',list=[],hi=0,nav=false;
   const lab=v=>{if(!v)return'';const it=items().find(x=>x.v===v);return it?it.l:''};
   inp.value=lab(cur);inp.dataset.v=cur;
-  function render(q){const toks=String(q||'').toLowerCase().split(/\s+/).filter(Boolean);list=items().filter(it=>{const s=(it.l+' '+(it.s||'')+' '+(it.k||'')).toLowerCase();return toks.every(x=>s.includes(x))}).slice(0,100);hi=q?0:Math.max(0,list.findIndex(x=>x.v===cur));dd.innerHTML='';if(!list.length)dd.append(h('div',{class:'cd-empty'},t('No match')));list.forEach((it,i)=>dd.append(h('div',{class:'cd-it'+(i===hi?' hi':''),onmousedown:e=>{e.preventDefault();pick(i);focusNext(inp)}},h('div',null,it.l),it.s?h('small',null,it.s):null)))}
+  function render(q){const toks=String(q||'').toLowerCase().split(/\s+/).filter(Boolean);list=items().filter(it=>{const s=(it.l+' '+(it.s||'')+' '+(it.k||'')).toLowerCase();return toks.every(x=>s.includes(x))}).slice(0,100);hi=q?0:Math.max(0,list.findIndex(x=>x.v===cur));dd.innerHTML='';if(!list.length)dd.append(h('div',{class:'cd-empty'},t('No match')));list.forEach((it,i)=>dd.append(h('div',{class:'cd-it'+(i===hi?' hi':''),onmousedown:e=>{e.preventDefault();pick(i);focusNext(inp)}},h('div',null,it.l),it.s?h('small',null,drcr(it.s)):null)))}
   function show(){if(OPEN_COMBO&&OPEN_COMBO!==api)OPEN_COMBO.hide();document.body.append(dd);const r=inp.getBoundingClientRect();dd.style.left=Math.max(4,Math.min(r.left,innerWidth-Math.max(r.width,width||280)-6))+'px';dd.style.width=Math.max(r.width,width||280)+'px';const below=innerHeight-r.bottom;if(below<230&&r.top>below){dd.style.top='';dd.style.bottom=(innerHeight-r.top+2)+'px'}else{dd.style.bottom='';dd.style.top=(r.bottom+2)+'px'}dd.style.display='block';OPEN_COMBO=api;const e=dd.children[hi];e&&e.scrollIntoView({block:'nearest'})}
   function hide(){dd.style.display='none';dd.remove();if(OPEN_COMBO===api)OPEN_COMBO=null;nav=false}
   const isOpen=()=>dd.isConnected&&dd.style.display==='block';
@@ -219,9 +224,9 @@ function tbl(cols,rows,{empty,click,foot=true,max}={}){
   const tb=h('tbody');
   if(!rows.length)tb.append(h('tr',null,h('td',{colspan:cols.length,class:'empty'},empty||t('No records found'))));
   const R=max?rows.slice(0,max):rows;
-  for(const r of R){tb.append(h('tr',click?{class:'clk',onclick:e=>{if(!e.target.closest('button'))click(r)}}:null,cols.map(c=>{const v=c.f?c.f(r):fmtT(c,cellVal(c,r));const cl=(isNumCol(c)?'r ':'')+(c.cls?(typeof c.cls==='function'?c.cls(r):c.cls):'');return h('td',{class:cl},v)})))}
+  for(const r of R){tb.append(h('tr',click?{class:'clk',onclick:e=>{if(!e.target.closest('button'))click(r)}}:null,cols.map(c=>{const v=c.f?c.f(r):fmtT(c,cellVal(c,r));const cv=c.f?null:cellVal(c,r);const cl=(isNumCol(c)?'r ':'')+(c.cls?(typeof c.cls==='function'?c.cls(r):c.cls):autoCls(c,cv));return h('td',{class:cl},typeof v==='string'&&!c.f?drcr(v):v)})))}
   let tf=null;
-  if(foot&&rows.length&&cols.some(c=>c.tot))tf=h('tfoot',null,h('tr',null,cols.map((c,i)=>h('td',{class:isNumCol(c)?'r':''},c.tot?fmtT(c,sum(rows,r=>cellVal(c,r))):(i===0?t('Total')+' ('+dg(rows.length)+')':'')))));
+  if(foot&&rows.length&&cols.some(c=>c.tot))tf=h('tfoot',null,h('tr',null,cols.map((c,i)=>h('td',{class:(isNumCol(c)?'r ':'')+(c.tot?autoCls(c,sum(rows,r=>cellVal(c,r))):'')},c.tot?drcr(fmtT(c,sum(rows,r=>cellVal(c,r)))):(i===0?t('Total')+' ('+dg(rows.length)+')':'')))));
   return h('div',{class:'tw'},h('table',{class:'tb'},th,tb,tf));
 }
 function matchQ(q,s){const toks=String(q||'').toLowerCase().split(/\s+/).filter(Boolean);s=String(s||'').toLowerCase();return toks.every(x=>s.includes(x))}
