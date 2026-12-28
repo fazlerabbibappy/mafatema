@@ -773,6 +773,12 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Pay|পরিশোধ
+Statement|স্টেটমেন্ট
+Make Default|ডিফল্ট করুন
+Shift|স্থানান্তর
+Paid here|এখানে পরিশোধ
+Edit|এডিট
 Reason|কারণ
 Why are you deleting this?|কেন মুছছেন?
 Write the reason for deleting|মোছার কারণ লিখুন

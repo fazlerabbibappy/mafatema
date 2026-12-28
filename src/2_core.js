@@ -95,7 +95,7 @@ function grp(i){const l=i.slice(-3),r=i.slice(0,-3);return r?r.replace(/\B(?=(\d
 function fmt(n,bd){n=r2(n);const s=Math.abs(n).toFixed(2).split('.');return dg((n<0?'-':'')+grp(s[0])+'.'+s[1],bd)}
 function fq(n,bd){n=Math.round(num(n)*1000)/1000;const s=String(Math.abs(n)).split('.');return dg((n<0?'-':'')+grp(s[0])+(s[1]?'.'+s[1]:''),bd)}
 function fd(d,bd){if(!d||d.length<10)return d||'';return dg(d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4),bd)}
-const tk=n=>'৳ '+fmt(n);
+const tk=n=>'৳\u00a0'+fmt(n);
 function balTxt(b,short){b=r2(b);if(Math.abs(b)<0.005)return fmt(0);return fmt(Math.abs(b))+' '+(b>0?t('Dr'):t('Cr'))+(short?'':' ('+(b>0?t('Receivable'):t('Payable'))+')')}
 /* number to words — English (Lakh/Crore) */
 const ONES=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
@@ -237,8 +237,8 @@ function searchList(container,{rows,cols,text,top,click,ph,noExport}){
 }
 function crudList(container,cfg){
   let L=null;const LR={draw:()=>L&&L.draw()};
-  const actions=r=>h('div',{class:'acts'},...(cfg.extra?cfg.extra(r,LR):[]),r.editCount?btn('🕘',()=>showRecHistory(cfg.coll,r.id),'sm ghost',{title:t('Edit History')}):null,can(cfg.mod,3)&&!(cfg.locked&&cfg.locked(r))?btn('✏️',()=>editModal(cfg,r,()=>L.draw()),'sm ghost',{title:t('Edit')}):null,can(cfg.mod,3)&&!(cfg.locked&&cfg.locked(r))?btn('🗑',async()=>{const msg=cfg.inUse&&cfg.inUse(r);if(msg){toast(msg,'err');return}if(await deleteBox(t('Delete this record?')+' '+(r.name||recLabel(cfg.coll,r)||'')))
-    {removeRec(cfg.coll,r.id);toast(t('Deleted — a copy is kept in Settings → Deleted Data'));L.draw();cfg.after&&cfg.after()}},'sm ghost',{title:t('Delete')}):null);
+  const actions=r=>h('div',{class:'acts'},...(cfg.extra?cfg.extra(r,LR):[]),r.editCount?btn('🕘',()=>showRecHistory(cfg.coll,r.id),'sm ghost',{title:t('Edit History')}):null,can(cfg.mod,3)&&!(cfg.locked&&cfg.locked(r))?btn('✏️ '+t('Edit'),()=>editModal(cfg,r,()=>L.draw()),'sm act a-edit',{title:t('Edit')}):null,can(cfg.mod,3)&&!(cfg.locked&&cfg.locked(r))?btn('🗑 '+t('Delete'),async()=>{const msg=cfg.inUse&&cfg.inUse(r);if(msg){toast(msg,'err');return}if(await deleteBox(t('Delete this record?')+' '+(r.name||recLabel(cfg.coll,r)||'')))
+    {removeRec(cfg.coll,r.id);toast(t('Deleted — a copy is kept in Settings → Deleted Data'));L.draw();cfg.after&&cfg.after()}},'sm act a-del',{title:t('Delete')}):null);
   const top=h('div',{class:'pa'},cfg.top||null,can(cfg.mod,2)?btn('+ '+t('Add New'),()=>editModal(cfg,null,()=>{L.draw();cfg.after&&cfg.after()}),'pri'):null);
   L=searchList(container,{rows:()=>DB[cfg.coll].filter(cfg.filter||(()=>true)),cols:[...cfg.cols,{l:'Actions',f:actions}],text:r=>cfg.cols.map(c=>{const v=cellVal(c,r);return v}).join(' ')+' '+(r.nameBn||''),top,click:cfg.click});
   return L;
