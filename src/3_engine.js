@@ -108,7 +108,7 @@ function topbar(){
   const open=r=>{res.style.display='none';gi.value='';gi.blur();r.go()};
   gi.addEventListener('input',draw);gi.addEventListener('blur',()=>setTimeout(()=>res.style.display='none',150));
   gi.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hi+1,R.length-1)}else if(e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,hi-1)}else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();R[hi]&&open(R[hi]);return}else if(e.key==='Escape'){gi.value='';res.style.display='none';return}else return;[...res.children].forEach((c,i)=>c.classList.toggle('hi',i===hi));res.children[hi]&&res.children[hi].scrollIntoView({block:'nearest'})});
-  return h('header',{class:'top'},btn('☰',()=>document.body.classList.toggle('nav-open'),'ghost burger'),h('div',{class:'navbtns'},btn('‹',()=>history.back(),'sm nb',{title:t('Back (previous page)')}),btn('›',()=>history.forward(),'sm nb',{title:t('Forward (next page)')}),btn('⟳',e=>refreshNow(e.currentTarget),'sm nb',{title:t('Refresh')})),h('div',{class:'gs no-enter'},gi,res),
+  return h('header',{class:'top'},btn('☰',()=>document.body.classList.toggle('nav-open'),'ghost burger'),h('div',{class:'navbtns'},btn('‹',()=>history.back(),'sm nb',{title:t('Back (previous page)')}),btn('›',()=>history.forward(),'sm nb',{title:t('Forward (next page)')}),btn('⟳',e=>refreshNow(e.currentTarget),'sm nb',{title:t('Refresh')})),h('div',{class:'gs no-enter'},gi,res),h('button',{type:'button',id:'bell',class:'btn sm nb bell',title:t('Alerts'),onclick:showAlerts},'🔔',h('i')),
     can('sales',2)?btn('+ '+t('Sale'),()=>go('voucher/sale'),'pri sm'):null,
     typeof cloudChip==='function'&&srvOn()?cloudChip():null,
     btn(isBn()?'English':'বাংলা',()=>{DB.settings.lang=isBn()?'en':'bn';save();renderApp()},'sm',{title:t('Language')}),
@@ -135,13 +135,26 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if
 const nextTheme=()=>({light:'dark',dark:'auto',auto:'light'})[DB.settings.theme]||'dark';
 const themeIcon=()=>({light:'☀',dark:'🌙',auto:'🌓'})[DB.settings.theme]||'☀';
 function applyTheme(){applyBnFont();document.documentElement.dataset.theme=effTheme();document.documentElement.lang=isBn()?'bn':'en'}
+/* ===== ALERTS: negative stock, low stock, sales made without stock ===== */
+function alertsNow(){const sm=stockMap();const A=[];const S=DB.settings;
+  if(S.alertNegative!==false)for(const p of DB.products){const q=sm[p.id]||0;if(q<-0.0005)A.push({k:'neg',p,q})}
+  if(S.alertLow!==false)for(const p of DB.products){const q=sm[p.id]||0;if(p.active!==false&&num(p.reorder)>0&&q>=0&&q<=num(p.reorder))A.push({k:'low',p,q})}
+  return A}
+function drawBell(){const b=document.getElementById('bell');if(!b)return;const n=alertsNow().filter(a=>a.k==='neg').length+alertsNow().filter(a=>a.k==='low').length;b.querySelector('i').textContent=n?dg(n>99?'99+':n):'';b.classList.toggle('has',!!n)}
+function showAlerts(){const A=alertsNow();const neg=A.filter(a=>a.k==='neg'),low=A.filter(a=>a.k==='low');const recent=DB.log.filter(l=>l.type==='alert').slice(0,30);
+  const pc=[{l:'Product',v:a=>nm(a.p)},{l:'Stock',v:a=>fq(a.q)+' '+unitName(a.p.unit),cls:a=>a.q<0?'neg b':'b'},{l:'Reorder Level',v:a=>num(a.p.reorder)?fq(a.p.reorder):''}];
+  const m=modal('🔔 '+t('Alerts'),h('div',null,
+    h('h3',{class:'neg'},'⛔ '+t('Negative stock (sold more than you have)')+' — '+dg(neg.length)),neg.length?tbl(pc,neg,{click:a=>{m.close();go('stock')}}):h('p',{class:'mut'},t('None')),
+    h('h3',{style:{marginTop:'16px'}},'⚠ '+t('Low stock')+' — '+dg(low.length)),low.length?tbl(pc,low,{click:a=>{m.close();go('stock')}}):h('p',{class:'mut'},t('None')),
+    h('h3',{style:{marginTop:'16px'}},'🧾 '+t('Recent sales without enough stock')),recent.length?tbl([{l:'Time',v:r=>new Date(r.t).toLocaleString()},{l:'By',k:'u'},{l:'Details',v:r=>String(r.a).replace(/^⚠\s*/,'')}],recent):h('p',{class:'mut'},t('None')),
+    h('p',{class:'hint'},t('Turn these alerts on or off in Settings → Preferences → Alerts.'))),[btn('📦 '+t('Stock Status'),()=>{m.close();go('stock')})],{wide:true})}
 /* refresh: get the latest from the server (if signed in online) and redraw this page */
 async function refreshNow(b){if(b)b.classList.add('spin');try{if(typeof srvLive==='function'&&srvLive())await srvSyncNow();route();toast('⟳ '+t('Refreshed'))}catch(e){route();toast(typeof srvMsg==='function'?srvMsg(e):String(e),'err')}finally{setTimeout(()=>b&&b.classList.remove('spin'),400)}}
 function renderApp(){applyTheme();const root=$('#root');root.innerHTML='';closeCombos();if(!ME){renderLogin();return}root.append(h('div',{class:'app'},sidebar(),h('div',{class:'side-ov',onclick:()=>document.body.classList.remove('nav-open')}),h('div',{class:'main'},topbar(),h('div',{id:'view'})),bottomNav()));route()}
 function bottomNav(){const it=[['dashboard','🏠','Home','dashboard'],['voucher/sale','🧾','Sale','sales'],['payments','💳','Collection','payments'],['reports','📑','Reports','reports']].filter(x=>can(x[3]));
   return h('nav',{class:'bnav'},it.map(x=>h('a',{href:'#/'+x[0],'data-r':x[0]},h('i',null,x[1]),h('span',null,t(x[2])))),h('a',{href:'javascript:void 0',onclick:()=>document.body.classList.toggle('nav-open')},h('i',null,'☰'),h('span',null,t('Menu'))))}
 const ROUTES={};
-function route(){if(!ME)return;closeCombos();$$('.ov').forEach(o=>o.remove());const parts=(location.hash.slice(2)||'dashboard').split('/');const v=$('#view');if(!v)return;v.innerHTML='';markNav();const fn=ROUTES[parts[0]];CUR=parts.join('/');
+function route(){if(!ME)return;closeCombos();$$('.ov').forEach(o=>o.remove());const parts=(location.hash.slice(2)||'dashboard').split('/');const v=$('#view');if(!v)return;v.innerHTML='';markNav();try{drawBell()}catch(e){}const fn=ROUTES[parts[0]];CUR=parts.join('/');
   if(!fn){v.append(h('div',{class:'page'},h('div',{class:'card empty'},'Page not found')));return}
   try{fn(v,...parts.slice(1))}catch(err){console.error(err);v.append(h('div',{class:'page'},h('div',{class:'card'},h('b',null,'Error: '),err.message)))}
   window.scrollTo(0,0)}

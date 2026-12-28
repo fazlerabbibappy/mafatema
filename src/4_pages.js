@@ -134,13 +134,15 @@ ROUTES.voucher=(v,kind,mode,id)=>{
     const no=fNo.value.trim();if(!no){toast(t('Number is required'),'err');return}
     if(DB.vouchers.some(x=>x.kind===kind&&x.no===no&&x.id!==d.id)){toast(t('This number already exists'),'err');fNo.focus();return}
     if(num(fPaid.value)&&!cAcc.get()){toast(t('Select payment account'),'err');return}
-    if(K.stock<0&&!DB.settings.allowNegative){const sm=stockMap(null,null,d.id);const bad=items.find(i=>(sm[i.pid]||0)<i.qty);if(bad){toast(t('Not enough stock')+': '+pname(bad.pid),'err');return}}
+    let shortList=[];if(K.stock<0){const sm=stockMap(null,null,d.id);shortList=items.filter(i=>(sm[i.pid]||0)<i.qty).map(i=>({pid:i.pid,have:r2(sm[i.pid]||0),qty:i.qty}));
+      if(shortList.length&&!DB.settings.allowNegative){toast(t('Not enough stock')+': '+pname(shortList[0].pid),'err');return}}
     const sub=sum(items,i=>i.amount);const cm=commCalc(sub);const tot=r2(sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(isP&&fCM.value==='now'?cm:0));
     const rec={...d,no,date:fDate.value||today(),partyId:cParty.get(),outletId:fOutlet.value,items,subtotal:r2(sub),discount:num(fDisc.value),carrying:num(fCar.value),labour:num(fLab.value),labourAuto:labAuto.checked,commType:isP?fCT.value:'',commRate:isP?num(fCR.value):0,commission:isP?cm:0,commMode:isP?fCM.value:'',total:tot,paid:num(fPaid.value),acc:cAcc.get(),
       vehicle:fVeh.value.trim(),delivery:fDel.value.trim(),ref:fRef.value.trim(),note:fNote.value.trim(),custName:cParty.get()==='p_walk'?fCN.value.trim():'',custPhone:cParty.get()==='p_walk'?fCP.value.trim():'',custAddr:cParty.get()==='p_walk'?fCA.value.trim():'',
       createdAt:d.createdAt||new Date().toISOString(),createdBy:d.createdBy||ME.username,updatedAt:new Date().toISOString(),updatedBy:ME.username};
     if(rec.paid>rec.total+0.004&&!confirm2)return confirmBox(t('Paid amount is more than the bill total. Save anyway?')).then(ok=>{if(ok){confirm2=true;doSave(print)}});
     upsert('vouchers',rec);logAct((old?'Edited ':'Created ')+K.l+' '+rec.no+' ('+fmt(rec.total)+')');toast(t('Saved successfully')+' — '+rec.no);
+    if(shortList.length){const msg=shortList.map(x=>pname(x.pid)+' ('+t('stock')+' '+fq(x.have)+', '+t('sold')+' '+fq(x.qty)+')').join(', ');logAct('⚠ '+t('Sold without enough stock')+' — '+rec.no+': '+msg,'alert');setTimeout(()=>toast('⚠ '+t('Sold without enough stock')+': '+msg+' — '+t('see 🔔 Alerts'),'warn'),900);if(typeof drawBell==='function')drawBell()}
     if(print)printVoucher(rec);
     if(old)go('vouchers/'+K.list);else route();
     if(!print&&DB.settings.autoPrintPopup!==false)setTimeout(()=>previewVoucher(rec,{afterSave:true}),120);

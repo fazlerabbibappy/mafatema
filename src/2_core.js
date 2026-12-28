@@ -26,7 +26,7 @@ function seed(){
   const S={ver:1,
   settings:{bizName:'M/S MA-FATEMA ENTERPRISE',bizNameBn:'মেসার্স মা-ফাতেমা এন্টারপ্রাইজ',proprietor:'Abdul Gani (Shahin)',proprietorBn:'আব্দুল গনি (শাহীন)',
     tagline:'Dealer of Rod, Cement & All Kinds of Construction Materials',taglineBn:'রড, সিমেন্ট ও সকল প্রকার নির্মাণ সামগ্রীর পরিবেশক',
-    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,autoPrintPopup:true,labourAuto:true,labourPurchase:false,labourRate:0,labourPer:'ton',labourBag:0,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
+    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,alertNegative:true,alertLow:true,autoPrintPopup:true,labourAuto:true,labourPurchase:false,labourRate:0,labourPer:'ton',labourBag:0,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
     prefix:{sale:'INV-',purchase:'PUR-',sret:'SR-',pret:'PR-',pay:'MR-'},
     receipt:{lang:'',paper:'A5',titleR:'MONEY RECEIPT',titleRBn:'মানি রসিদ',titleP:'PAYMENT VOUCHER',titlePBn:'পেমেন্ট ভাউচার',showLogo:true,showTagline:true,showProprietor:true,showAddress:true,showPhone:true,showPrev:true,showAfter:true,showWords:true,showMethod:true,showNote:true,
       showSeal:true,sealText:'RECEIVED',sealTextBn:'গৃহীত',sealTextP:'PAID',sealTextPBn:'পরিশোধিত',showSign:true,sign1R:'Payer Signature',sign1RBn:'প্রদানকারীর স্বাক্ষর',sign1P:'Receiver Signature',sign1PBn:'গ্রহীতার স্বাক্ষর',sign2:'Authorized Signature',sign2Bn:'কর্তৃপক্ষের স্বাক্ষর',
@@ -113,7 +113,7 @@ function wBn(n){n=Math.floor(n);if(!n)return B100[0];const o=[];const cr=Math.fl
 function wordsBn(a){a=Math.abs(r2(a));const tkv=Math.floor(a),p=Math.round((a-tkv)*100);return wBn(tkv)+' টাকা'+(p?' '+B100[p]+' পয়সা':'')+' মাত্র'}
 
 /* ===== UI PRIMITIVES ===== */
-function toast(msg,type='ok'){const el=h('div',{class:'toast '+type},msg);$('#toasts').append(el);setTimeout(()=>el.remove(),3400)}
+function toast(msg,type='ok'){const el=h('div',{class:'toast '+type},msg);$('#toasts').append(el);setTimeout(()=>el.remove(),type==='warn'?7000:3400)}
 function btn(label,onclick,cls='',attrs={}){return h('button',{type:'button',class:'btn '+cls,onclick,...attrs},label)}
 function select(opts,val,attrs={}){const s=h('select',{class:'inp',...attrs},opts.map(([v,l])=>h('option',{value:v},l)));s.value=val??(opts[0]?opts[0][0]:'');return s}
 function numInp(v,attrs={}){return h('input',{class:'inp r',inputmode:'decimal',value:(v===0||v==null||v==='')?'':v,autocomplete:'off',...attrs})}

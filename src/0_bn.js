@@ -773,6 +773,19 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Alerts|সতর্কতা
+Sold without enough stock|স্টক ছাড়াই বিক্রি হয়েছে
+see 🔔 Alerts|🔔 সতর্কতা দেখুন
+stock|স্টক
+sold|বিক্রি
+Negative stock (sold more than you have)|নেগেটিভ স্টক (যা আছে তার চেয়ে বেশি বিক্রি)
+Low stock|কম স্টক
+Recent sales without enough stock|স্টক ছাড়া সাম্প্রতিক বিক্রি
+None|কিছু নেই
+Turn these alerts on or off in Settings → Preferences → Alerts.|সেটিংস → পছন্দ → সতর্কতা থেকে এগুলো চালু বা বন্ধ করুন।
+Alert me about negative stock (sold without stock)|নেগেটিভ স্টক হলে সতর্ক করুন
+Alert me about low stock (below reorder level)|স্টক কম হলে সতর্ক করুন
+Allow selling even when there is no stock (negative stock) — you get an alert|স্টক না থাকলেও বিক্রি করা যাবে — সতর্কতা দেখাবে
 Make an invoice|ইনভয়েস তৈরি করুন
 Goods bought from a supplier|সাপ্লায়ার থেকে মাল কেনা
 Collection or payment|আদায় বা পরিশোধ

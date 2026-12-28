@@ -370,6 +370,8 @@ body{font-family:"Inter","MFE Bangla","Hind Siliguri","Segoe UI","Nirmala UI","V
 .qa.q2 .qa-ic{background:rgba(239,68,68,.12)}.qa.q3 .qa-ic{background:rgba(34,197,94,.14)}.qa.q4 .qa-ic{background:rgba(245,158,11,.15)}
 .qa.q2{border-left:5px solid var(--danger)}.qa.q3{border-left:5px solid var(--ok)}.qa.q4{border-left:5px solid #f59e0b}
 @media(max-width:760px){.qas{grid-template-columns:1fr 1fr;gap:10px}.qa{padding:12px;gap:10px;min-height:70px}.qa-ic{width:40px;height:40px;font-size:20px}.qa-t b{font-size:14.5px}.qa-t small,.qa kbd{display:none}}
+.bell{position:relative}.bell i{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;border-radius:9px;background:var(--danger);color:#fff;font-size:10px;font-style:normal;font-weight:700;display:none;place-items:center;padding:0 4px;line-height:17px}.bell.has i{display:block}.bell.has{border-color:var(--danger)}
+.toast.warn{border-left:5px solid #f59e0b;background:#78350f;color:#fff}
 </style>
 </head>
 <body>
@@ -1154,6 +1156,19 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Alerts|সতর্কতা
+Sold without enough stock|স্টক ছাড়াই বিক্রি হয়েছে
+see 🔔 Alerts|🔔 সতর্কতা দেখুন
+stock|স্টক
+sold|বিক্রি
+Negative stock (sold more than you have)|নেগেটিভ স্টক (যা আছে তার চেয়ে বেশি বিক্রি)
+Low stock|কম স্টক
+Recent sales without enough stock|স্টক ছাড়া সাম্প্রতিক বিক্রি
+None|কিছু নেই
+Turn these alerts on or off in Settings → Preferences → Alerts.|সেটিংস → পছন্দ → সতর্কতা থেকে এগুলো চালু বা বন্ধ করুন।
+Alert me about negative stock (sold without stock)|নেগেটিভ স্টক হলে সতর্ক করুন
+Alert me about low stock (below reorder level)|স্টক কম হলে সতর্ক করুন
+Allow selling even when there is no stock (negative stock) — you get an alert|স্টক না থাকলেও বিক্রি করা যাবে — সতর্কতা দেখাবে
 Make an invoice|ইনভয়েস তৈরি করুন
 Goods bought from a supplier|সাপ্লায়ার থেকে মাল কেনা
 Collection or payment|আদায় বা পরিশোধ
@@ -1591,7 +1606,7 @@ function seed(){
   const S={ver:1,
   settings:{bizName:'M/S MA-FATEMA ENTERPRISE',bizNameBn:'মেসার্স মা-ফাতেমা এন্টারপ্রাইজ',proprietor:'Abdul Gani (Shahin)',proprietorBn:'আব্দুল গনি (শাহীন)',
     tagline:'Dealer of Rod, Cement & All Kinds of Construction Materials',taglineBn:'রড, সিমেন্ট ও সকল প্রকার নির্মাণ সামগ্রীর পরিবেশক',
-    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,autoPrintPopup:true,labourAuto:true,labourPurchase:false,labourRate:0,labourPer:'ton',labourBag:0,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
+    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,alertNegative:true,alertLow:true,autoPrintPopup:true,labourAuto:true,labourPurchase:false,labourRate:0,labourPer:'ton',labourBag:0,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
     prefix:{sale:'INV-',purchase:'PUR-',sret:'SR-',pret:'PR-',pay:'MR-'},
     receipt:{lang:'',paper:'A5',titleR:'MONEY RECEIPT',titleRBn:'মানি রসিদ',titleP:'PAYMENT VOUCHER',titlePBn:'পেমেন্ট ভাউচার',showLogo:true,showTagline:true,showProprietor:true,showAddress:true,showPhone:true,showPrev:true,showAfter:true,showWords:true,showMethod:true,showNote:true,
       showSeal:true,sealText:'RECEIVED',sealTextBn:'গৃহীত',sealTextP:'PAID',sealTextPBn:'পরিশোধিত',showSign:true,sign1R:'Payer Signature',sign1RBn:'প্রদানকারীর স্বাক্ষর',sign1P:'Receiver Signature',sign1PBn:'গ্রহীতার স্বাক্ষর',sign2:'Authorized Signature',sign2Bn:'কর্তৃপক্ষের স্বাক্ষর',
@@ -1678,7 +1693,7 @@ function wBn(n){n=Math.floor(n);if(!n)return B100[0];const o=[];const cr=Math.fl
 function wordsBn(a){a=Math.abs(r2(a));const tkv=Math.floor(a),p=Math.round((a-tkv)*100);return wBn(tkv)+' টাকা'+(p?' '+B100[p]+' পয়সা':'')+' মাত্র'}
 
 /* ===== UI PRIMITIVES ===== */
-function toast(msg,type='ok'){const el=h('div',{class:'toast '+type},msg);$('#toasts').append(el);setTimeout(()=>el.remove(),3400)}
+function toast(msg,type='ok'){const el=h('div',{class:'toast '+type},msg);$('#toasts').append(el);setTimeout(()=>el.remove(),type==='warn'?7000:3400)}
 function btn(label,onclick,cls='',attrs={}){return h('button',{type:'button',class:'btn '+cls,onclick,...attrs},label)}
 function select(opts,val,attrs={}){const s=h('select',{class:'inp',...attrs},opts.map(([v,l])=>h('option',{value:v},l)));s.value=val??(opts[0]?opts[0][0]:'');return s}
 function numInp(v,attrs={}){return h('input',{class:'inp r',inputmode:'decimal',value:(v===0||v==null||v==='')?'':v,autocomplete:'off',...attrs})}
@@ -1959,7 +1974,7 @@ function topbar(){
   const open=r=>{res.style.display='none';gi.value='';gi.blur();r.go()};
   gi.addEventListener('input',draw);gi.addEventListener('blur',()=>setTimeout(()=>res.style.display='none',150));
   gi.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hi+1,R.length-1)}else if(e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,hi-1)}else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();R[hi]&&open(R[hi]);return}else if(e.key==='Escape'){gi.value='';res.style.display='none';return}else return;[...res.children].forEach((c,i)=>c.classList.toggle('hi',i===hi));res.children[hi]&&res.children[hi].scrollIntoView({block:'nearest'})});
-  return h('header',{class:'top'},btn('☰',()=>document.body.classList.toggle('nav-open'),'ghost burger'),h('div',{class:'navbtns'},btn('‹',()=>history.back(),'sm nb',{title:t('Back (previous page)')}),btn('›',()=>history.forward(),'sm nb',{title:t('Forward (next page)')}),btn('⟳',e=>refreshNow(e.currentTarget),'sm nb',{title:t('Refresh')})),h('div',{class:'gs no-enter'},gi,res),
+  return h('header',{class:'top'},btn('☰',()=>document.body.classList.toggle('nav-open'),'ghost burger'),h('div',{class:'navbtns'},btn('‹',()=>history.back(),'sm nb',{title:t('Back (previous page)')}),btn('›',()=>history.forward(),'sm nb',{title:t('Forward (next page)')}),btn('⟳',e=>refreshNow(e.currentTarget),'sm nb',{title:t('Refresh')})),h('div',{class:'gs no-enter'},gi,res),h('button',{type:'button',id:'bell',class:'btn sm nb bell',title:t('Alerts'),onclick:showAlerts},'🔔',h('i')),
     can('sales',2)?btn('+ '+t('Sale'),()=>go('voucher/sale'),'pri sm'):null,
     typeof cloudChip==='function'&&srvOn()?cloudChip():null,
     btn(isBn()?'English':'বাংলা',()=>{DB.settings.lang=isBn()?'en':'bn';save();renderApp()},'sm',{title:t('Language')}),
@@ -1986,13 +2001,26 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if
 const nextTheme=()=>({light:'dark',dark:'auto',auto:'light'})[DB.settings.theme]||'dark';
 const themeIcon=()=>({light:'☀',dark:'🌙',auto:'🌓'})[DB.settings.theme]||'☀';
 function applyTheme(){applyBnFont();document.documentElement.dataset.theme=effTheme();document.documentElement.lang=isBn()?'bn':'en'}
+/* ===== ALERTS: negative stock, low stock, sales made without stock ===== */
+function alertsNow(){const sm=stockMap();const A=[];const S=DB.settings;
+  if(S.alertNegative!==false)for(const p of DB.products){const q=sm[p.id]||0;if(q<-0.0005)A.push({k:'neg',p,q})}
+  if(S.alertLow!==false)for(const p of DB.products){const q=sm[p.id]||0;if(p.active!==false&&num(p.reorder)>0&&q>=0&&q<=num(p.reorder))A.push({k:'low',p,q})}
+  return A}
+function drawBell(){const b=document.getElementById('bell');if(!b)return;const n=alertsNow().filter(a=>a.k==='neg').length+alertsNow().filter(a=>a.k==='low').length;b.querySelector('i').textContent=n?dg(n>99?'99+':n):'';b.classList.toggle('has',!!n)}
+function showAlerts(){const A=alertsNow();const neg=A.filter(a=>a.k==='neg'),low=A.filter(a=>a.k==='low');const recent=DB.log.filter(l=>l.type==='alert').slice(0,30);
+  const pc=[{l:'Product',v:a=>nm(a.p)},{l:'Stock',v:a=>fq(a.q)+' '+unitName(a.p.unit),cls:a=>a.q<0?'neg b':'b'},{l:'Reorder Level',v:a=>num(a.p.reorder)?fq(a.p.reorder):''}];
+  const m=modal('🔔 '+t('Alerts'),h('div',null,
+    h('h3',{class:'neg'},'⛔ '+t('Negative stock (sold more than you have)')+' — '+dg(neg.length)),neg.length?tbl(pc,neg,{click:a=>{m.close();go('stock')}}):h('p',{class:'mut'},t('None')),
+    h('h3',{style:{marginTop:'16px'}},'⚠ '+t('Low stock')+' — '+dg(low.length)),low.length?tbl(pc,low,{click:a=>{m.close();go('stock')}}):h('p',{class:'mut'},t('None')),
+    h('h3',{style:{marginTop:'16px'}},'🧾 '+t('Recent sales without enough stock')),recent.length?tbl([{l:'Time',v:r=>new Date(r.t).toLocaleString()},{l:'By',k:'u'},{l:'Details',v:r=>String(r.a).replace(/^⚠\s*/,'')}],recent):h('p',{class:'mut'},t('None')),
+    h('p',{class:'hint'},t('Turn these alerts on or off in Settings → Preferences → Alerts.'))),[btn('📦 '+t('Stock Status'),()=>{m.close();go('stock')})],{wide:true})}
 /* refresh: get the latest from the server (if signed in online) and redraw this page */
 async function refreshNow(b){if(b)b.classList.add('spin');try{if(typeof srvLive==='function'&&srvLive())await srvSyncNow();route();toast('⟳ '+t('Refreshed'))}catch(e){route();toast(typeof srvMsg==='function'?srvMsg(e):String(e),'err')}finally{setTimeout(()=>b&&b.classList.remove('spin'),400)}}
 function renderApp(){applyTheme();const root=$('#root');root.innerHTML='';closeCombos();if(!ME){renderLogin();return}root.append(h('div',{class:'app'},sidebar(),h('div',{class:'side-ov',onclick:()=>document.body.classList.remove('nav-open')}),h('div',{class:'main'},topbar(),h('div',{id:'view'})),bottomNav()));route()}
 function bottomNav(){const it=[['dashboard','🏠','Home','dashboard'],['voucher/sale','🧾','Sale','sales'],['payments','💳','Collection','payments'],['reports','📑','Reports','reports']].filter(x=>can(x[3]));
   return h('nav',{class:'bnav'},it.map(x=>h('a',{href:'#/'+x[0],'data-r':x[0]},h('i',null,x[1]),h('span',null,t(x[2])))),h('a',{href:'javascript:void 0',onclick:()=>document.body.classList.toggle('nav-open')},h('i',null,'☰'),h('span',null,t('Menu'))))}
 const ROUTES={};
-function route(){if(!ME)return;closeCombos();$$('.ov').forEach(o=>o.remove());const parts=(location.hash.slice(2)||'dashboard').split('/');const v=$('#view');if(!v)return;v.innerHTML='';markNav();const fn=ROUTES[parts[0]];CUR=parts.join('/');
+function route(){if(!ME)return;closeCombos();$$('.ov').forEach(o=>o.remove());const parts=(location.hash.slice(2)||'dashboard').split('/');const v=$('#view');if(!v)return;v.innerHTML='';markNav();try{drawBell()}catch(e){}const fn=ROUTES[parts[0]];CUR=parts.join('/');
   if(!fn){v.append(h('div',{class:'page'},h('div',{class:'card empty'},'Page not found')));return}
   try{fn(v,...parts.slice(1))}catch(err){console.error(err);v.append(h('div',{class:'page'},h('div',{class:'card'},h('b',null,'Error: '),err.message)))}
   window.scrollTo(0,0)}
@@ -2273,13 +2301,15 @@ ROUTES.voucher=(v,kind,mode,id)=>{
     const no=fNo.value.trim();if(!no){toast(t('Number is required'),'err');return}
     if(DB.vouchers.some(x=>x.kind===kind&&x.no===no&&x.id!==d.id)){toast(t('This number already exists'),'err');fNo.focus();return}
     if(num(fPaid.value)&&!cAcc.get()){toast(t('Select payment account'),'err');return}
-    if(K.stock<0&&!DB.settings.allowNegative){const sm=stockMap(null,null,d.id);const bad=items.find(i=>(sm[i.pid]||0)<i.qty);if(bad){toast(t('Not enough stock')+': '+pname(bad.pid),'err');return}}
+    let shortList=[];if(K.stock<0){const sm=stockMap(null,null,d.id);shortList=items.filter(i=>(sm[i.pid]||0)<i.qty).map(i=>({pid:i.pid,have:r2(sm[i.pid]||0),qty:i.qty}));
+      if(shortList.length&&!DB.settings.allowNegative){toast(t('Not enough stock')+': '+pname(shortList[0].pid),'err');return}}
     const sub=sum(items,i=>i.amount);const cm=commCalc(sub);const tot=r2(sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(isP&&fCM.value==='now'?cm:0));
     const rec={...d,no,date:fDate.value||today(),partyId:cParty.get(),outletId:fOutlet.value,items,subtotal:r2(sub),discount:num(fDisc.value),carrying:num(fCar.value),labour:num(fLab.value),labourAuto:labAuto.checked,commType:isP?fCT.value:'',commRate:isP?num(fCR.value):0,commission:isP?cm:0,commMode:isP?fCM.value:'',total:tot,paid:num(fPaid.value),acc:cAcc.get(),
       vehicle:fVeh.value.trim(),delivery:fDel.value.trim(),ref:fRef.value.trim(),note:fNote.value.trim(),custName:cParty.get()==='p_walk'?fCN.value.trim():'',custPhone:cParty.get()==='p_walk'?fCP.value.trim():'',custAddr:cParty.get()==='p_walk'?fCA.value.trim():'',
       createdAt:d.createdAt||new Date().toISOString(),createdBy:d.createdBy||ME.username,updatedAt:new Date().toISOString(),updatedBy:ME.username};
     if(rec.paid>rec.total+0.004&&!confirm2)return confirmBox(t('Paid amount is more than the bill total. Save anyway?')).then(ok=>{if(ok){confirm2=true;doSave(print)}});
     upsert('vouchers',rec);logAct((old?'Edited ':'Created ')+K.l+' '+rec.no+' ('+fmt(rec.total)+')');toast(t('Saved successfully')+' — '+rec.no);
+    if(shortList.length){const msg=shortList.map(x=>pname(x.pid)+' ('+t('stock')+' '+fq(x.have)+', '+t('sold')+' '+fq(x.qty)+')').join(', ');logAct('⚠ '+t('Sold without enough stock')+' — '+rec.no+': '+msg,'alert');setTimeout(()=>toast('⚠ '+t('Sold without enough stock')+': '+msg+' — '+t('see 🔔 Alerts'),'warn'),900);if(typeof drawBell==='function')drawBell()}
     if(print)printVoucher(rec);
     if(old)go('vouchers/'+K.list);else route();
     if(!print&&DB.settings.autoPrintPopup!==false)setTimeout(()=>previewVoucher(rec,{afterSave:true}),120);
@@ -2658,7 +2688,8 @@ SET.pref=box=>{const S=DB.settings;
      h('p',{class:'hint'},'ℹ '+t('SutonnyMJ is a Bijoy (ANSI) font and cannot show Unicode Bangla. This software uses SutonnyOMJ — the Unicode version of the same Sutonny letters, installed with Bijoy 52 / Bijoy Bayanno. If it is not installed, upload the SutonnyOMJ .ttf file here once.')),
      h('div',{class:'pa'},h('b',null,t('Upload font file')+': '),up,S.bnFontData?btn(t('Remove saved font'),()=>{S.bnFontData='';save();applyBnFont();route()},'sm'):null,btn('💾 '+t('Save'),apply,'pri'))));syn();setTimeout(chk,300)}
   box.append(h('div',{class:'card'},h('h3',null,'🌐 '+t('Bangla Names')),h('p',{class:'hint'},t('Products, brands and sizes get a Bangla name automatically so Bangla invoices are fully in Bangla. You can correct any name in Products → Edit → Name (Bangla).')),btn(t('Fill missing Bangla names'),()=>{const n=bnNamesMigrate(true);toast(t('Updated')+': '+dg(n))})));
-settingsForm(box,[{k:'lang',l:'Software Language',type:'select',opts:[['en','English'],['bn','বাংলা']]},{k:'theme',l:'Theme',type:'select',opts:[['light',t('Light')],['dark',t('Dark')],['auto',t('Auto (follows the phone / computer)')]]},{k:'bnDigits',l:'Use Bangla digits in Bangla mode',type:'check'},{k:'allowNegative',l:'Allow selling more than stock (negative stock)',type:'check'},{k:'autoPrintPopup',l:'Show print window automatically after saving a sale / purchase / payment',type:'check'},
+settingsForm(box,[{k:'lang',l:'Software Language',type:'select',opts:[['en','English'],['bn','বাংলা']]},{k:'theme',l:'Theme',type:'select',opts:[['light',t('Light')],['dark',t('Dark')],['auto',t('Auto (follows the phone / computer)')]]},{k:'bnDigits',l:'Use Bangla digits in Bangla mode',type:'check'},{k:'allowNegative',l:'Allow selling even when there is no stock (negative stock) — you get an alert',type:'check'},{k:'autoPrintPopup',l:'Show print window automatically after saving a sale / purchase / payment',type:'check'},
+  {type:'section',l:'Alerts'},{k:'alertNegative',l:'Alert me about negative stock (sold without stock)',type:'check'},{k:'alertLow',l:'Alert me about low stock (below reorder level)',type:'check'},
   {type:'section',l:'Loading / Labour Charge (added automatically)'},{k:'labourAuto',l:'Add labour charge automatically on sales',type:'check'},{k:'labourPurchase',l:'Also add it on purchases',type:'check'},{k:'labourRate',l:'Labour rate (Tk)',type:'number',help:'For rod, MS and other goods sold by weight'},{k:'labourPer',l:'Rate is per',type:'select',opts:[['ton',t('Ton (1000 kg)')],['kg',t('Kg')]]},{k:'labourBag',l:'Labour per bag (cement) Tk',type:'number',help:'Leave 0 if not charged by bag'}],S,()=>renderApp());
   const P=S.prefix;settingsForm(box,[{type:'section',l:'Number Prefixes'},{k:'sale',l:'Sales Invoice'},{k:'purchase',l:'Purchase'},{k:'sret',l:'Sales Return'},{k:'pret',l:'Purchase Return'},{k:'pay',l:'Money Receipt'}],P)};
 function masterCfg(coll,title,extraF=[],extraC=[],inUse){return{coll,title,mod:'settings',fields:[{k:'name',l:'Name',req:1},{k:'nameBn',l:'Name (Bangla)'},...extraF],cols:[{l:'Name',k:'name'},{l:'Name (Bangla)',k:'nameBn'},...extraC],inUse}}
@@ -2964,6 +2995,9 @@ function kgMigrate(){const T=DB.units.find(u=>/^ton$/i.test(u.name)),K=DB.units.
   const used=new Set();for(const v of DB.vouchers)for(const it of v.items||[])used.add(it.pid);for(const a of DB.adjustments)used.add(a.pid);
   let n=0;for(const p of DB.products){if(p.unit!==T.id||used.has(p.id)||(p.createdAt&&p.createdAt>'2026-12-28T15:00'))continue;p.unit=K.id;['purchasePrice','salePrice','openingRate'].forEach(k=>{if(num(p[k]))p[k]=r2(num(p[k])/1000)});['openingQty','reorder'].forEach(k=>{if(num(p[k]))p[k]=r2(num(p[k])*1000)});n++}
   if(n){save();if(typeof logAct==='function'&&ME)logAct('Changed '+n+' products from Ton to Kg')}if(n)setTimeout(()=>ME&&toast(t('Products changed from Ton to Kg')+': '+n),1800)}
+
+/* selling without stock is allowed (with an alert) */
+function negStockMigrate(){if(DB.settings.negStockV1)return;DB.settings.allowNegative=true;DB.settings.alertNegative=true;if(DB.settings.alertLow===undefined)DB.settings.alertLow=true;DB.settings.negStockV1=true;save()}
 /* ===== EXCEL (.xlsx) WRITER / READER — no internet needed ===== */
 const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
@@ -3365,7 +3399,7 @@ function csvReport({R,res}){const cols=res.cols;const q=s=>'"'+String(s??'').rep
   try{const a=h('a',{href:URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'})),download:R.k+'-'+today()+'.csv'});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}catch(e){toast(t('Download is not available here'),'err')}}
 
 /* ===== BOOT ===== */
-loadDB();catalogMigrate();kgMigrate();usersMigrate();bappyUserMigrate();bnNamesMigrate();logoMigrate();srvLoad();
+loadDB();catalogMigrate();kgMigrate();negStockMigrate();usersMigrate();bappyUserMigrate();bnNamesMigrate();logoMigrate();srvLoad();
 try{const id=sessionStorage.getItem('mfe_user');if(id){const u=byId('users',id);if(u&&u.active!==false)ME=u}}catch(e){}
 renderApp();srvBoot();
 

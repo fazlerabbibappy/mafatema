@@ -66,3 +66,6 @@ function kgMigrate(){const T=DB.units.find(u=>/^ton$/i.test(u.name)),K=DB.units.
   const used=new Set();for(const v of DB.vouchers)for(const it of v.items||[])used.add(it.pid);for(const a of DB.adjustments)used.add(a.pid);
   let n=0;for(const p of DB.products){if(p.unit!==T.id||used.has(p.id)||(p.createdAt&&p.createdAt>'2026-12-28T15:00'))continue;p.unit=K.id;['purchasePrice','salePrice','openingRate'].forEach(k=>{if(num(p[k]))p[k]=r2(num(p[k])/1000)});['openingQty','reorder'].forEach(k=>{if(num(p[k]))p[k]=r2(num(p[k])*1000)});n++}
   if(n){save();if(typeof logAct==='function'&&ME)logAct('Changed '+n+' products from Ton to Kg')}if(n)setTimeout(()=>ME&&toast(t('Products changed from Ton to Kg')+': '+n),1800)}
+
+/* selling without stock is allowed (with an alert) */
+function negStockMigrate(){if(DB.settings.negStockV1)return;DB.settings.allowNegative=true;DB.settings.alertNegative=true;if(DB.settings.alertLow===undefined)DB.settings.alertLow=true;DB.settings.negStockV1=true;save()}
