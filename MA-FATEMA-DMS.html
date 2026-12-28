@@ -355,6 +355,21 @@ body{font-family:"Inter","MFE Bangla","Hind Siliguri","Segoe UI","Nirmala UI","V
 
 .dash .kpi.in{border-top-color:var(--ok)!important}.dash .kpi.in b{color:var(--ok)}.dash .kpi.in .ic{background:rgba(34,197,94,.13)!important}
 .dash .kpi.out{border-top-color:var(--danger)!important}.dash .kpi.out b{color:var(--danger)}.dash .kpi.out .ic{background:rgba(239,68,68,.12)!important}
+.navbtns{display:flex;gap:4px;flex:0 0 auto}.btn.nb{width:34px;height:34px;padding:0;justify-content:center;font-size:19px;line-height:1;border:1px solid var(--bd);background:var(--card);border-radius:9px}
+.btn.nb:hover{background:var(--bg)}.btn.nb.spin{animation:nbspin .7s linear infinite}@keyframes nbspin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.btn.nb{width:30px;height:30px;font-size:16px}.navbtns .nb:not(:last-child){display:none}}
+
+/* big quick-action buttons on the dashboard */
+.qas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:4px 0 18px}
+.qa{display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;font:inherit;padding:18px 18px;border-radius:16px;border:1px solid var(--bd);background:var(--card);color:var(--tx);box-shadow:0 2px 10px rgba(16,24,40,.06);transition:transform .12s,box-shadow .12s;position:relative;min-height:84px}
+.qa:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(16,24,40,.35)}
+.qa-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;flex:0 0 auto;background:var(--bg)}
+.qa-t{display:flex;flex-direction:column;gap:3px}.qa-t b{font-size:17px}.qa-t small{font-size:12.5px;opacity:.7}
+.qa kbd{position:absolute;right:12px;top:10px;font-size:10.5px;opacity:.55;border:1px solid var(--bd);border-radius:5px;padding:1px 5px;font-family:inherit}
+.qa.q1{background:var(--pri);color:#fff;border-color:var(--pri)}.qa.q1 .qa-ic{background:rgba(255,255,255,.2)}.qa.q1 kbd{border-color:rgba(255,255,255,.5);color:#fff}
+.qa.q2 .qa-ic{background:rgba(239,68,68,.12)}.qa.q3 .qa-ic{background:rgba(34,197,94,.14)}.qa.q4 .qa-ic{background:rgba(245,158,11,.15)}
+.qa.q2{border-left:5px solid var(--danger)}.qa.q3{border-left:5px solid var(--ok)}.qa.q4{border-left:5px solid #f59e0b}
+@media(max-width:760px){.qas{grid-template-columns:1fr 1fr;gap:10px}.qa{padding:12px;gap:10px;min-height:70px}.qa-ic{width:40px;height:40px;font-size:20px}.qa-t b{font-size:14.5px}.qa-t small,.qa kbd{display:none}}
 </style>
 </head>
 <body>
@@ -1139,6 +1154,14 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Make an invoice|ইনভয়েস তৈরি করুন
+Goods bought from a supplier|সাপ্লায়ার থেকে মাল কেনা
+Collection or payment|আদায় বা পরিশোধ
+Shop or other cost|দোকান বা অন্যান্য খরচ
+Back (previous page)|পেছনে (আগের পেজ)
+Forward (next page)|সামনে (পরের পেজ)
+Refresh|রিফ্রেশ
+Refreshed|রিফ্রেশ হয়েছে
 On|চালু
 Off|বন্ধ
 Click to turn this user off|এই ইউজার বন্ধ করতে ক্লিক করুন
@@ -1936,7 +1959,7 @@ function topbar(){
   const open=r=>{res.style.display='none';gi.value='';gi.blur();r.go()};
   gi.addEventListener('input',draw);gi.addEventListener('blur',()=>setTimeout(()=>res.style.display='none',150));
   gi.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hi+1,R.length-1)}else if(e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,hi-1)}else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();R[hi]&&open(R[hi]);return}else if(e.key==='Escape'){gi.value='';res.style.display='none';return}else return;[...res.children].forEach((c,i)=>c.classList.toggle('hi',i===hi));res.children[hi]&&res.children[hi].scrollIntoView({block:'nearest'})});
-  return h('header',{class:'top'},btn('☰',()=>document.body.classList.toggle('nav-open'),'ghost burger'),h('div',{class:'gs no-enter'},gi,res),
+  return h('header',{class:'top'},btn('☰',()=>document.body.classList.toggle('nav-open'),'ghost burger'),h('div',{class:'navbtns'},btn('‹',()=>history.back(),'sm nb',{title:t('Back (previous page)')}),btn('›',()=>history.forward(),'sm nb',{title:t('Forward (next page)')}),btn('⟳',e=>refreshNow(e.currentTarget),'sm nb',{title:t('Refresh')})),h('div',{class:'gs no-enter'},gi,res),
     can('sales',2)?btn('+ '+t('Sale'),()=>go('voucher/sale'),'pri sm'):null,
     typeof cloudChip==='function'&&srvOn()?cloudChip():null,
     btn(isBn()?'English':'বাংলা',()=>{DB.settings.lang=isBn()?'en':'bn';save();renderApp()},'sm',{title:t('Language')}),
@@ -1963,6 +1986,8 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if
 const nextTheme=()=>({light:'dark',dark:'auto',auto:'light'})[DB.settings.theme]||'dark';
 const themeIcon=()=>({light:'☀',dark:'🌙',auto:'🌓'})[DB.settings.theme]||'☀';
 function applyTheme(){applyBnFont();document.documentElement.dataset.theme=effTheme();document.documentElement.lang=isBn()?'bn':'en'}
+/* refresh: get the latest from the server (if signed in online) and redraw this page */
+async function refreshNow(b){if(b)b.classList.add('spin');try{if(typeof srvLive==='function'&&srvLive())await srvSyncNow();route();toast('⟳ '+t('Refreshed'))}catch(e){route();toast(typeof srvMsg==='function'?srvMsg(e):String(e),'err')}finally{setTimeout(()=>b&&b.classList.remove('spin'),400)}}
 function renderApp(){applyTheme();const root=$('#root');root.innerHTML='';closeCombos();if(!ME){renderLogin();return}root.append(h('div',{class:'app'},sidebar(),h('div',{class:'side-ov',onclick:()=>document.body.classList.remove('nav-open')}),h('div',{class:'main'},topbar(),h('div',{id:'view'})),bottomNav()));route()}
 function bottomNav(){const it=[['dashboard','🏠','Home','dashboard'],['voucher/sale','🧾','Sale','sales'],['payments','💳','Collection','payments'],['reports','📑','Reports','reports']].filter(x=>can(x[3]));
   return h('nav',{class:'bnav'},it.map(x=>h('a',{href:'#/'+x[0],'data-r':x[0]},h('i',null,x[1]),h('span',null,t(x[2])))),h('a',{href:'javascript:void 0',onclick:()=>document.body.classList.toggle('nav-open')},h('i',null,'☰'),h('span',null,t('Menu'))))}
@@ -2127,7 +2152,10 @@ ROUTES.dashboard=v=>{
   const loanOut=sum(DB.loans.filter(l=>l.kind==='taken'),l=>loanStatus(l).outstanding);
   const ab=accBalances();
   const greet=new Date().getHours()<12?t('Good morning'):new Date().getHours()<17?t('Good afternoon'):t('Good evening');
-  pg.append(pageHead(h('span',null,greet+', '+ME.name,h('div',{class:'dash-greet'},new Date().toLocaleDateString(isBn()?'bn-BD':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))),can('sales',2)?btn('🧾 '+t('New Sale'),()=>go('voucher/sale'),'pri'):null,can('purchases',2)?btn('📥 '+t('New Purchase'),()=>go('voucher/purchase')):null,can('payments',2)?btn('💳 '+t('Receive / Pay'),()=>go('payments')):null,can('expenses',2)?btn('💸 '+t('Expense'),()=>go('expenses')):null));
+  pg.append(pageHead(h('span',null,greet+', '+ME.name,h('div',{class:'dash-greet'},new Date().toLocaleDateString(isBn()?'bn-BD':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})))));
+  const qa=(ic,l,sub,cls,to,key)=>h('button',{type:'button',class:'qa '+cls,onclick:()=>go(to)},h('span',{class:'qa-ic'},ic),h('span',{class:'qa-t'},h('b',null,t(l)),h('small',null,t(sub))),key?h('kbd',null,key):null);
+  const QA=[can('sales',2)?qa('🧾','New Sale','Make an invoice','q1','voucher/sale','Alt+N'):null,can('purchases',2)?qa('📥','New Purchase','Goods bought from a supplier','q2','voucher/purchase','Alt+P'):null,can('payments',2)?qa('💳','Receive / Pay','Collection or payment','q3','payments','Alt+R'):null,can('expenses',2)?qa('💸','Expense','Shop or other cost','q4','expenses','Alt+E'):null].filter(Boolean);
+  if(QA.length)pg.append(h('div',{class:'qas'},QA));
   const kp=(ic,l,val,cls,sub,goTo)=>h('div',{class:'kpi '+cls+(ic?'':' noic'),style:goTo?{cursor:'pointer'}:null,onclick:goTo||null},ic?h('div',{class:'ic'},ic):null,h('small',null,t(l)),h('b',null,String(val).replace(/\.00$/,'')),sub?h('em',null,sub):null);
   pg.append(h('div',{style:{marginBottom:'16px'}},quranWidget()));
   {const lb=DB.settings.lastBackup;const days=lb?(Date.now()-new Date(lb))/864e5:999;if(days>1&&(ME.role==='admin'||can('settings')))pg.append(h('div',{class:'card',style:{display:'flex',gap:'12px',alignItems:'center',flexWrap:'wrap',borderColor:'var(--acc)'}},h('span',{style:{fontSize:'22px'}},'💾'),h('div',{style:{flex:1,minWidth:'200px'}},h('b',null,lb?t('Last backup was')+' '+dg(Math.floor(days))+' '+t('days ago'):t('No backup taken yet.')),h('div',{class:'hint'},t('Download an Excel backup and keep it on a pen drive or Google Drive.'))),btn('📗 '+t('Excel Backup (.xlsx)'),()=>{try{downloadExcelBackup('dashboard');route()}catch(e){toast(t('Download is not available here'),'err')}},'pri'),btn('🟩 '+t('Google Sheets'),()=>{try{downloadExcelBackup('Google Sheets');openGoogleSheets();route()}catch(e){}})))}

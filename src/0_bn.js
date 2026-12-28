@@ -773,6 +773,14 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Make an invoice|ইনভয়েস তৈরি করুন
+Goods bought from a supplier|সাপ্লায়ার থেকে মাল কেনা
+Collection or payment|আদায় বা পরিশোধ
+Shop or other cost|দোকান বা অন্যান্য খরচ
+Back (previous page)|পেছনে (আগের পেজ)
+Forward (next page)|সামনে (পরের পেজ)
+Refresh|রিফ্রেশ
+Refreshed|রিফ্রেশ হয়েছে
 On|চালু
 Off|বন্ধ
 Click to turn this user off|এই ইউজার বন্ধ করতে ক্লিক করুন
