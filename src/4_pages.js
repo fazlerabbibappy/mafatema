@@ -18,14 +18,14 @@ ROUTES.dashboard=v=>{
   pg.append(h('div',{style:{marginBottom:'16px'}},quranWidget()));
   {const lb=DB.settings.lastBackup;const days=lb?(Date.now()-new Date(lb))/864e5:999;if(days>1&&(ME.role==='admin'||can('settings')))pg.append(h('div',{class:'card',style:{display:'flex',gap:'12px',alignItems:'center',flexWrap:'wrap',borderColor:'var(--acc)'}},h('span',{style:{fontSize:'22px'}},'💾'),h('div',{style:{flex:1,minWidth:'200px'}},h('b',null,lb?t('Last backup was')+' '+dg(Math.floor(days))+' '+t('days ago'):t('No backup taken yet.')),h('div',{class:'hint'},t('Download an Excel backup and keep it on a pen drive or Google Drive.'))),btn('📗 '+t('Excel Backup (.xlsx)'),()=>{try{downloadExcelBackup('dashboard');route()}catch(e){toast(t('Download is not available here'),'err')}},'pri'),btn('🟩 '+t('Google Sheets'),()=>{try{downloadExcelBackup('Google Sheets');openGoogleSheets();route()}catch(e){}})))}
   pg.append(h('div',{class:'kpis k4 dash'},
-      kp('🧾',"Today's Sales",tk(todaySale),'c1',dg(S.filter(x=>x.date===td).length)+' '+t('invoices'),()=>openReport('sales',{preset:'today'})),
-      kp('📈','This Month Sales',tk(monthSale),'c1',t('net of returns'),()=>openReport('sales')),
-      kp('💰',"Today's Collection",tk(todayCol),'c1','',()=>openReport('collections',{preset:'today'})),
-      kp('📥','This Month Purchase',tk(monthPur),'c2','',()=>openReport('purchases')),
-      kp('👥','Total Receivable',tk(rec),'c3',t('from customers'),()=>openReport('custBal')),
-      kp('🚚','Total Payable',tk(pay),'c2',t('to suppliers'),()=>openReport('suppBal')),
+      kp('🧾',"Today's Sales",tk(todaySale),'c1 in',dg(S.filter(x=>x.date===td).length)+' '+t('invoices'),()=>openReport('sales',{preset:'today'})),
+      kp('📈','This Month Sales',tk(monthSale),'c1 in',t('net of returns'),()=>openReport('sales')),
+      kp('💰',"Today's Collection",tk(todayCol),'c1 in','',()=>openReport('collections',{preset:'today'})),
+      kp('📥','This Month Purchase',tk(monthPur),'c3 out','',()=>openReport('purchases')),
+      kp('👥','Total Receivable',tk(rec),'c1 in',t('from customers'),()=>openReport('custBal')),
+      kp('🚚','Total Payable',tk(pay),'c3 out',t('to suppliers'),()=>openReport('suppBal')),
       kp('📦','Stock Value',tk(stockVal),'c4',t('at average cost'),()=>openReport('stockAsOf')),
-      kp('💸','Month Expenses',tk(monthExp),'c3','',()=>openReport('expHead'))));
+      kp('💸','Month Expenses',tk(monthExp),'c3 out','',()=>openReport('expHead'))));
   // chart
   const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(iso(d))}
   const sv=days.map(d=>sum(S.filter(x=>x.date===d),x=>x.total)),pv=days.map(d=>sum(P.filter(x=>x.date===d),x=>x.total));
