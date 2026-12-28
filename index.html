@@ -3235,7 +3235,7 @@ const LOCAL_ONLY_SETTINGS=['lang','theme','bnFont','bnFontCustom','bnFontData','
 let SRV=null,CSTATE='off',CMSG='',APPLYING=false,PUSHING=false,PULLING=false,PT=null,PENDING_RENDER=false,CPOLL=null,LAST_USERS=0;
 function srvLoad(){try{SRV=JSON.parse(store.get(SRV_KEY)||'null')}catch(e){SRV=null}if(SRV&&SRV.url&&SRV.url!==SRV_DEFAULT.url)SRV=null; /* moved to a new Supabase project: start fresh there and upload this browser's data */
   SRV=Object.assign({url:SRV_DEFAULT.url,key:SRV_DEFAULT.key,enabled:true,lastSeq:0,hashes:{}},SRV||{});
-  if(!SRV.fundsV1){SRV.lastSeq=0;SRV.fundsV1=true} /* one full re-download so DPS records saved before this update are picked up */}
+  if(!SRV.fundsV2){SRV.lastSeq=0;SRV.fundsV1=SRV.fundsV2=true} /* one full re-download so DPS records saved before this update are picked up */}
 function srvSave(){store.set(SRV_KEY,JSON.stringify(SRV))}
 const SERVER_ON=true; // connected to Supabase project "mafatema" (mafatemaent@gmail.com)
 const srvOn=()=>!!(SERVER_ON&&SRV&&SRV.enabled!==false&&SRV.url&&SRV.key);
@@ -3277,8 +3277,11 @@ function srvDirty(){if(APPLYING||!srvLive())return;clearTimeout(PT);PT=setTimeou
 async function srvPush(){
   if(!srvLive())return;if(PUSHING||PULLING){clearTimeout(PT);PT=setTimeout(()=>srvPush(),1500);return}
   const cur={},changed=[];
-  for(const [c,i,d] of localDocs()){const k=c+'|'+i;const f=fp(d);cur[k]=f;if(SRV.hashes[k]!==f)changed.push({c,i,d,k,f})}
-  const dels=[];for(const k of Object.keys(SRV.hashes)){if(k in cur)continue;const p=k.indexOf('|');const c=k.slice(0,p);if(c==='log'||c==='history'){delete SRV.hashes[k];continue}dels.push({c,i:k.slice(p+1),k})}
+  const seen=SRV.seen||(SRV.seen={});let repull=false;
+  for(const [c,i,d] of localDocs()){const k=c+'|'+i;const f=fp(d);cur[k]=f;seen[k]=1;if(SRV.hashes[k]!==f)changed.push({c,i,d,k,f})}
+  /* only delete on the server what this browser really had and then removed; a record it never had is downloaded again instead */
+  const dels=[];for(const k of Object.keys(SRV.hashes)){if(k in cur)continue;const p=k.indexOf('|');const c=k.slice(0,p);if(c==='log'||c==='history'){delete SRV.hashes[k];continue}if(!seen[k]||!knownColl(c)){delete SRV.hashes[k];repull=true;continue}dels.push({c,i:k.slice(p+1),k})}
+  if(repull){SRV.lastSeq=0;srvSave();setTimeout(()=>srvPull().catch(()=>{}),300)}
   if(!changed.length&&!dels.length){if(CSTATE==='sync'||CSTATE==='error')setCState('ok');return}
   PUSHING=true;setCState('sync');
   try{let size=0,batch=[];
@@ -3286,7 +3289,7 @@ async function srvPush(){
       try{await rpc('doc_save',{p_token:SRV.token,p_docs:batch.map(x=>({c:x.c,i:x.i,d:x.d})),p_dels:(dl||[]).map(x=>({c:x.c,i:x.i,v:2}))},90000)}
       catch(e){if(dl&&dl.length&&String(e.message).includes('no_permission_delete')){toast(t('You do not have permission to delete this')+' — '+t('it stays on the server'),'err');
           if(batch.length)await rpc('doc_save',{p_token:SRV.token,p_docs:batch.map(x=>({c:x.c,i:x.i,d:x.d})),p_dels:[]},90000);dl.forEach(x=>delete SRV.hashes[x.k]);SRV.lastSeq=0;dl=[]}else throw e}
-      batch.forEach(x=>SRV.hashes[x.k]=x.f);(dl||[]).forEach(x=>delete SRV.hashes[x.k]);srvSave();batch=[];size=0};
+      batch.forEach(x=>SRV.hashes[x.k]=x.f);(dl||[]).forEach(x=>{delete SRV.hashes[x.k];delete seen[x.k]});srvSave();batch=[];size=0};
     for(const x of changed){batch.push(x);size+=JSON.stringify(x.d).length;if(size>700000||batch.length>=400)await send()}
     await send(dels);
     SRV.lastSync=new Date().toISOString();srvSave();setCState('ok')}
@@ -3298,7 +3301,7 @@ async function srvPull(){
   try{for(let loop=0;loop<300;loop++){
       const r=await rpc('doc_changes',{p_token:SRV.token,p_since:num(SRV.lastSeq),p_limit:3000},90000);const rows=(r&&r.rows)||[];
       if(rows.length){APPLYING=true;try{for(const x of rows){const k=x.c+'|'+x.i;
-          if(x.x){if(localRec(x.c,x.i)!==undefined&&x.c!=='meta'){applyDoc(x.c,x.i,null,true);changed=true}delete SRV.hashes[k];continue}
+          if(x.x){if(localRec(x.c,x.i)!==undefined&&x.c!=='meta'){applyDoc(x.c,x.i,null,true);changed=true}delete SRV.hashes[k];if(SRV.seen)delete SRV.seen[k];continue}
           const loc=localRec(x.c,x.i);const fr=fp(x.d);
           if(loc!==undefined){const fl=fp(loc);if(fl===fr){SRV.hashes[k]=fr;continue}
             if(SRV.hashes[k]!==fl&&stampOf(loc)>stampOf(x.d)){SRV.hashes[k]=fr;continue}}   // my newer unsent edit wins; it is sent next
