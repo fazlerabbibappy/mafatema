@@ -337,6 +337,21 @@ body{font-family:"Inter","MFE Bangla","Hind Siliguri","Segoe UI","Nirmala UI","V
 .fund-a{flex-wrap:wrap;gap:6px}.fund-a .btn.act{padding:4px 8px;font-size:12px}
 @media(max-width:760px){.btn.act{padding:4px 8px;font-size:12px}}
 
+
+/* dashboard tiles: bigger, clean, in the theme colours */
+.kpis.dash{gap:16px}
+.dash .kpi{min-height:124px;padding:20px 20px 18px 86px!important;border:1px solid var(--bd)!important;border-top:4px solid var(--pri)!important;border-radius:16px;box-shadow:0 2px 10px rgba(16,24,40,.06)}
+.dash .kpi small{font-size:13.5px;font-weight:600}
+.dash .kpi b{white-space:nowrap;overflow-wrap:normal;font-size:clamp(18px,1.6vw,26px);margin-top:6px}
+.dash .kpi em{font-size:12.5px}
+.dash .kpi .ic{left:18px;width:52px;height:52px;border-radius:15px;font-size:24px}
+.dash .kpi.c2{border-top-color:var(--acc)!important}.dash .kpi.c3{border-top-color:var(--danger)!important}.dash .kpi.c4{border-top-color:#6366f1!important}
+@media(max-width:760px){.dash .kpi{min-height:96px;padding:13px 12px!important}.dash .kpi b{font-size:17px}.dash .kpi small{font-size:12px}}
+
+/* user on/off switch */
+.usw{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--bd);background:var(--bg);border-radius:20px;padding:3px 10px 3px 4px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:600;color:var(--danger)}
+.usw i{width:30px;height:17px;border-radius:10px;background:#cbd5e1;position:relative;transition:.15s}.usw i::after{content:'';position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.usw.on{color:var(--ok);border-color:rgba(34,197,94,.45)}.usw.on i{background:#22c55e}.usw.on i::after{left:15px}
 </style>
 </head>
 <body>

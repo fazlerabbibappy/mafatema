@@ -26,7 +26,7 @@ function seed(){
   const S={ver:1,
   settings:{bizName:'M/S MA-FATEMA ENTERPRISE',bizNameBn:'মেসার্স মা-ফাতেমা এন্টারপ্রাইজ',proprietor:'Abdul Gani (Shahin)',proprietorBn:'আব্দুল গনি (শাহীন)',
     tagline:'Dealer of Rod, Cement & All Kinds of Construction Materials',taglineBn:'রড, সিমেন্ট ও সকল প্রকার নির্মাণ সামগ্রীর পরিবেশক',
-    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,autoPrintPopup:true,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
+    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,autoPrintPopup:true,labourAuto:true,labourPurchase:false,labourRate:0,labourPer:'ton',labourBag:0,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
     prefix:{sale:'INV-',purchase:'PUR-',sret:'SR-',pret:'PR-',pay:'MR-'},
     receipt:{lang:'',paper:'A5',titleR:'MONEY RECEIPT',titleRBn:'মানি রসিদ',titleP:'PAYMENT VOUCHER',titlePBn:'পেমেন্ট ভাউচার',showLogo:true,showTagline:true,showProprietor:true,showAddress:true,showPhone:true,showPrev:true,showAfter:true,showWords:true,showMethod:true,showNote:true,
       showSeal:true,sealText:'RECEIVED',sealTextBn:'গৃহীত',sealTextP:'PAID',sealTextPBn:'পরিশোধিত',showSign:true,sign1R:'Payer Signature',sign1RBn:'প্রদানকারীর স্বাক্ষর',sign1P:'Receiver Signature',sign1PBn:'গ্রহীতার স্বাক্ষর',sign2:'Authorized Signature',sign2Bn:'কর্তৃপক্ষের স্বাক্ষর',
@@ -60,7 +60,7 @@ function seed(){
   S.heads.push({id:'h_sb1',name:'Commission / Charges',nameBn:'কমিশন / চার্জ',scope:'sb_stock'});
   S.heads.push({id:'h_sb2',name:'Other Expense',nameBn:'অন্যান্য খরচ',scope:'sb_stock'});
   const P=(cat,brand,size,unit,attrs)=>({id:uid(),code:'',name:'',nameBn:'',catId:cat,brandId:brand,sizeId:size,unit,attrs:attrs||{},purchasePrice:0,salePrice:0,reorder:0,openingQty:0,openingRate:0,openingDate:'',active:true});
-  S.products=[P('c_rod','b0','s1','un0',{Grade:'500W'}),P('c_rod','b0','s2','un0',{Grade:'500W'}),P('c_rod','b0','s3','un0',{Grade:'500W'}),P('c_rod','b1','s2','un0',{Grade:'500W'}),
+  S.products=[P('c_rod','b0','s1','un1',{Grade:'500W'}),P('c_rod','b0','s2','un1',{Grade:'500W'}),P('c_rod','b0','s3','un1',{Grade:'500W'}),P('c_rod','b1','s2','un1',{Grade:'500W'}),
     P('c_cem','b6','s8','un2',{'Type (OPC/PCC)':'PCC'}),P('c_cem','b8','s8','un2',{'Type (OPC/PCC)':'PCC'}),P('c_cem','b7','s8','un2',{'Type (OPC/PCC)':'OPC'}),
     P('c_snd','b12','','un4',{'Type (Local/Sylhet)':'Sylhet'}),P('c_brk','b12','s10','un3',{Class:'1st Class'})];
   S.products.forEach((p,i)=>{p.code='P'+String(i+1).padStart(3,'0');p.name=autoName(p,S)});

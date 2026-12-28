@@ -31,7 +31,7 @@ function loadCatalog(){
   const names=new Set(DB.products.map(p=>lc(p.name)));let code=DB.products.length;
   const add=(name,catId,brandId,sizeId,u,attrs)=>{if(names.has(lc(name)))return;names.add(lc(name));code++;DB.products.push({id:uid(),code:'P'+String(code).padStart(4,'0'),name,nameBn:'',catId,brandId,sizeId,unit:u,attrs:attrs||{},purchasePrice:0,salePrice:0,reorder:0,openingQty:0,openingRate:0,openingDate:'',active:true});nP++};
   const cRod=cat('c_rod');
-  for(const [bn,vars] of CATALOG.rods){const b=brand(bn);for(const v of vars)for(const s of CATALOG.rodSizes)add(bn.replace(/\s*\(.*\)/,'')+' '+v+' '+s,cRod,b,size(s,cRod),ton,{Grade:v})}
+  for(const [bn,vars] of CATALOG.rods){const b=brand(bn);for(const v of vars)for(const s of CATALOG.rodSizes)add(bn.replace(/\s*\(.*\)/,'')+' '+v+' '+s,cRod,b,size(s,cRod),kg,{Grade:v})}
   const loc=brand('Local');
   for(const [cid,lbl,list] of CATALOG.shapes){const c=cat(cid);for(const s of list)add(lbl+' '+s,c,loc,size(s,c),kg,{})}
   const cC=cat('c_cem'),s50=size('50 kg Bag',cC);
@@ -60,3 +60,9 @@ function logoMigrate(){const I=DB.settings.invoice;if(!DB.settings.logoV1){if(!I
 
 /* ===== EXTRA ADMIN USER: bappy / bappy ===== */
 function bappyUserMigrate(){if(DB.settings.bappyUserV1)return;if(!DB.users.some(u=>u.username.toLowerCase()==='bappy'))DB.users.push({id:'u_bappy',username:'bappy',name:'Bappy',pw:pwHash('bappy','bappy'),role:'admin',perms:{},active:true,createdAt:new Date().toISOString(),createdBy:'system'});DB.settings.bappyUserV1=true;save()}
+
+/* most selling is by Kg, not Ton: move unused Ton products (rods) to Kg, converting prices and quantities */
+function kgMigrate(){const T=DB.units.find(u=>/^ton$/i.test(u.name)),K=DB.units.find(u=>/^kg$/i.test(u.name));if(!T||!K)return;
+  const used=new Set();for(const v of DB.vouchers)for(const it of v.items||[])used.add(it.pid);for(const a of DB.adjustments)used.add(a.pid);
+  let n=0;for(const p of DB.products){if(p.unit!==T.id||used.has(p.id)||(p.createdAt&&p.createdAt>'2026-12-28T15:00'))continue;p.unit=K.id;['purchasePrice','salePrice','openingRate'].forEach(k=>{if(num(p[k]))p[k]=r2(num(p[k])/1000)});['openingQty','reorder'].forEach(k=>{if(num(p[k]))p[k]=r2(num(p[k])*1000)});n++}
+  if(n){save();if(typeof logAct==='function'&&ME)logAct('Changed '+n+' products from Ton to Kg')}if(n)setTimeout(()=>ME&&toast(t('Products changed from Ton to Kg')+': '+n),1800)}

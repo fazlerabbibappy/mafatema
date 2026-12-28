@@ -14,10 +14,10 @@ ROUTES.dashboard=v=>{
   const ab=accBalances();
   const greet=new Date().getHours()<12?t('Good morning'):new Date().getHours()<17?t('Good afternoon'):t('Good evening');
   pg.append(pageHead(h('span',null,greet+', '+ME.name,h('div',{class:'dash-greet'},new Date().toLocaleDateString(isBn()?'bn-BD':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))),can('sales',2)?btn('🧾 '+t('New Sale'),()=>go('voucher/sale'),'pri'):null,can('purchases',2)?btn('📥 '+t('New Purchase'),()=>go('voucher/purchase')):null,can('payments',2)?btn('💳 '+t('Receive / Pay'),()=>go('payments')):null,can('expenses',2)?btn('💸 '+t('Expense'),()=>go('expenses')):null));
-  const kp=(ic,l,val,cls,sub,goTo)=>h('div',{class:'kpi '+cls+(ic?'':' noic'),style:goTo?{cursor:'pointer'}:null,onclick:goTo||null},ic?h('div',{class:'ic'},ic):null,h('small',null,t(l)),h('b',null,val),sub?h('em',null,sub):null);
+  const kp=(ic,l,val,cls,sub,goTo)=>h('div',{class:'kpi '+cls+(ic?'':' noic'),style:goTo?{cursor:'pointer'}:null,onclick:goTo||null},ic?h('div',{class:'ic'},ic):null,h('small',null,t(l)),h('b',null,String(val).replace(/\.00$/,'')),sub?h('em',null,sub):null);
   pg.append(h('div',{style:{marginBottom:'16px'}},quranWidget()));
   {const lb=DB.settings.lastBackup;const days=lb?(Date.now()-new Date(lb))/864e5:999;if(days>1&&(ME.role==='admin'||can('settings')))pg.append(h('div',{class:'card',style:{display:'flex',gap:'12px',alignItems:'center',flexWrap:'wrap',borderColor:'var(--acc)'}},h('span',{style:{fontSize:'22px'}},'💾'),h('div',{style:{flex:1,minWidth:'200px'}},h('b',null,lb?t('Last backup was')+' '+dg(Math.floor(days))+' '+t('days ago'):t('No backup taken yet.')),h('div',{class:'hint'},t('Download an Excel backup and keep it on a pen drive or Google Drive.'))),btn('📗 '+t('Excel Backup (.xlsx)'),()=>{try{downloadExcelBackup('dashboard');route()}catch(e){toast(t('Download is not available here'),'err')}},'pri'),btn('🟩 '+t('Google Sheets'),()=>{try{downloadExcelBackup('Google Sheets');openGoogleSheets();route()}catch(e){}})))}
-  pg.append(h('div',{class:'kpis k4'},
+  pg.append(h('div',{class:'kpis k4 dash'},
       kp('🧾',"Today's Sales",tk(todaySale),'c1',dg(S.filter(x=>x.date===td).length)+' '+t('invoices'),()=>openReport('sales',{preset:'today'})),
       kp('📈','This Month Sales',tk(monthSale),'c1',t('net of returns'),()=>openReport('sales')),
       kp('💰',"Today's Collection",tk(todayCol),'c1','',()=>openReport('collections',{preset:'today'})),
@@ -25,7 +25,9 @@ ROUTES.dashboard=v=>{
       kp('👥','Total Receivable',tk(rec),'c3',t('from customers'),()=>openReport('custBal')),
       kp('🚚','Total Payable',tk(pay),'c2',t('to suppliers'),()=>openReport('suppBal')),
       kp('📦','Stock Value',tk(stockVal),'c4',t('at average cost'),()=>openReport('stockAsOf')),
-      kp('💸','Month Expenses',tk(monthExp),'c3','',()=>openReport('expHead'))));
+      kp('💸','Month Expenses',tk(monthExp),'c3','',()=>openReport('expHead')),
+      ...(can('accounts')?(()=>{const fb=accBalances();const fund=sum(DB.accounts.filter(a=>a.active!==false),a=>fb[a.id]||0);const dps=sum((DB.dps||[]).filter(d=>d.status!=='closed'),d=>dpsStatus(d).balance);const lo=sum(DB.loans.filter(l=>l.kind==='taken'),l=>loanStatus(l).outstanding);
+        return[kp('🏦','Total Funds',tk(fund),'c4',t('all bank & cash accounts'),()=>go('accounts')),kp('🏛','DPS & Deposits',tk(dps),'c1',dg((DB.dps||[]).filter(d=>d.status!=='closed').length)+' '+t('running'),()=>go('dps')),kp('🤝','Loans Taken',tk(lo),'c3',t('outstanding'),()=>go('loans')),kp('⚖','Net Position',tk(fund+dps+rec-pay-lo),'c2',t('funds + deposits + receivable − payable − loans'),()=>go('accounts'))]})():[])));
   // chart
   const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(iso(d))}
   const sv=days.map(d=>sum(S.filter(x=>x.date===d),x=>x.total)),pv=days.map(d=>sum(P.filter(x=>x.date===d),x=>x.total));
@@ -101,9 +103,16 @@ ROUTES.voucher=(v,kind,mode,id)=>{
     stTd.dataset.l=t('Stock');unTd.dataset.l=t('Unit');amTd.dataset.l=t('Amount');tr.append(sn,h('td',{class:'pcell'},cP.el),stTd,h('td',{style:{width:'110px'},'data-l':t('Qty')},qty),unTd,h('td',{style:{width:'130px'},'data-l':t('Rate')},rate),amTd,h('td',{class:'delc'},del));
     rowsBox.append(tr);Object.assign(r,{tr,sn,qtyEl:qty,rateEl:rate,cP});rows.push(r);renum();upd();if(focus)cP.el.focus();
   }
-  function calc(){const sub=sum(rows,r=>num(r.qtyEl?.value)*num(r.rateEl?.value));const cm=commCalc(sub);tComm.textContent=fmt(cm)+(cm&&fCM.value==='later'?' ('+t('pending')+')':'');const tot=sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(fCM.value==='now'?cm:0);const prev=cParty.get()?partyBalance(cParty.get(),null,d.id):0;const due=tot-num(fPaid.value);
+  /* automatic loading / labour charge from the total weight (kg / ton) and bags */
+  const LS=DB.settings;const labOn=()=>!!LS.labourAuto&&(num(LS.labourRate)>0||num(LS.labourBag)>0)&&(kind==='sale'||(kind==='purchase'&&LS.labourPurchase));
+  const labAuto=h('input',{type:'checkbox',id:'v-lab-auto'});labAuto.checked=labOn()&&(!old||!num(d.labour)||!!d.labourAuto);const labInfo=h('small',{class:'mut',style:{display:'block',fontSize:'11px'}});
+  const weightInfo=()=>{let kg=0,bags=0;for(const r of rows){const p=byId('products',r.pid);if(!p)continue;const u=(unitName(p.unit)||'').toLowerCase(),q=num(r.qtyEl?.value);if(/^(kg|কেজি)$/.test(u))kg+=q;else if(/^(ton|টন)$/.test(u))kg+=q*1000;else if(/^(bag|ব্যাগ)$/.test(u))bags+=q}return{kg,bags}};
+  const autoLab=()=>{if(!labOn()){labInfo.textContent='';return}const w=weightInfo();const per=LS.labourPer==='kg'?1:1000;const amt=r2(w.kg/per*num(LS.labourRate)+w.bags*num(LS.labourBag));
+    labInfo.textContent=(w.kg?fq(w.kg)+' kg':'')+(w.kg&&w.bags?' + ':'')+(w.bags?fq(w.bags)+' '+t('bags'):'')+(w.kg||w.bags?' → '+fmt(amt):'');if(labAuto.checked)fLab.value=amt||''};
+  labAuto.addEventListener('change',()=>{autoLab();calc()});
+  function calc(){if(typeof autoLab==='function'&&labAuto.checked)autoLab();const sub=sum(rows,r=>num(r.qtyEl?.value)*num(r.rateEl?.value));const cm=commCalc(sub);tComm.textContent=fmt(cm)+(cm&&fCM.value==='later'?' ('+t('pending')+')':'');const tot=sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(fCM.value==='now'?cm:0);const prev=cParty.get()?partyBalance(cParty.get(),null,d.id):0;const due=tot-num(fPaid.value);
     tSub.textContent=fmt(sub);tTot.textContent='৳ '+fmt(tot);tPrev.textContent=balTxt(prev,true);tDue.textContent=fmt(due);tDue.className='val '+(due>0.004?'neg':'pos');tNet.textContent=balTxt(prev+K.bal*due,true);return{sub,tot}}
-  [fDisc,fCar,fLab,fPaid].forEach(x=>x.addEventListener('input',calc));
+  [fDisc,fCar,fPaid].forEach(x=>x.addEventListener('input',calc));fLab.addEventListener('input',()=>{labAuto.checked=false;calc()});
   (d.items.length?d.items:[{}]).forEach(it=>addRow(it));
   pg.append(h('div',{class:'card',style:{padding:'8px'}},h('div',{class:'tw',style:{maxHeight:'none',overflow:'visible'}},h('table',{class:'tb vitems'},h('thead',null,h('tr',null,['#','Product','Stock','Qty','Unit','Rate','Amount',''].map((x,i)=>h('th',{class:[2,3,5,6].includes(i)?'r':''},t(x))))),rowsBox)),
     h('div',{class:'pa',style:{marginTop:'8px'}},btn('+ '+t('Add Item'),()=>addRow({},true),'sm',{tabindex:-1}),h('span',{class:'hint'},t('Type product name/code/size to search. Enter on Rate adds a new line; Enter on an empty product goes to Discount.')))));
@@ -112,7 +121,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   const saveBtn=btn('💾 '+t('Save'),()=>doSave(false),'pri',{'data-submit':1}),printBtn=btn('🖨 '+t('Save & Print'),()=>doSave(true),'');
   pg.append(h('div',{class:'card'},h('div',{class:'vfoot'},
     h('div',{class:'fgrid'},h('label',{class:'fld'},h('span',null,t('Vehicle / Truck No')),fVeh),h('label',{class:'fld'},h('span',null,t('Delivery Address')),fDel),DB.outlets.length>1?h('label',{class:'fld'},h('span',null,t('Reference / Site')),fRef):null,h('label',{class:'fld span2'},h('span',null,t('Note')),fNote)),
-    h('div',{class:'tot'},h('label',null,t('Subtotal')),tSub,h('label',null,t('Discount (−)')),fDisc,h('label',null,t('Carrying / Transport (+)')),fCar,h('label',null,t('Labour Charge (+)')),fLab,commBox,h('label',{class:'b'},t('Grand Total')),tTot,
+    h('div',{class:'tot'},h('label',null,t('Subtotal')),tSub,h('label',null,t('Discount (−)')),fDisc,h('label',null,t('Carrying / Transport (+)')),fCar,h('label',null,t('Labour Charge (+)'),labOn()?h('span',{style:{display:'block',fontWeight:'400',fontSize:'11.5px'}},h('label',{style:{cursor:'pointer'}},labAuto,' '+t('Auto')),labInfo):null),fLab,commBox,h('label',{class:'b'},t('Grand Total')),tTot,
       h('label',null,t('Previous Balance')),tPrev,h('label',null,h('span',null,(K.cash>0?t('Paid / Received'):t('Paid / Refund'))+' ',fullBtn)),fPaid,h('label',null,t('Payment Account')),cAcc.el,h('label',null,t('Due on this bill')),tDue,h('label',{class:'b'},t('Net Balance')),tNet)),
     h('div',{class:'pa',style:{justifyContent:'flex-end',marginTop:'14px'}},h('span',{class:'mut'},'🖨 '+t('Invoice Language')+':'),langSel(DB.settings.invoice.lang,v=>{DB.settings.invoice.lang=v;save()}),btn(t('Cancel'),()=>go('vouchers/'+K.list),'ghost'),printBtn,saveBtn)));
   showParty();calc();
@@ -126,7 +135,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
     if(num(fPaid.value)&&!cAcc.get()){toast(t('Select payment account'),'err');return}
     if(K.stock<0&&!DB.settings.allowNegative){const sm=stockMap(null,null,d.id);const bad=items.find(i=>(sm[i.pid]||0)<i.qty);if(bad){toast(t('Not enough stock')+': '+pname(bad.pid),'err');return}}
     const sub=sum(items,i=>i.amount);const cm=commCalc(sub);const tot=r2(sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(isP&&fCM.value==='now'?cm:0));
-    const rec={...d,no,date:fDate.value||today(),partyId:cParty.get(),outletId:fOutlet.value,items,subtotal:r2(sub),discount:num(fDisc.value),carrying:num(fCar.value),labour:num(fLab.value),commType:isP?fCT.value:'',commRate:isP?num(fCR.value):0,commission:isP?cm:0,commMode:isP?fCM.value:'',total:tot,paid:num(fPaid.value),acc:cAcc.get(),
+    const rec={...d,no,date:fDate.value||today(),partyId:cParty.get(),outletId:fOutlet.value,items,subtotal:r2(sub),discount:num(fDisc.value),carrying:num(fCar.value),labour:num(fLab.value),labourAuto:labAuto.checked,commType:isP?fCT.value:'',commRate:isP?num(fCR.value):0,commission:isP?cm:0,commMode:isP?fCM.value:'',total:tot,paid:num(fPaid.value),acc:cAcc.get(),
       vehicle:fVeh.value.trim(),delivery:fDel.value.trim(),ref:fRef.value.trim(),note:fNote.value.trim(),custName:cParty.get()==='p_walk'?fCN.value.trim():'',custPhone:cParty.get()==='p_walk'?fCP.value.trim():'',custAddr:cParty.get()==='p_walk'?fCA.value.trim():'',
       createdAt:d.createdAt||new Date().toISOString(),createdBy:d.createdBy||ME.username,updatedAt:new Date().toISOString(),updatedBy:ME.username};
     if(rec.paid>rec.total+0.004&&!confirm2)return confirmBox(t('Paid amount is more than the bill total. Save anyway?')).then(ok=>{if(ok){confirm2=true;doSave(print)}});
@@ -281,7 +290,7 @@ const brandItems=()=>DB.brands.map(c=>({v:c.id,l:nm(c)}));
 function productModal(rec,done){
   const d=rec?JSON.parse(JSON.stringify(rec)):{id:uid(),code:'P'+String(DB.products.length+1).padStart(3,'0'),name:'',nameBn:'',catId:'',brandId:'',sizeId:'',unit:'',attrs:{},purchasePrice:0,salePrice:0,reorder:0,openingQty:0,openingRate:0,openingDate:'',active:true};
   const attrBox=h('div',{class:'fgrid c3 span2',style:{gridColumn:'1/-1'}});const attrIn={};
-  const cCat=combo({items:catItems,value:d.catId,allowEmpty:false,onSelect:()=>{drawAttrs();if(!cUnit.value){const c=cCat.get();cUnit.value=c==='c_rod'?'un0':c==='c_cem'?'un2':c==='c_snd'||c==='c_stn'?'un4':c==='c_brk'?'un3':cUnit.value}}});
+  const cCat=combo({items:catItems,value:d.catId,allowEmpty:false,onSelect:()=>{drawAttrs();if(!cUnit.value){const c=cCat.get();cUnit.value=c==='c_rod'?'un1':c==='c_cem'?'un2':c==='c_snd'||c==='c_stn'?'un4':c==='c_brk'?'un3':cUnit.value}}});
   const cBrand=combo({items:brandItems,value:d.brandId});
   const cSize=combo({items:()=>DB.sizes.filter(s=>!cCat.get()||!s.catId||s.catId===cCat.get()).map(s=>({v:s.id,l:nm(s),s:nm(byId('categories',s.catId))})),value:d.sizeId});
   const cUnit=select([['','—'],...DB.units.map(u=>[u.id,nm(u)])],d.unit);

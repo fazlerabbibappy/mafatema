@@ -773,6 +773,30 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+On|চালু
+Off|বন্ধ
+Click to turn this user off|এই ইউজার বন্ধ করতে ক্লিক করুন
+Click to turn this user on|এই ইউজার চালু করতে ক্লিক করুন
+turned off. They cannot sign in now.|বন্ধ করা হয়েছে। এখন আর সাইন ইন করতে পারবেন না।
+turned on.|চালু করা হয়েছে।
+Loading / Labour Charge (added automatically)|লোডিং / লেবার খরচ (স্বয়ংক্রিয়)
+Add labour charge automatically on sales|বিক্রয়ে লেবার খরচ স্বয়ংক্রিয়ভাবে যোগ হবে
+Also add it on purchases|ক্রয়েও যোগ হবে
+Labour rate (Tk)|লেবার রেট (টাকা)
+Rate is per|রেট প্রতি
+Ton (1000 kg)|টন (১০০০ কেজি)
+Labour per bag (cement) Tk|প্রতি ব্যাগ লেবার (সিমেন্ট) টাকা
+For rod, MS and other goods sold by weight|রড, এমএস ও ওজনে বিক্রি হওয়া মালের জন্য
+Leave 0 if not charged by bag|ব্যাগ প্রতি না নিলে ০ রাখুন
+bags|ব্যাগ
+Total Funds|মোট ফান্ড
+all bank & cash accounts|সব ব্যাংক ও নগদ অ্যাকাউন্ট
+DPS & Deposits|ডিপিএস ও আমানত
+running|চলমান
+Loans Taken|গৃহীত ঋণ
+outstanding|বাকি
+Net Position|নিট অবস্থান
+funds + deposits + receivable − payable − loans|ফান্ড + আমানত + পাওনা − দেনা − ঋণ
 Pay|পরিশোধ
 Statement|স্টেটমেন্ট
 Make Default|ডিফল্ট করুন
