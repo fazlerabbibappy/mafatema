@@ -42,7 +42,8 @@ function loadCatalog(){
   if(nP&&typeof bnNamesMigrate==='function')bnNamesMigrate(true);
   return nP;
 }
-function catalogMigrate(){if(DB.settings.catalogV1&&!DB.settings.catalogV2){const n=loadCatalog();DB.settings.catalogV2=true;save();if(n)setTimeout(()=>ME&&toast(t('Standard product list added')+': '+dg(n)+' '+t('products')),1200);return}if(DB.settings.catalogV1)return;DB.settings.catalogV2=true;
+/* the standard product list is no longer added automatically (the shop's own list is used) */
+function catalogMigrate(){DB.settings.catalogV1=DB.settings.catalogV2=true;return;if(DB.settings.catalogV1&&!DB.settings.catalogV2){const n=loadCatalog();DB.settings.catalogV2=true;save();if(n)setTimeout(()=>ME&&toast(t('Standard product list added')+': '+dg(n)+' '+t('products')),1200);return}if(DB.settings.catalogV1)return;DB.settings.catalogV2=true;
   const old=['BSRM Rod 500W 8mm','BSRM Rod 500W 10mm','BSRM Rod 500W 12mm','BSRM Rod 500W 16mm','AKS Rod 500W 12mm','Shah Cement PCC 50 kg Bag','Shah Cement Cement PCC 50 kg Bag','Premier Cement PCC 50 kg Bag','Premier Cement Cement PCC 50 kg Bag','Bashundhara Cement OPC 50 kg Bag','Bashundhara Cement Cement OPC 50 kg Bag','Sand Sylhet','Brick 1st Class Standard'];
   const used=new Set();DB.vouchers.forEach(v=>v.items.forEach(i=>used.add(i.pid)));DB.adjustments.forEach(a=>used.add(a.pid));
   DB.products=DB.products.filter(p=>!(old.includes(p.name)&&!used.has(p.id)&&!num(p.openingQty)&&!num(p.salePrice)&&!num(p.purchasePrice)));

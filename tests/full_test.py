@@ -43,7 +43,9 @@ async def main():
     check('wrong password rejected', await E("!!ME"), False)
     await pg.fill('input[type=password]','bappy1234'); await pg.keyboard.press('Enter'); await W(2500)
     check('admin login', await E("ME&&ME.username"), 'fazlerabbibappy')
-    check('catalog loaded >=400 products', await E("DB.products.length>=400"), True)
+    check('no automatic catalog', await E("DB.products.length"), 0)
+    await E("loadCatalog();kgMigrate();save();renderApp()"); await W(300)
+    check('catalog can still be loaded on purpose', await E("DB.products.length>=400"), True)
     check('10 users + 2 admins', await E("DB.users.length"), 12)
     check('default logo set', await E("DB.settings.invoice.logo===DEFAULT_LOGO"), True)
 
@@ -335,7 +337,7 @@ async def main():
     await go('settings/data'); await pg.click('#view button:has-text("Factory reset")'); await W(150); await pg.fill('.modal input[type=password]','bappy1234')
     async with pg.expect_download() as dl: await pg.click('.modal button:has-text("Download Excel Backup")')
     d=await dl.value; await d.save_as('/tmp/before_reset.xlsx'); await W(900); await pg.click('.modal .danger'); await W(600)
-    check('factory reset -> logged out', await E("!!ME"), False); check('factory reset -> no vouchers', await E("DB.vouchers.length"), 0); check('factory reset -> catalog reloaded', await E("DB.products.length>=400"), True)
+    check('factory reset -> logged out', await E("!!ME"), False); check('factory reset -> no vouchers', await E("DB.vouchers.length"), 0); check('factory reset -> no products', await E("DB.products.length"), 0)
     check('factory reset -> admin works', await E("DB.users[0].pw===pwHash('fazlerabbibappy','bappy1234')"), True)
     # ---------- MOBILE ----------
     m=await ctx.new_page(); await m.set_viewport_size({'width':390,'height':844}); m.on('pageerror',lambda e:errs.append('M '+str(e)))

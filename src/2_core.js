@@ -60,9 +60,7 @@ function seed(){
   S.heads.push({id:'h_sb1',name:'Commission / Charges',nameBn:'কমিশন / চার্জ',scope:'sb_stock'});
   S.heads.push({id:'h_sb2',name:'Other Expense',nameBn:'অন্যান্য খরচ',scope:'sb_stock'});
   const P=(cat,brand,size,unit,attrs)=>({id:uid(),code:'',name:'',nameBn:'',catId:cat,brandId:brand,sizeId:size,unit,attrs:attrs||{},purchasePrice:0,salePrice:0,reorder:0,openingQty:0,openingRate:0,openingDate:'',active:true});
-  S.products=[P('c_rod','b0','s1','un1',{Grade:'500W'}),P('c_rod','b0','s2','un1',{Grade:'500W'}),P('c_rod','b0','s3','un1',{Grade:'500W'}),P('c_rod','b1','s2','un1',{Grade:'500W'}),
-    P('c_cem','b6','s8','un2',{'Type (OPC/PCC)':'PCC'}),P('c_cem','b8','s8','un2',{'Type (OPC/PCC)':'PCC'}),P('c_cem','b7','s8','un2',{'Type (OPC/PCC)':'OPC'}),
-    P('c_snd','b12','','un4',{'Type (Local/Sylhet)':'Sylhet'}),P('c_brk','b12','s10','un3',{Class:'1st Class'})];
+  S.products=[]; /* no sample products: the shop adds its own */
   S.products.forEach((p,i)=>{p.code='P'+String(i+1).padStart(3,'0');p.name=autoName(p,S)});
   return S;
 }
