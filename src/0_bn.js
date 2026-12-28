@@ -773,6 +773,22 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Name|নাম
+Both names|দুই নাম
+Alert below|এর নিচে সতর্কতা
+Low stock alert below (Kg) — rod, MS etc.|কম স্টক সতর্কতা (কেজি) — রড, এমএস ইত্যাদি
+Low stock alert below (Bags) — cement|কম স্টক সতর্কতা (ব্যাগ) — সিমেন্ট
+Choose a Logo|লোগো বেছে নিন
+Click a logo to use it on invoices, money receipts, reports, the sign-in page and the side menu. You can still upload your own logo below.|একটি লোগোতে ক্লিক করলে সেটি ইনভয়েস, মানি রিসিট, রিপোর্ট, সাইন-ইন পেজ ও সাইড মেনুতে ব্যবহার হবে। নিচে নিজের লোগোও আপলোড করতে পারবেন।
+Logo changed|লোগো পরিবর্তন হয়েছে
+In use|ব্যবহৃত
+Original logo|আসল লোগো
+Second Licence Name|দ্বিতীয় লাইসেন্সের নাম
+Second Licence Name (Bangla)|দ্বিতীয় লাইসেন্সের নাম (বাংলা)
+Name on invoices, receipts & reports|ইনভয়েস, রিসিট ও রিপোর্টে নাম
+Both names side by side|দুই নাম পাশাপাশি
+Main name only|শুধু মূল নাম
+Second licence only|শুধু দ্বিতীয় লাইসেন্স
 Alerts|সতর্কতা
 Sold without enough stock|স্টক ছাড়াই বিক্রি হয়েছে
 see 🔔 Alerts|🔔 সতর্কতা দেখুন

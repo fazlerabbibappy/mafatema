@@ -372,6 +372,13 @@ body{font-family:"Inter","MFE Bangla","Hind Siliguri","Segoe UI","Nirmala UI","V
 @media(max-width:760px){.qas{grid-template-columns:1fr 1fr;gap:10px}.qa{padding:12px;gap:10px;min-height:70px}.qa-ic{width:40px;height:40px;font-size:20px}.qa-t b{font-size:14.5px}.qa-t small,.qa kbd{display:none}}
 .bell{position:relative}.bell i{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;border-radius:9px;background:var(--danger);color:#fff;font-size:10px;font-style:normal;font-weight:700;display:none;place-items:center;padding:0 4px;line-height:17px}.bell.has i{display:block}.bell.has{border-color:var(--danger)}
 .toast.warn{border-left:5px solid #f59e0b;background:#78350f;color:#fff}
+
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.logo-c{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border:2px solid var(--bd);border-radius:14px;background:var(--card);cursor:pointer;font:inherit;color:var(--tx);position:relative}
+.logo-c img{width:84px;height:84px;object-fit:contain}.logo-c span{font-size:12px;text-align:center}.logo-c:hover{border-color:var(--pri)}
+.logo-c.on{border-color:var(--pri);box-shadow:0 0 0 3px rgba(15,118,110,.15)}.logo-c em{position:absolute;top:6px;right:8px;font-style:normal;font-size:11px;color:var(--pri);font-weight:700}
+h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 12px}h1.two-lic i{font-style:normal;font-weight:400;opacity:.6;font-size:.75em}
+.inv-biz h1.two-lic{font-size:1.25em}.rp-h h1.two-lic{font-size:21px}
 </style>
 </head>
 <body>
@@ -1156,6 +1163,22 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Name|নাম
+Both names|দুই নাম
+Alert below|এর নিচে সতর্কতা
+Low stock alert below (Kg) — rod, MS etc.|কম স্টক সতর্কতা (কেজি) — রড, এমএস ইত্যাদি
+Low stock alert below (Bags) — cement|কম স্টক সতর্কতা (ব্যাগ) — সিমেন্ট
+Choose a Logo|লোগো বেছে নিন
+Click a logo to use it on invoices, money receipts, reports, the sign-in page and the side menu. You can still upload your own logo below.|একটি লোগোতে ক্লিক করলে সেটি ইনভয়েস, মানি রিসিট, রিপোর্ট, সাইন-ইন পেজ ও সাইড মেনুতে ব্যবহার হবে। নিচে নিজের লোগোও আপলোড করতে পারবেন।
+Logo changed|লোগো পরিবর্তন হয়েছে
+In use|ব্যবহৃত
+Original logo|আসল লোগো
+Second Licence Name|দ্বিতীয় লাইসেন্সের নাম
+Second Licence Name (Bangla)|দ্বিতীয় লাইসেন্সের নাম (বাংলা)
+Name on invoices, receipts & reports|ইনভয়েস, রিসিট ও রিপোর্টে নাম
+Both names side by side|দুই নাম পাশাপাশি
+Main name only|শুধু মূল নাম
+Second licence only|শুধু দ্বিতীয় লাইসেন্স
 Alerts|সতর্কতা
 Sold without enough stock|স্টক ছাড়াই বিক্রি হয়েছে
 see 🔔 Alerts|🔔 সতর্কতা দেখুন
@@ -1604,9 +1627,9 @@ function hash(s){let a=0xdeadbeef^31,b=0x41c6ce57^31;for(let i=0;i<s.length;i++)
 const pwHash=(u,p)=>hash('mfe|'+u.toLowerCase()+'|'+p);
 function seed(){
   const S={ver:1,
-  settings:{bizName:'M/S MA-FATEMA ENTERPRISE',bizNameBn:'মেসার্স মা-ফাতেমা এন্টারপ্রাইজ',proprietor:'Abdul Gani (Shahin)',proprietorBn:'আব্দুল গনি (শাহীন)',
+  settings:{bizName:'M/S MA-FATEMA ENTERPRISE',bizNameBn:'মেসার্স মা-ফাতেমা এন্টারপ্রাইজ',bizName2:'M/S ABDUL HAKIM',bizName2Bn:'মেসার্স আব্দুল হাকিম',printNames:'both',proprietor:'Abdul Gani (Shahin)',proprietorBn:'আব্দুল গনি (শাহীন)',
     tagline:'Dealer of Rod, Cement & All Kinds of Construction Materials',taglineBn:'রড, সিমেন্ট ও সকল প্রকার নির্মাণ সামগ্রীর পরিবেশক',
-    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,alertNegative:true,alertLow:true,autoPrintPopup:true,labourAuto:true,labourPurchase:false,labourRate:0,labourPer:'ton',labourBag:0,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
+    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,alertNegative:true,alertLow:true,alertKg:500,alertBag:50,autoPrintPopup:true,labourAuto:true,labourPurchase:false,labourRate:0,labourPer:'ton',labourBag:0,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
     prefix:{sale:'INV-',purchase:'PUR-',sret:'SR-',pret:'PR-',pay:'MR-'},
     receipt:{lang:'',paper:'A5',titleR:'MONEY RECEIPT',titleRBn:'মানি রসিদ',titleP:'PAYMENT VOUCHER',titlePBn:'পেমেন্ট ভাউচার',showLogo:true,showTagline:true,showProprietor:true,showAddress:true,showPhone:true,showPrev:true,showAfter:true,showWords:true,showMethod:true,showNote:true,
       showSeal:true,sealText:'RECEIVED',sealTextBn:'গৃহীত',sealTextP:'PAID',sealTextPBn:'পরিশোধিত',showSign:true,sign1R:'Payer Signature',sign1RBn:'প্রদানকারীর স্বাক্ষর',sign1P:'Receiver Signature',sign1PBn:'গ্রহীতার স্বাক্ষর',sign2:'Authorized Signature',sign2Bn:'কর্তৃপক্ষের স্বাক্ষর',
@@ -2002,13 +2025,15 @@ const nextTheme=()=>({light:'dark',dark:'auto',auto:'light'})[DB.settings.theme]
 const themeIcon=()=>({light:'☀',dark:'🌙',auto:'🌓'})[DB.settings.theme]||'☀';
 function applyTheme(){applyBnFont();document.documentElement.dataset.theme=effTheme();document.documentElement.lang=isBn()?'bn':'en'}
 /* ===== ALERTS: negative stock, low stock, sales made without stock ===== */
-function alertsNow(){const sm=stockMap();const A=[];const S=DB.settings;
+/* low-stock level: the product's own reorder level, else 500 kg / 0.5 ton / 50 bags (Settings → Preferences → Alerts) */
+function lowLevel(p){if(num(p.reorder)>0)return num(p.reorder);const u=(unitName(p.unit)||'').toLowerCase(),S=DB.settings;if(/^(kg|কেজি)$/.test(u))return num(S.alertKg??500);if(/^(ton|টন)$/.test(u))return num(S.alertKg??500)/1000;if(/^(bag|ব্যাগ)$/.test(u))return num(S.alertBag??50);return 0}
+function alertsNow(){const sm=stockMap();const A=[];const S=DB.settings;const moved=new Set(stockMoves().map(x=>x.pid));
   if(S.alertNegative!==false)for(const p of DB.products){const q=sm[p.id]||0;if(q<-0.0005)A.push({k:'neg',p,q})}
-  if(S.alertLow!==false)for(const p of DB.products){const q=sm[p.id]||0;if(p.active!==false&&num(p.reorder)>0&&q>=0&&q<=num(p.reorder))A.push({k:'low',p,q})}
+  if(S.alertLow!==false)for(const p of DB.products){const q=sm[p.id]||0,lv=lowLevel(p);if(p.active!==false&&lv>0&&moved.has(p.id)&&q>=0&&q<lv)A.push({k:'low',p,q,lv})}
   return A}
 function drawBell(){const b=document.getElementById('bell');if(!b)return;const n=alertsNow().filter(a=>a.k==='neg').length+alertsNow().filter(a=>a.k==='low').length;b.querySelector('i').textContent=n?dg(n>99?'99+':n):'';b.classList.toggle('has',!!n)}
 function showAlerts(){const A=alertsNow();const neg=A.filter(a=>a.k==='neg'),low=A.filter(a=>a.k==='low');const recent=DB.log.filter(l=>l.type==='alert').slice(0,30);
-  const pc=[{l:'Product',v:a=>nm(a.p)},{l:'Stock',v:a=>fq(a.q)+' '+unitName(a.p.unit),cls:a=>a.q<0?'neg b':'b'},{l:'Reorder Level',v:a=>num(a.p.reorder)?fq(a.p.reorder):''}];
+  const pc=[{l:'Product',v:a=>nm(a.p)},{l:'Stock',v:a=>fq(a.q)+' '+unitName(a.p.unit),cls:a=>a.q<0?'neg b':'b'},{l:'Alert below',v:a=>{const lv=a.lv||lowLevel(a.p);return lv?fq(lv)+' '+unitName(a.p.unit):''}}];
   const m=modal('🔔 '+t('Alerts'),h('div',null,
     h('h3',{class:'neg'},'⛔ '+t('Negative stock (sold more than you have)')+' — '+dg(neg.length)),neg.length?tbl(pc,neg,{click:a=>{m.close();go('stock')}}):h('p',{class:'mut'},t('None')),
     h('h3',{style:{marginTop:'16px'}},'⚠ '+t('Low stock')+' — '+dg(low.length)),low.length?tbl(pc,low,{click:a=>{m.close();go('stock')}}):h('p',{class:'mut'},t('None')),
@@ -2208,7 +2233,7 @@ ROUTES.dashboard=v=>{
   pg.append(h('div',{class:'grid2',style:{gridTemplateColumns:'minmax(0,1.6fr) minmax(0,1fr)'}},h('div',{class:'card'},h('h3',null,t('Sales vs Purchase — last 14 days')),chartBox,h('div',{class:'legend'},h('span',null,h('i',{style:{background:'var(--pri)'}}),t('Sales')),h('span',null,h('i',{style:{background:'var(--acc)'}}),t('Purchase')))),accCard));
   setTimeout(drawChart,0);const ro=new ResizeObserver(drawChart);ro.observe(chartBox);
   // low stock, recent, top due, side
-  const low=DB.products.filter(p=>p.active!==false&&num(p.reorder)>0&&(sm[p.id]||0)<=num(p.reorder));
+  const moved=new Set(stockMoves().map(x=>x.pid));const low=DB.products.filter(p=>p.active!==false&&lowLevel(p)>0&&moved.has(p.id)&&(sm[p.id]||0)<lowLevel(p));
   const dues=DB.parties.map(p=>({p,b:partyBalance(p.id)})).filter(x=>x.b>0).sort((a,b)=>b.b-a.b).slice(0,8);
   const recent=[...DB.vouchers].sort((a,b)=>ts(b)<ts(a)?-1:1).slice(0,8);
   pg.append(h('div',{class:'grid3'},
@@ -2309,6 +2334,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
       createdAt:d.createdAt||new Date().toISOString(),createdBy:d.createdBy||ME.username,updatedAt:new Date().toISOString(),updatedBy:ME.username};
     if(rec.paid>rec.total+0.004&&!confirm2)return confirmBox(t('Paid amount is more than the bill total. Save anyway?')).then(ok=>{if(ok){confirm2=true;doSave(print)}});
     upsert('vouchers',rec);logAct((old?'Edited ':'Created ')+K.l+' '+rec.no+' ('+fmt(rec.total)+')');toast(t('Saved successfully')+' — '+rec.no);
+    if(kind==='sale'&&DB.settings.alertLow!==false){const sm2=stockMap();const lowNow=items.filter(i=>!shortList.some(x=>x.pid===i.pid)&&lowLevel(byId('products',i.pid)||{})>0&&(sm2[i.pid]||0)>=0&&(sm2[i.pid]||0)<lowLevel(byId('products',i.pid)));if(lowNow.length)setTimeout(()=>toast('⚠ '+t('Low stock')+': '+lowNow.map(i=>pname(i.pid)+' — '+fq(sm2[i.pid]||0)+' '+unitName((byId('products',i.pid)||{}).unit)).join(', '),'warn'),1300)}
     if(shortList.length){const msg=shortList.map(x=>pname(x.pid)+' ('+t('stock')+' '+fq(x.have)+', '+t('sold')+' '+fq(x.qty)+')').join(', ');logAct('⚠ '+t('Sold without enough stock')+' — '+rec.no+': '+msg,'alert');setTimeout(()=>toast('⚠ '+t('Sold without enough stock')+': '+msg+' — '+t('see 🔔 Alerts'),'warn'),900);if(typeof drawBell==='function')drawBell()}
     if(print)printVoucher(rec);
     if(old)go('vouchers/'+K.list);else route();
@@ -2353,7 +2379,7 @@ function invoiceHTML(v,L){
   const bizName=L==='bn'?(S.bizNameBn||S.bizName):S.bizName;
   return `<div class="inv" style="--ic:${esc(I.color)};--sc:${esc(I.sealColor)};font-size:${num(I.fontSize)||13}px">
   ${I.watermark?`<div class="inv-wm">${esc(I.watermark)}</div>`:''}
-  <div class="inv-h">${I.showLogo&&I.logo?`<img src="${esc(I.logo)}" alt="">`:''}<div class="inv-biz"><h1>${esc(bizName)}</h1>${L==='both'&&S.bizNameBn?`<div class="l2">${esc(S.bizNameBn)}</div>`:''}
+  <div class="inv-h">${I.showLogo&&I.logo?`<img src="${esc(I.logo)}" alt="">`:''}<div class="inv-biz">${printNames(L).h1}${printNames(L).l2}
    ${I.showTagline?`<div>${esc(L==='bn'?S.taglineBn||S.tagline:L==='both'?S.tagline+(S.taglineBn?' | '+S.taglineBn:''):S.tagline)}</div>`:''}
    ${I.showProprietor?`<div>${lb('Proprietor','প্রোপ্রাইটর')}: <b>${esc(L==='bn'?S.proprietorBn||S.proprietor:L==='both'?S.proprietor+(S.proprietorBn?' ('+S.proprietorBn+')':''):S.proprietor)}</b></div>`:''}
    ${I.showAddress&&(S.address||S.addressBn)?`<div>📍 ${esc(L==='bn'?S.addressBn||S.address:S.address||S.addressBn)}</div>`:''}
@@ -2378,13 +2404,13 @@ function setPaper(p){const map={A4:'@page{size:A4;margin:10mm}',A5:'@page{size:A
 function doPrint(html,paper){const pa=$('#printArea');pa.innerHTML=html;pa.className=paper==='POS80'?'pos80':'';setPaper(paper||'A4');setTimeout(()=>{try{window.print()}catch(e){toast(t('Printing is not available here'),'err')}},60)}
 function printVoucher(v,L){const I=DB.settings.invoice;doPrint(invoiceHTML(v,L||I.lang),I.paper)}
 function previewVoucher(v,opt={}){
-  const I=DB.settings.invoice;let L=I.lang;const box=h('div',{class:'inv-prev'});let cur=v;const draw=()=>{box.innerHTML=invoiceHTML(cur,L)};draw();
+  PRINT_AS=null;const I=DB.settings.invoice;let L=I.lang;const box=h('div',{class:'inv-prev'});let cur=v;const draw=()=>{box.innerHTML=invoiceHTML(cur,L)};draw();
   const ls=langSel(L,v=>{L=v;draw()});
   let st=null;if(opt.sample){st=select([['full',t('Fully paid')],['part',t('Partly paid')],['none',t('Unpaid')]],'full',{style:'width:auto'});st.addEventListener('change',()=>{cur=sampleVoucher(st.value);draw()})}
   const K=KIND[v.kind];const nh=opt.sample?0:DB.history.filter(x=>x.coll==='vouchers'&&x.rid===v.id).length;
   const pbtn=btn('🖨 '+t('Print'),()=>{if(opt.sample)doPrint(invoiceHTML(cur,L),I.paper);else{printVoucher(v,L);logAct('Printed '+K.l+' '+v.no)}},'pri',{'data-submit':1});
   const m=modal((opt.afterSave?'✅ '+t('Saved')+' — ':'')+(opt.sample?t('Sample Invoice'):t(K.l)+' — '+v.no),h('div',null,opt.afterSave?h('p',{class:'hint'},t('Press Enter or click Print to print now. Press Esc to skip.')):null,opt.sample?h('p',{class:'hint'},'👁 '+t('This is a sample with demo data. Change the look in Settings → Invoice Design.')):null,v.editCount&&!opt.sample?h('p',{class:'hint'},'✎ '+t('Edited')+' '+dg(v.editCount)+' '+t('time(s)')+' — '+t('last by')+' '+(v.editedBy||'')+' • '+(v.editedAt?new Date(v.editedAt).toLocaleString():'')):null,box),
-    [h('span',{class:'pa',style:{marginRight:'auto'}},t('Language')+':',ls,st?t('Payment')+':':null,st),
+    [h('span',{class:'pa',style:{marginRight:'auto'}},t('Language')+':',ls,st?t('Payment')+':':null,st,DB.settings.bizName2?t('Name')+':':null,DB.settings.bizName2?(()=>{const s=select([['both',t('Both names')],['main',DB.settings.bizName],['second',DB.settings.bizName2]],DB.settings.printNames||'both',{style:'width:auto'});s.addEventListener('change',()=>{PRINT_AS=s.value;draw()});PRINT_AS=s.value;return s})():null),
      opt.sample&&can('settings')?btn('🎨 '+t('Invoice Design'),()=>{m.close();go('settings/invoice')}):null,
      !opt.sample&&nh?btn('🕘 '+t('History')+' ('+dg(nh)+')',()=>showRecHistory('vouchers',v.id)):null,
      !opt.sample&&can(K.mod,3)?btn('✏️ '+t('Edit'),()=>{m.close();go('voucher/'+v.kind+'/edit/'+v.id)}):null,!opt.sample&&can(K.mod,3)?btn('🗑 '+t('Delete'),()=>{m.close();delVoucher(v,()=>route())}):null,
@@ -2392,7 +2418,7 @@ function previewVoucher(v,opt={}){
      pbtn].filter(Boolean),{wide:true,outside:true});
   setTimeout(()=>pbtn.focus(),80);
 }
-function sampleVoucher(pay='full'){const P=DB.products.filter(p=>p.active!==false).slice(0,3);const items=(P.length?P:[{id:'',name:'Sample Product'}]).map((p,i)=>({pid:p.id,qty:[2,150,500][i]||1,rate:[95000,520,14][i]||100,amount:([2,150,500][i]||1)*([95000,520,14][i]||100)}));
+function sampleVoucher(pay='full'){const P=DB.products.filter(p=>p.active!==false).slice(0,3);const items=(P.length?P:[{id:'',name:'Sample Product'}]).map((p,i)=>({pid:p.id,qty:[2000,1500,500][i]||1,rate:[95,96,97][i]||100,amount:([2000,1500,500][i]||1)*([95,96,97][i]||100)}));
   const sub=sum(items,i=>i.amount),tot=sub-500+1200+800;return{id:'sample',kind:'sale',no:(DB.settings.prefix.sale||'INV-')+'00123',date:today(),partyId:'p_walk',custName:isBn()?'নমুনা ক্রেতা':'Sample Customer',custPhone:'01700-000000',custAddr:isBn()?'নমুনা ঠিকানা':'Sample Address, Dhaka',
   items,subtotal:sub,discount:500,carrying:1200,labour:800,total:tot,paid:pay==='full'?tot:pay==='part'?Math.round(tot/2):0,acc:'a_cash',vehicle:'Dhaka Metro-T 11-0000',delivery:'Project site',note:isBn()?'এটি একটি নমুনা চালান':'This is a sample invoice',createdBy:ME?ME.username:''}}
 function showSampleInvoice(){previewVoucher(sampleVoucher('full'),{sample:true})}
@@ -2433,7 +2459,7 @@ function receiptHTML(p,L){const S=DB.settings,I=S.invoice,R=S.receipt;L=L||R.lan
   const party=byId('parties',p.partyId)||{};const walk=p.partyId==='p_walk';const pn=walk?(p.custName||val(party.name,party.nameBn)):val(party.name,party.nameBn);const ph=walk?p.custPhone:party.phone;const bal=walk?0:(p.balAfter!=null?p.balAfter:partyBalance(p.partyId));const rec=p.type==='receive';
   const title=rec?lb(R.titleR,R.titleRBn):lb(R.titleP,R.titlePBn);const bizName=V==='bn'?(S.bizNameBn||S.bizName):S.bizName;
   const row=(l,v,b)=>`<tr><td style="width:35%">${l}</td><td>${b?'<b>'+v+'</b>':v}</td></tr>`;
-  return `<div class="inv" style="--ic:${esc(I.color)};--sc:${esc(I.sealColor)};font-size:${num(R.fontSize)||13}px"><div class="inv-h">${R.showLogo&&I.logo?`<img src="${esc(I.logo)}">`:''}<div class="inv-biz"><h1>${esc(bizName)}</h1>${L==='both'&&S.bizNameBn?`<div class="l2">${esc(S.bizNameBn)}</div>`:''}${R.showTagline?`<div>${esc(val(S.tagline,S.taglineBn))}</div>`:''}${R.showProprietor?`<div>${lb('Proprietor','প্রোপ্রাইটর')}: <b>${esc(val(S.proprietor,S.proprietorBn))}</b></div>`:''}
+  return `<div class="inv" style="--ic:${esc(I.color)};--sc:${esc(I.sealColor)};font-size:${num(R.fontSize)||13}px"><div class="inv-h">${R.showLogo&&I.logo?`<img src="${esc(I.logo)}">`:''}<div class="inv-biz">${printNames(L).h1}${printNames(L).l2}${R.showTagline?`<div>${esc(val(S.tagline,S.taglineBn))}</div>`:''}${R.showProprietor?`<div>${lb('Proprietor','প্রোপ্রাইটর')}: <b>${esc(val(S.proprietor,S.proprietorBn))}</b></div>`:''}
    ${R.showAddress&&(S.address||S.addressBn)?`<div>📍 ${esc(val(S.address,S.addressBn)||S.address)}</div>`:''}${R.showPhone&&(S.phone||S.phone2)?`<div>📞 ${esc(dg([S.phone,S.phone2].filter(Boolean).join(', '),bd))}</div>`:''}${val(R.extra,R.extraBn)?`<div>${esc(val(R.extra,R.extraBn))}</div>`:''}</div>${R.showLogo&&I.logo?'<div style="width:70px"></div>':''}</div>
   <div class="inv-title"><span>${esc(title)}</span></div><div class="inv-meta"><table><tr><td>${lb('Receipt No','রসিদ নং')}:</td><td><b>${esc(p.no)}</b></td></tr>${p.against?`<tr><td>${lb('Against','বাবদ')}:</td><td>${esc(p.against)}</td></tr>`:''}</table><table><tr><td>${lb('Date','তারিখ')}:</td><td>${esc(fd(p.date,bd))}</td></tr></table></div>
   <table class="inv-t"><tbody>${row(esc(rec?lb(R.thanks,R.thanksBn):lb(R.paidTo,R.paidToBn)),`<b>${esc(pn)}</b> ${ph?'('+esc(dg(ph,bd))+')':''}`)}
@@ -2676,7 +2702,7 @@ ROUTES.settings=(v,tab)=>{
 };
 const SET={};
 function settingsForm(box,fields,obj,after){const F=buildForm(fields,obj,'c3');box.append(h('div',{class:'card'},F.el,h('div',{class:'pa',style:{justifyContent:'flex-end',marginTop:'12px'}},btn('💾 '+t('Save'),()=>{const o=F.get();if(!o)return;const bf={};for(const k in o)bf[k]=obj[k];const ch=Object.keys(o).some(k=>JSON.stringify(o[k])!==JSON.stringify(obj[k]));Object.assign(obj,o);if(ch)pushHist('settings','settings',bf,o,t('Settings'));save();logAct('Updated settings');toast(t('Settings saved'));after&&after()},'pri',{'data-submit':1}))));return F}
-SET.biz=box=>settingsForm(box,[{k:'bizName',l:'Business Name',req:1},{k:'bizNameBn',l:'Business Name (Bangla)'},{k:'proprietor',l:'Proprietor'},{k:'proprietorBn',l:'Proprietor (Bangla)'},{k:'tagline',l:'Tagline'},{k:'taglineBn',l:'Tagline (Bangla)'},{k:'address',l:'Address / Location'},{k:'addressBn',l:'Address (Bangla)'},{k:'phone',l:'Contact Number'},{k:'phone2',l:'Other Contact Number'},{k:'email',l:'Email'}],DB.settings,()=>renderApp());
+SET.biz=box=>settingsForm(box,[{k:'bizName',l:'Business Name',req:1},{k:'bizNameBn',l:'Business Name (Bangla)'},{k:'bizName2',l:'Second Licence Name',ph:'M/S ABDUL HAKIM'},{k:'bizName2Bn',l:'Second Licence Name (Bangla)'},{k:'printNames',l:'Name on invoices, receipts & reports',type:'select',opts:[['both',t('Both names side by side')],['main',t('Main name only')],['second',t('Second licence only')]]},{k:'proprietor',l:'Proprietor'},{k:'proprietorBn',l:'Proprietor (Bangla)'},{k:'tagline',l:'Tagline'},{k:'taglineBn',l:'Tagline (Bangla)'},{k:'address',l:'Address / Location'},{k:'addressBn',l:'Address (Bangla)'},{k:'phone',l:'Contact Number'},{k:'phone2',l:'Other Contact Number'},{k:'email',l:'Email'}],DB.settings,()=>renderApp());
 SET.pref=box=>{const S=DB.settings;
   {const fs=select(BN_FONTS.map(([v,l])=>[v,l]),S.bnFont||'SutonnyOMJ');const cu=h('input',{class:'inp',value:S.bnFontCustom||'',placeholder:'e.g. Kalpurush'});const sc=numInp(S.bnFontScale||108);
    const prev=h('div',{style:{fontFamily:'"MFE Bangla"',fontSize:'20px',padding:'10px 12px',border:'1px dashed var(--bd)',borderRadius:'10px',marginTop:'8px'}},'মেসার্স মা-ফাতেমা এন্টারপ্রাইজ — রড, সিমেন্ট ও নির্মাণ সামগ্রী। মোট: ৳ ১,২৫,৫০০.০০');
@@ -2689,7 +2715,7 @@ SET.pref=box=>{const S=DB.settings;
      h('div',{class:'pa'},h('b',null,t('Upload font file')+': '),up,S.bnFontData?btn(t('Remove saved font'),()=>{S.bnFontData='';save();applyBnFont();route()},'sm'):null,btn('💾 '+t('Save'),apply,'pri'))));syn();setTimeout(chk,300)}
   box.append(h('div',{class:'card'},h('h3',null,'🌐 '+t('Bangla Names')),h('p',{class:'hint'},t('Products, brands and sizes get a Bangla name automatically so Bangla invoices are fully in Bangla. You can correct any name in Products → Edit → Name (Bangla).')),btn(t('Fill missing Bangla names'),()=>{const n=bnNamesMigrate(true);toast(t('Updated')+': '+dg(n))})));
 settingsForm(box,[{k:'lang',l:'Software Language',type:'select',opts:[['en','English'],['bn','বাংলা']]},{k:'theme',l:'Theme',type:'select',opts:[['light',t('Light')],['dark',t('Dark')],['auto',t('Auto (follows the phone / computer)')]]},{k:'bnDigits',l:'Use Bangla digits in Bangla mode',type:'check'},{k:'allowNegative',l:'Allow selling even when there is no stock (negative stock) — you get an alert',type:'check'},{k:'autoPrintPopup',l:'Show print window automatically after saving a sale / purchase / payment',type:'check'},
-  {type:'section',l:'Alerts'},{k:'alertNegative',l:'Alert me about negative stock (sold without stock)',type:'check'},{k:'alertLow',l:'Alert me about low stock (below reorder level)',type:'check'},
+  {type:'section',l:'Alerts'},{k:'alertNegative',l:'Alert me about negative stock (sold without stock)',type:'check'},{k:'alertLow',l:'Alert me about low stock (below reorder level)',type:'check'},{k:'alertKg',l:'Low stock alert below (Kg) — rod, MS etc.',type:'number'},{k:'alertBag',l:'Low stock alert below (Bags) — cement',type:'number'},
   {type:'section',l:'Loading / Labour Charge (added automatically)'},{k:'labourAuto',l:'Add labour charge automatically on sales',type:'check'},{k:'labourPurchase',l:'Also add it on purchases',type:'check'},{k:'labourRate',l:'Labour rate (Tk)',type:'number',help:'For rod, MS and other goods sold by weight'},{k:'labourPer',l:'Rate is per',type:'select',opts:[['ton',t('Ton (1000 kg)')],['kg',t('Kg')]]},{k:'labourBag',l:'Labour per bag (cement) Tk',type:'number',help:'Leave 0 if not charged by bag'}],S,()=>renderApp());
   const P=S.prefix;settingsForm(box,[{type:'section',l:'Number Prefixes'},{k:'sale',l:'Sales Invoice'},{k:'purchase',l:'Purchase'},{k:'sret',l:'Sales Return'},{k:'pret',l:'Purchase Return'},{k:'pay',l:'Money Receipt'}],P)};
 function masterCfg(coll,title,extraF=[],extraC=[],inUse){return{coll,title,mod:'settings',fields:[{k:'name',l:'Name',req:1},{k:'nameBn',l:'Name (Bangla)'},...extraF],cols:[{l:'Name',k:'name'},{l:'Name (Bangla)',k:'nameBn'},...extraC],inUse}}
@@ -2702,6 +2728,7 @@ SET.accounts=box=>crudList(box,accCfg());
 SET.outlets=box=>{box.append(h('p',{class:'hint'},t('Currently the Main Outlet is the only shop. Add more outlets later — an Outlet selector will then appear on invoices and reports.')));crudList(box,masterCfg('outlets','Outlet',[{k:'address',l:'Address'},{k:'phone',l:'Phone'}],[{l:'Address',k:'address'}],r=>r.id==='o_main'?t('Main outlet cannot be deleted.'):DB.vouchers.some(x=>x.outletId===r.id)?t('Used in transactions.'):null))};
 SET.side=box=>{box.append(h('p',{class:'hint'},t('Rename the Stock Business or add other side businesses. Each one gets its own menu, items, opening inventory, transactions, expense heads and reports.')));crudList(box,sideBizCfg())};
 SET.invoice=box=>{
+  box.append(logoGallery(()=>{box.innerHTML='';SET.invoice(box);renderSideLogo()}));
   const I=DB.settings.invoice;const I0=snap(I);const prev=h('div',{class:'inv-prev'});
   const sample=()=>sampleVoucher('full');
   const fields=[{type:'section',l:'General'},{k:'lang',l:'Invoice Language',type:'select',opts:[['en','English'],['bn','বাংলা'],['both','English + বাংলা']]},{k:'paper',l:'Paper Size',type:'select',opts:[['A4','A4'],['A5','A5'],['Letter','Letter'],['Legal','Legal'],['POS80','POS 80mm (thermal)']]},{k:'fontSize',l:'Font Size (px)',type:'number'},{k:'color',l:'Theme Colour',type:'color'},
@@ -2998,6 +3025,31 @@ function kgMigrate(){const T=DB.units.find(u=>/^ton$/i.test(u.name)),K=DB.units.
 
 /* selling without stock is allowed (with an alert) */
 function negStockMigrate(){if(DB.settings.negStockV1)return;DB.settings.allowNegative=true;DB.settings.alertNegative=true;if(DB.settings.alertLow===undefined)DB.settings.alertLow=true;DB.settings.negStockV1=true;save()}
+/* ===== LOGO GALLERY (Settings → Invoice → Logo) ===== */
+const LOGO_SVGS=[
+ {id:'lg_seal',name:'Green seal — towers',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#064e3b"/></linearGradient><path id="t" d="M30 100a70 70 0 1 1 140 0"/><path id="b" d="M28 104a72 72 0 0 0 144 0"/></defs><circle cx="100" cy="100" r="96" fill="url(#g)"/><circle cx="100" cy="100" r="84" fill="none" stroke="#fbbf24" stroke-width="3"/><circle cx="100" cy="100" r="58" fill="#ecfdf5"/><g fill="#0f766e"><rect x="68" y="78" width="14" height="52" rx="2"/><rect x="86" y="62" width="14" height="68" rx="2"/><rect x="104" y="70" width="14" height="60" rx="2"/><rect x="122" y="86" width="12" height="44" rx="2"/></g><rect x="62" y="130" width="78" height="6" rx="3" fill="#fbbf24"/><text font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#fff" letter-spacing="3"><textPath href="#t" startOffset="50%" text-anchor="middle">MA-FATEMA</textPath></text><text font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#fbbf24" letter-spacing="3"><textPath href="#b" startOffset="50%" text-anchor="middle">ENTERPRISE</textPath></text></svg>`},
+ {id:'lg_mono',name:'MF monogram',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="6" y="6" width="188" height="188" rx="44" fill="#0f766e"/><rect x="18" y="18" width="164" height="164" rx="34" fill="none" stroke="#99f6e4" stroke-width="2.5"/><text x="100" y="122" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="86" font-weight="700" fill="#fff">MF</text><rect x="52" y="138" width="96" height="4" rx="2" fill="#fbbf24"/><text x="100" y="164" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#ccfbf1" letter-spacing="4">ENTERPRISE</text></svg>`},
+ {id:'lg_rod',name:'Steel rods & cement',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M100 6 186 40v58c0 50-37 82-86 96C51 180 14 148 14 98V40z" fill="#1e3a5f"/><path d="M100 20 172 48v50c0 41-30 68-72 80C58 166 28 139 28 98V48z" fill="none" stroke="#fbbf24" stroke-width="3"/><g stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"><line x1="58" y1="128" x2="142" y2="62"/><line x1="58" y1="110" x2="124" y2="58"/><line x1="76" y1="132" x2="142" y2="80"/></g><g stroke="#1e3a5f" stroke-width="2"><line x1="70" y1="112" x2="76" y2="120"/><line x1="90" y1="96" x2="96" y2="104"/><line x1="110" y1="80" x2="116" y2="88"/><line x1="128" y1="66" x2="134" y2="74"/></g><rect x="84" y="128" width="40" height="28" rx="5" fill="#f1f5f9"/><text x="104" y="147" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#1e3a5f">CEMENT</text><text x="100" y="48" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="800" fill="#fbbf24" letter-spacing="2">MA-FATEMA</text></svg>`},
+ {id:'lg_bn',name:'Bangla "মা" emblem',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#0f766e" stroke-width="6"/><circle cx="100" cy="100" r="82" fill="#0f766e"/><g fill="#fbbf24"><circle cx="100" cy="22" r="4"/><circle cx="100" cy="178" r="4"/><circle cx="22" cy="100" r="4"/><circle cx="178" cy="100" r="4"/></g><text x="100" y="124" text-anchor="middle" font-family="'Noto Sans Bengali','Nirmala UI','Vrinda','Kalpurush',sans-serif" font-size="78" font-weight="700" fill="#fff">মা</text><text x="100" y="152" text-anchor="middle" font-family="'Noto Sans Bengali','Nirmala UI','Vrinda','Kalpurush',sans-serif" font-size="17" font-weight="700" fill="#fde68a">ফাতেমা এন্টারপ্রাইজ</text></svg>`},
+ {id:'lg_hex',name:'Hexagon building',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#7c2d12"/></linearGradient></defs><path d="M100 6 182 53v94l-82 47-82-47V53z" fill="url(#h)"/><path d="M100 20 170 60v80l-70 40-70-40V60z" fill="none" stroke="#fde68a" stroke-width="2.5"/><g fill="#fff7ed"><path d="M58 132V86l24-14v60z"/><path d="M86 132V64l28-16v84z"/><path d="M118 132V78l24 12v42z"/></g><g fill="#b45309"><rect x="94" y="72" width="5" height="6"/><rect x="103" y="72" width="5" height="6"/><rect x="94" y="86" width="5" height="6"/><rect x="103" y="86" width="5" height="6"/><rect x="94" y="100" width="5" height="6"/><rect x="103" y="100" width="5" height="6"/><rect x="64" y="96" width="5" height="6"/><rect x="72" y="92" width="5" height="6"/><rect x="124" y="100" width="5" height="6"/><rect x="132" y="104" width="5" height="6"/></g><rect x="50" y="132" width="100" height="5" rx="2" fill="#fde68a"/><text x="100" y="158" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="800" fill="#fff" letter-spacing="2">MA-FATEMA</text></svg>`},
+ {id:'lg_word',name:'Wordmark (wide)',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="4" y="44" width="192" height="112" rx="18" fill="#fff" stroke="#0f766e" stroke-width="4"/><rect x="4" y="44" width="52" height="112" rx="18" fill="#0f766e"/><rect x="38" y="44" width="18" height="112" fill="#0f766e"/><text x="30" y="114" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-weight="700" fill="#fff">M</text><text x="124" y="96" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="800" fill="#0f766e">MA-FATEMA</text><text x="124" y="118" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#b45309" letter-spacing="3">ENTERPRISE</text><text x="124" y="138" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.5" fill="#475569">ROD • CEMENT • MS</text></svg>`},
+ {id:'lg_ah',name:'Abdul Hakim — AH seal',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><path id="t2" d="M30 100a70 70 0 1 1 140 0"/></defs><circle cx="100" cy="100" r="96" fill="#1e3a8a"/><circle cx="100" cy="100" r="84" fill="none" stroke="#fbbf24" stroke-width="3"/><circle cx="100" cy="106" r="50" fill="#eff6ff"/><text x="100" y="126" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="54" font-weight="700" fill="#1e3a8a">AH</text><text font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#fff" letter-spacing="2"><textPath href="#t2" startOffset="50%" text-anchor="middle">ABDUL HAKIM</textPath></text><text x="100" y="178" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" fill="#fbbf24" letter-spacing="3">M/S</text></svg>`}
+];
+const logoURI=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+function logoGallery(onPick){const I=DB.settings.invoice;const box=h('div',{class:'logos'});
+  const card=(name,src,id)=>h('button',{type:'button',class:'logo-c'+(I.logo===src?' on':''),onclick:()=>{I.logo=src;I.showLogo=true;DB.settings.logoId=id;save();logAct('Logo changed to '+name);toast('✅ '+t('Logo changed')+': '+t(name));onPick&&onPick()}},h('img',{src,alt:''}),h('span',null,t(name)),I.logo===src?h('em',null,'✓ '+t('In use')):null);
+  if(typeof DEFAULT_LOGO!=='undefined')box.append(card('Original logo',DEFAULT_LOGO,'lg_default'));
+  LOGO_SVGS.forEach(l=>box.append(card(l.name,logoURI(l.svg),l.id)));
+  return h('div',{class:'card'},h('h3',null,'🎨 '+t('Choose a Logo')),h('p',{class:'hint'},t('Click a logo to use it on invoices, money receipts, reports, the sign-in page and the side menu. You can still upload your own logo below.')),box)}
+/* the business name(s) printed on invoices, receipts and reports */
+let PRINT_AS=null; /* chosen for one print in the preview window */
+function printNames(L,cls){const S=DB.settings;const mode=PRINT_AS||S.printNames||'both';const n1=L==='bn'?(S.bizNameBn||S.bizName):S.bizName,n2=L==='bn'?(S.bizName2Bn||S.bizName2):S.bizName2;
+  const b1=L==='both'&&S.bizNameBn?S.bizNameBn:'',b2=L==='both'&&S.bizName2Bn?S.bizName2Bn:'';
+  if(!S.bizName2||mode==='main')return{h1:`<h1>${esc(n1)}</h1>`,l2:b1?`<div class="l2">${esc(b1)}</div>`:''};
+  if(mode==='second')return{h1:`<h1>${esc(n2)}</h1>`,l2:b2?`<div class="l2">${esc(b2)}</div>`:''};
+  return{h1:`<h1 class="two-lic"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></h1>`,l2:(b1||b2)?`<div class="l2">${esc(b1)}${b1&&b2?' &amp; ':''}${esc(b2)}</div>`:''}}
+
+function renderSideLogo(){const im=document.querySelector('.side .logo-img');if(im)im.src=DB.settings.invoice.logo}
 /* ===== EXCEL (.xlsx) WRITER / READER — no internet needed ===== */
 const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
@@ -3380,7 +3432,7 @@ ROUTES.reports=(v,key)=>{
 function xlsxReport({R,F,res}){exportTableXlsx(t(R.l),res.cols,res.nototal?res.rows.map(x=>({...x})):res.rows,(F.rangeLabel||(F.asof?t('As of')+' '+fd(F.asof):F.month||''))+(res.sub?' • '+res.sub:''))}
 function plain(c,r){if(c.k==='l'&&r.l!=null)return r.l;const v=cellVal(c,r);return v}
 function a4Head(title,per,sub){const S=DB.settings;const bn=isBn();const pr=bn?S.proprietorBn||S.proprietor:S.proprietor;
-  return`<div class="rp-h"><h1>${esc(bn?S.bizNameBn||S.bizName:S.bizName)}</h1>${pr?`<div class="rp-g">${esc(t('Proprietor'))}: ${esc(pr)}</div>`:''}<div>${esc(bn?S.addressBn||S.address:S.address)} ${S.phone?'• '+esc(S.phone):''}</div><h2>${esc(title)}</h2>${per?`<div>${esc(per)}</div>`:''}${sub?`<div>${esc(sub)}</div>`:''}</div>`}
+  return`<div class="rp-h">${printNames(bn?'bn':'en').h1}${pr?`<div class="rp-g">${esc(t('Proprietor'))}: ${esc(pr)}</div>`:''}<div>${esc(bn?S.addressBn||S.address:S.address)} ${S.phone?'• '+esc(S.phone):''}</div><h2>${esc(title)}</h2>${per?`<div>${esc(per)}</div>`:''}${sub?`<div>${esc(sub)}</div>`:''}</div>`}
 /* print any on-screen list as an A4 sheet */
 function printTable(title,cols,rows,meta){const S=DB.settings;cols=cols.filter(c=>!c.f);
   const head=cols.map(c=>`<th class="${isNumCol(c)?'r':''}">${esc(t(c.l))}</th>`).join('');

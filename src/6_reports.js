@@ -131,7 +131,7 @@ ROUTES.reports=(v,key)=>{
 function xlsxReport({R,F,res}){exportTableXlsx(t(R.l),res.cols,res.nototal?res.rows.map(x=>({...x})):res.rows,(F.rangeLabel||(F.asof?t('As of')+' '+fd(F.asof):F.month||''))+(res.sub?' • '+res.sub:''))}
 function plain(c,r){if(c.k==='l'&&r.l!=null)return r.l;const v=cellVal(c,r);return v}
 function a4Head(title,per,sub){const S=DB.settings;const bn=isBn();const pr=bn?S.proprietorBn||S.proprietor:S.proprietor;
-  return`<div class="rp-h"><h1>${esc(bn?S.bizNameBn||S.bizName:S.bizName)}</h1>${pr?`<div class="rp-g">${esc(t('Proprietor'))}: ${esc(pr)}</div>`:''}<div>${esc(bn?S.addressBn||S.address:S.address)} ${S.phone?'• '+esc(S.phone):''}</div><h2>${esc(title)}</h2>${per?`<div>${esc(per)}</div>`:''}${sub?`<div>${esc(sub)}</div>`:''}</div>`}
+  return`<div class="rp-h">${printNames(bn?'bn':'en').h1}${pr?`<div class="rp-g">${esc(t('Proprietor'))}: ${esc(pr)}</div>`:''}<div>${esc(bn?S.addressBn||S.address:S.address)} ${S.phone?'• '+esc(S.phone):''}</div><h2>${esc(title)}</h2>${per?`<div>${esc(per)}</div>`:''}${sub?`<div>${esc(sub)}</div>`:''}</div>`}
 /* print any on-screen list as an A4 sheet */
 function printTable(title,cols,rows,meta){const S=DB.settings;cols=cols.filter(c=>!c.f);
   const head=cols.map(c=>`<th class="${isNumCol(c)?'r':''}">${esc(t(c.l))}</th>`).join('');

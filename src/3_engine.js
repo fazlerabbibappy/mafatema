@@ -136,13 +136,15 @@ const nextTheme=()=>({light:'dark',dark:'auto',auto:'light'})[DB.settings.theme]
 const themeIcon=()=>({light:'☀',dark:'🌙',auto:'🌓'})[DB.settings.theme]||'☀';
 function applyTheme(){applyBnFont();document.documentElement.dataset.theme=effTheme();document.documentElement.lang=isBn()?'bn':'en'}
 /* ===== ALERTS: negative stock, low stock, sales made without stock ===== */
-function alertsNow(){const sm=stockMap();const A=[];const S=DB.settings;
+/* low-stock level: the product's own reorder level, else 500 kg / 0.5 ton / 50 bags (Settings → Preferences → Alerts) */
+function lowLevel(p){if(num(p.reorder)>0)return num(p.reorder);const u=(unitName(p.unit)||'').toLowerCase(),S=DB.settings;if(/^(kg|কেজি)$/.test(u))return num(S.alertKg??500);if(/^(ton|টন)$/.test(u))return num(S.alertKg??500)/1000;if(/^(bag|ব্যাগ)$/.test(u))return num(S.alertBag??50);return 0}
+function alertsNow(){const sm=stockMap();const A=[];const S=DB.settings;const moved=new Set(stockMoves().map(x=>x.pid));
   if(S.alertNegative!==false)for(const p of DB.products){const q=sm[p.id]||0;if(q<-0.0005)A.push({k:'neg',p,q})}
-  if(S.alertLow!==false)for(const p of DB.products){const q=sm[p.id]||0;if(p.active!==false&&num(p.reorder)>0&&q>=0&&q<=num(p.reorder))A.push({k:'low',p,q})}
+  if(S.alertLow!==false)for(const p of DB.products){const q=sm[p.id]||0,lv=lowLevel(p);if(p.active!==false&&lv>0&&moved.has(p.id)&&q>=0&&q<lv)A.push({k:'low',p,q,lv})}
   return A}
 function drawBell(){const b=document.getElementById('bell');if(!b)return;const n=alertsNow().filter(a=>a.k==='neg').length+alertsNow().filter(a=>a.k==='low').length;b.querySelector('i').textContent=n?dg(n>99?'99+':n):'';b.classList.toggle('has',!!n)}
 function showAlerts(){const A=alertsNow();const neg=A.filter(a=>a.k==='neg'),low=A.filter(a=>a.k==='low');const recent=DB.log.filter(l=>l.type==='alert').slice(0,30);
-  const pc=[{l:'Product',v:a=>nm(a.p)},{l:'Stock',v:a=>fq(a.q)+' '+unitName(a.p.unit),cls:a=>a.q<0?'neg b':'b'},{l:'Reorder Level',v:a=>num(a.p.reorder)?fq(a.p.reorder):''}];
+  const pc=[{l:'Product',v:a=>nm(a.p)},{l:'Stock',v:a=>fq(a.q)+' '+unitName(a.p.unit),cls:a=>a.q<0?'neg b':'b'},{l:'Alert below',v:a=>{const lv=a.lv||lowLevel(a.p);return lv?fq(lv)+' '+unitName(a.p.unit):''}}];
   const m=modal('🔔 '+t('Alerts'),h('div',null,
     h('h3',{class:'neg'},'⛔ '+t('Negative stock (sold more than you have)')+' — '+dg(neg.length)),neg.length?tbl(pc,neg,{click:a=>{m.close();go('stock')}}):h('p',{class:'mut'},t('None')),
     h('h3',{style:{marginTop:'16px'}},'⚠ '+t('Low stock')+' — '+dg(low.length)),low.length?tbl(pc,low,{click:a=>{m.close();go('stock')}}):h('p',{class:'mut'},t('None')),

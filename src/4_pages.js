@@ -41,7 +41,7 @@ ROUTES.dashboard=v=>{
   pg.append(h('div',{class:'grid2',style:{gridTemplateColumns:'minmax(0,1.6fr) minmax(0,1fr)'}},h('div',{class:'card'},h('h3',null,t('Sales vs Purchase — last 14 days')),chartBox,h('div',{class:'legend'},h('span',null,h('i',{style:{background:'var(--pri)'}}),t('Sales')),h('span',null,h('i',{style:{background:'var(--acc)'}}),t('Purchase')))),accCard));
   setTimeout(drawChart,0);const ro=new ResizeObserver(drawChart);ro.observe(chartBox);
   // low stock, recent, top due, side
-  const low=DB.products.filter(p=>p.active!==false&&num(p.reorder)>0&&(sm[p.id]||0)<=num(p.reorder));
+  const moved=new Set(stockMoves().map(x=>x.pid));const low=DB.products.filter(p=>p.active!==false&&lowLevel(p)>0&&moved.has(p.id)&&(sm[p.id]||0)<lowLevel(p));
   const dues=DB.parties.map(p=>({p,b:partyBalance(p.id)})).filter(x=>x.b>0).sort((a,b)=>b.b-a.b).slice(0,8);
   const recent=[...DB.vouchers].sort((a,b)=>ts(b)<ts(a)?-1:1).slice(0,8);
   pg.append(h('div',{class:'grid3'},
@@ -142,6 +142,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
       createdAt:d.createdAt||new Date().toISOString(),createdBy:d.createdBy||ME.username,updatedAt:new Date().toISOString(),updatedBy:ME.username};
     if(rec.paid>rec.total+0.004&&!confirm2)return confirmBox(t('Paid amount is more than the bill total. Save anyway?')).then(ok=>{if(ok){confirm2=true;doSave(print)}});
     upsert('vouchers',rec);logAct((old?'Edited ':'Created ')+K.l+' '+rec.no+' ('+fmt(rec.total)+')');toast(t('Saved successfully')+' — '+rec.no);
+    if(kind==='sale'&&DB.settings.alertLow!==false){const sm2=stockMap();const lowNow=items.filter(i=>!shortList.some(x=>x.pid===i.pid)&&lowLevel(byId('products',i.pid)||{})>0&&(sm2[i.pid]||0)>=0&&(sm2[i.pid]||0)<lowLevel(byId('products',i.pid)));if(lowNow.length)setTimeout(()=>toast('⚠ '+t('Low stock')+': '+lowNow.map(i=>pname(i.pid)+' — '+fq(sm2[i.pid]||0)+' '+unitName((byId('products',i.pid)||{}).unit)).join(', '),'warn'),1300)}
     if(shortList.length){const msg=shortList.map(x=>pname(x.pid)+' ('+t('stock')+' '+fq(x.have)+', '+t('sold')+' '+fq(x.qty)+')').join(', ');logAct('⚠ '+t('Sold without enough stock')+' — '+rec.no+': '+msg,'alert');setTimeout(()=>toast('⚠ '+t('Sold without enough stock')+': '+msg+' — '+t('see 🔔 Alerts'),'warn'),900);if(typeof drawBell==='function')drawBell()}
     if(print)printVoucher(rec);
     if(old)go('vouchers/'+K.list);else route();
@@ -186,7 +187,7 @@ function invoiceHTML(v,L){
   const bizName=L==='bn'?(S.bizNameBn||S.bizName):S.bizName;
   return `<div class="inv" style="--ic:${esc(I.color)};--sc:${esc(I.sealColor)};font-size:${num(I.fontSize)||13}px">
   ${I.watermark?`<div class="inv-wm">${esc(I.watermark)}</div>`:''}
-  <div class="inv-h">${I.showLogo&&I.logo?`<img src="${esc(I.logo)}" alt="">`:''}<div class="inv-biz"><h1>${esc(bizName)}</h1>${L==='both'&&S.bizNameBn?`<div class="l2">${esc(S.bizNameBn)}</div>`:''}
+  <div class="inv-h">${I.showLogo&&I.logo?`<img src="${esc(I.logo)}" alt="">`:''}<div class="inv-biz">${printNames(L).h1}${printNames(L).l2}
    ${I.showTagline?`<div>${esc(L==='bn'?S.taglineBn||S.tagline:L==='both'?S.tagline+(S.taglineBn?' | '+S.taglineBn:''):S.tagline)}</div>`:''}
    ${I.showProprietor?`<div>${lb('Proprietor','প্রোপ্রাইটর')}: <b>${esc(L==='bn'?S.proprietorBn||S.proprietor:L==='both'?S.proprietor+(S.proprietorBn?' ('+S.proprietorBn+')':''):S.proprietor)}</b></div>`:''}
    ${I.showAddress&&(S.address||S.addressBn)?`<div>📍 ${esc(L==='bn'?S.addressBn||S.address:S.address||S.addressBn)}</div>`:''}
@@ -211,13 +212,13 @@ function setPaper(p){const map={A4:'@page{size:A4;margin:10mm}',A5:'@page{size:A
 function doPrint(html,paper){const pa=$('#printArea');pa.innerHTML=html;pa.className=paper==='POS80'?'pos80':'';setPaper(paper||'A4');setTimeout(()=>{try{window.print()}catch(e){toast(t('Printing is not available here'),'err')}},60)}
 function printVoucher(v,L){const I=DB.settings.invoice;doPrint(invoiceHTML(v,L||I.lang),I.paper)}
 function previewVoucher(v,opt={}){
-  const I=DB.settings.invoice;let L=I.lang;const box=h('div',{class:'inv-prev'});let cur=v;const draw=()=>{box.innerHTML=invoiceHTML(cur,L)};draw();
+  PRINT_AS=null;const I=DB.settings.invoice;let L=I.lang;const box=h('div',{class:'inv-prev'});let cur=v;const draw=()=>{box.innerHTML=invoiceHTML(cur,L)};draw();
   const ls=langSel(L,v=>{L=v;draw()});
   let st=null;if(opt.sample){st=select([['full',t('Fully paid')],['part',t('Partly paid')],['none',t('Unpaid')]],'full',{style:'width:auto'});st.addEventListener('change',()=>{cur=sampleVoucher(st.value);draw()})}
   const K=KIND[v.kind];const nh=opt.sample?0:DB.history.filter(x=>x.coll==='vouchers'&&x.rid===v.id).length;
   const pbtn=btn('🖨 '+t('Print'),()=>{if(opt.sample)doPrint(invoiceHTML(cur,L),I.paper);else{printVoucher(v,L);logAct('Printed '+K.l+' '+v.no)}},'pri',{'data-submit':1});
   const m=modal((opt.afterSave?'✅ '+t('Saved')+' — ':'')+(opt.sample?t('Sample Invoice'):t(K.l)+' — '+v.no),h('div',null,opt.afterSave?h('p',{class:'hint'},t('Press Enter or click Print to print now. Press Esc to skip.')):null,opt.sample?h('p',{class:'hint'},'👁 '+t('This is a sample with demo data. Change the look in Settings → Invoice Design.')):null,v.editCount&&!opt.sample?h('p',{class:'hint'},'✎ '+t('Edited')+' '+dg(v.editCount)+' '+t('time(s)')+' — '+t('last by')+' '+(v.editedBy||'')+' • '+(v.editedAt?new Date(v.editedAt).toLocaleString():'')):null,box),
-    [h('span',{class:'pa',style:{marginRight:'auto'}},t('Language')+':',ls,st?t('Payment')+':':null,st),
+    [h('span',{class:'pa',style:{marginRight:'auto'}},t('Language')+':',ls,st?t('Payment')+':':null,st,DB.settings.bizName2?t('Name')+':':null,DB.settings.bizName2?(()=>{const s=select([['both',t('Both names')],['main',DB.settings.bizName],['second',DB.settings.bizName2]],DB.settings.printNames||'both',{style:'width:auto'});s.addEventListener('change',()=>{PRINT_AS=s.value;draw()});PRINT_AS=s.value;return s})():null),
      opt.sample&&can('settings')?btn('🎨 '+t('Invoice Design'),()=>{m.close();go('settings/invoice')}):null,
      !opt.sample&&nh?btn('🕘 '+t('History')+' ('+dg(nh)+')',()=>showRecHistory('vouchers',v.id)):null,
      !opt.sample&&can(K.mod,3)?btn('✏️ '+t('Edit'),()=>{m.close();go('voucher/'+v.kind+'/edit/'+v.id)}):null,!opt.sample&&can(K.mod,3)?btn('🗑 '+t('Delete'),()=>{m.close();delVoucher(v,()=>route())}):null,
@@ -225,7 +226,7 @@ function previewVoucher(v,opt={}){
      pbtn].filter(Boolean),{wide:true,outside:true});
   setTimeout(()=>pbtn.focus(),80);
 }
-function sampleVoucher(pay='full'){const P=DB.products.filter(p=>p.active!==false).slice(0,3);const items=(P.length?P:[{id:'',name:'Sample Product'}]).map((p,i)=>({pid:p.id,qty:[2,150,500][i]||1,rate:[95000,520,14][i]||100,amount:([2,150,500][i]||1)*([95000,520,14][i]||100)}));
+function sampleVoucher(pay='full'){const P=DB.products.filter(p=>p.active!==false).slice(0,3);const items=(P.length?P:[{id:'',name:'Sample Product'}]).map((p,i)=>({pid:p.id,qty:[2000,1500,500][i]||1,rate:[95,96,97][i]||100,amount:([2000,1500,500][i]||1)*([95,96,97][i]||100)}));
   const sub=sum(items,i=>i.amount),tot=sub-500+1200+800;return{id:'sample',kind:'sale',no:(DB.settings.prefix.sale||'INV-')+'00123',date:today(),partyId:'p_walk',custName:isBn()?'নমুনা ক্রেতা':'Sample Customer',custPhone:'01700-000000',custAddr:isBn()?'নমুনা ঠিকানা':'Sample Address, Dhaka',
   items,subtotal:sub,discount:500,carrying:1200,labour:800,total:tot,paid:pay==='full'?tot:pay==='part'?Math.round(tot/2):0,acc:'a_cash',vehicle:'Dhaka Metro-T 11-0000',delivery:'Project site',note:isBn()?'এটি একটি নমুনা চালান':'This is a sample invoice',createdBy:ME?ME.username:''}}
 function showSampleInvoice(){previewVoucher(sampleVoucher('full'),{sample:true})}
@@ -266,7 +267,7 @@ function receiptHTML(p,L){const S=DB.settings,I=S.invoice,R=S.receipt;L=L||R.lan
   const party=byId('parties',p.partyId)||{};const walk=p.partyId==='p_walk';const pn=walk?(p.custName||val(party.name,party.nameBn)):val(party.name,party.nameBn);const ph=walk?p.custPhone:party.phone;const bal=walk?0:(p.balAfter!=null?p.balAfter:partyBalance(p.partyId));const rec=p.type==='receive';
   const title=rec?lb(R.titleR,R.titleRBn):lb(R.titleP,R.titlePBn);const bizName=V==='bn'?(S.bizNameBn||S.bizName):S.bizName;
   const row=(l,v,b)=>`<tr><td style="width:35%">${l}</td><td>${b?'<b>'+v+'</b>':v}</td></tr>`;
-  return `<div class="inv" style="--ic:${esc(I.color)};--sc:${esc(I.sealColor)};font-size:${num(R.fontSize)||13}px"><div class="inv-h">${R.showLogo&&I.logo?`<img src="${esc(I.logo)}">`:''}<div class="inv-biz"><h1>${esc(bizName)}</h1>${L==='both'&&S.bizNameBn?`<div class="l2">${esc(S.bizNameBn)}</div>`:''}${R.showTagline?`<div>${esc(val(S.tagline,S.taglineBn))}</div>`:''}${R.showProprietor?`<div>${lb('Proprietor','প্রোপ্রাইটর')}: <b>${esc(val(S.proprietor,S.proprietorBn))}</b></div>`:''}
+  return `<div class="inv" style="--ic:${esc(I.color)};--sc:${esc(I.sealColor)};font-size:${num(R.fontSize)||13}px"><div class="inv-h">${R.showLogo&&I.logo?`<img src="${esc(I.logo)}">`:''}<div class="inv-biz">${printNames(L).h1}${printNames(L).l2}${R.showTagline?`<div>${esc(val(S.tagline,S.taglineBn))}</div>`:''}${R.showProprietor?`<div>${lb('Proprietor','প্রোপ্রাইটর')}: <b>${esc(val(S.proprietor,S.proprietorBn))}</b></div>`:''}
    ${R.showAddress&&(S.address||S.addressBn)?`<div>📍 ${esc(val(S.address,S.addressBn)||S.address)}</div>`:''}${R.showPhone&&(S.phone||S.phone2)?`<div>📞 ${esc(dg([S.phone,S.phone2].filter(Boolean).join(', '),bd))}</div>`:''}${val(R.extra,R.extraBn)?`<div>${esc(val(R.extra,R.extraBn))}</div>`:''}</div>${R.showLogo&&I.logo?'<div style="width:70px"></div>':''}</div>
   <div class="inv-title"><span>${esc(title)}</span></div><div class="inv-meta"><table><tr><td>${lb('Receipt No','রসিদ নং')}:</td><td><b>${esc(p.no)}</b></td></tr>${p.against?`<tr><td>${lb('Against','বাবদ')}:</td><td>${esc(p.against)}</td></tr>`:''}</table><table><tr><td>${lb('Date','তারিখ')}:</td><td>${esc(fd(p.date,bd))}</td></tr></table></div>
   <table class="inv-t"><tbody>${row(esc(rec?lb(R.thanks,R.thanksBn):lb(R.paidTo,R.paidToBn)),`<b>${esc(pn)}</b> ${ph?'('+esc(dg(ph,bd))+')':''}`)}
