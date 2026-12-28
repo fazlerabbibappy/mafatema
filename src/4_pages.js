@@ -137,12 +137,12 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   }
   let confirm2=false;
 };
-function delVoucher(x,after){confirmBox(t('Delete')+' '+x.no+'? '+t('Stock and balances will be updated.')).then(ok=>{if(!ok)return;removeRec('vouchers',x.id);toast(t('Deleted — a copy is kept in Settings → Deleted Data'));after&&after()})}
+function delVoucher(x,after){deleteBox(t('Delete')+' '+x.no+'? '+t('Stock and balances will be updated.')).then(ok=>{if(!ok)return;removeRec('vouchers',x.id);toast(t('Deleted — a copy is kept in Settings → Deleted Data'));after&&after()})}
 ROUTES.vouchers=(v,kind)=>{
   const kinds=kind==='ret'?['sret','pret']:[kind];const mod=kind==='ret'?'returns':KIND[kind].mod;if(!guard(v,mod))return;
   const pg=h('div',{class:'page'});v.append(pg);
   const title=kind==='sale'?'Sales List':kind==='purchase'?'Purchase List':'Returns List';
-  pg.append(pageHead(t(title),kind==='sale'?btn('👁 '+t('Sample Invoice'),()=>showSampleInvoice()):null,...kinds.map(k=>can(mod,2)?btn('+ '+t('New')+' '+t(KIND[k].l),()=>go('voucher/'+k),'pri'):null)));
+  pg.append(pageHead(t(title),btn('🔎 '+t('Find Invoice'),findInvoice),kind==='sale'?btn('👁 '+t('Sample Invoice'),()=>showSampleInvoice()):null,...kinds.map(k=>can(mod,2)?btn('+ '+t('New')+' '+t(KIND[k].l),()=>go('voucher/'+k),'pri'):null)));
   const dr=dateRange('thisMonth',()=>L.draw());
   const cP=combo({items:partyItemsFor(kind==='purchase'?'supplier':kind==='sale'?'customer':''),ph:t('All parties'),onSelect:()=>L.draw()});cP.el.style.width='240px';
   const st=select([['',t('All')],['due',t('With due')],['paid',t('Fully paid')]],'');st.addEventListener('change',()=>L.draw());
@@ -226,7 +226,7 @@ ROUTES.payments=v=>{
   const dr=dateRange('thisMonth',()=>L.draw());const ty=select([['',t('All')],['receive',t('Received')],['pay',t('Paid')]],'');ty.addEventListener('change',()=>L.draw());
   const L=searchList(pg,{rows:()=>DB.payments.filter(p=>inR(p.date,dr.get())&&(!ty.value||p.type===ty.value)).sort((a,b)=>ts(b)<ts(a)?-1:1),
     cols:[{l:'Date',k:'date',t:'date'},{l:'No',k:'no'},{l:'Type',v:r=>r.type==='receive'?t('Received'):t('Paid'),cls:r=>r.type==='receive'?'pos':'neg'},{l:'Party',v:r=>partyName(r.partyId)},{l:'Account',v:r=>accName(r.acc)},{l:'Method',v:r=>t(r.method||'')},{l:'Received',v:r=>r.type==='receive'?r.amount:0,t:'money',tot:1},{l:'Paid',v:r=>r.type==='pay'?r.amount:0,t:'money',tot:1},{l:'Discount',k:'discount',t:'money',tot:1},{l:'Note',k:'note',cls:'mut'},
-      {l:'Actions',f:r=>h('div',{class:'acts'},btn('🖨',()=>previewReceipt(r),'sm ghost',{title:t('Print Receipt')}),can('payments',3)?btn('✏️',()=>payForm(r,r.type,()=>L.draw()),'sm ghost'):null,can('payments',3)?btn('🗑',async()=>{if(await confirmBox(t('Delete this record?'))){removeRec('payments',r.id);L.draw()}},'sm ghost'):null)}],
+      {l:'Actions',f:r=>h('div',{class:'acts'},btn('🖨',()=>previewReceipt(r),'sm ghost',{title:t('Print Receipt')}),can('payments',3)?btn('✏️',()=>payForm(r,r.type,()=>L.draw()),'sm ghost'):null,can('payments',3)?btn('🗑',async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('payments',r.id);L.draw()}},'sm ghost'):null)}],
     text:r=>[r.no,partyName(r.partyId),r.note,r.refNo,accName(r.acc),r.method].join(' '),top:h('div',{class:'pa'},dr.el,ty)});
 };
 function payForm(rec,type,done){
@@ -307,7 +307,7 @@ ROUTES.products=v=>{
   const cC=combo({items:catItems,ph:t('All categories'),onSelect:()=>L.draw()});cC.el.style.width='200px';
   const L=searchList(pg,{rows:()=>{const sm=stockMap();return DB.products.filter(p=>!cC.get()||p.catId===cC.get()).map(p=>({...p,_st:sm[p.id]||0}))},
     cols:[{l:'Code',k:'code',cls:'mut'},{l:'Product',v:r=>nm(r)},{l:'Category',v:r=>nm(catOf(r))},{l:'Brand',v:r=>nm(byId('brands',r.brandId))},{l:'Size',v:r=>nm(byId('sizes',r.sizeId))},{l:'Details',v:r=>Object.values(r.attrs||{}).join(', '),cls:'mut'},{l:'Unit',v:r=>unitName(r.unit)},{l:'Purchase',k:'purchasePrice',t:'money'},{l:'Sale',k:'salePrice',t:'money'},{l:'Stock',k:'_st',t:'qty',cls:r=>r._st<=num(r.reorder)&&num(r.reorder)?'neg b':'b'},
-      {l:'Actions',f:r=>h('div',{class:'acts'},btn('📜',()=>openReport('productHistory',{product:r.id}),'sm ghost',{title:t('Stock History')}),can('products',3)?btn('✏️',()=>productModal(byId('products',r.id),()=>L.draw()),'sm ghost'):null,can('products',3)?btn('🗑',async()=>{if(DB.vouchers.some(x=>x.items.some(i=>i.pid===r.id))){toast(t('This product is used in transactions. Mark it inactive instead.'),'err');return}if(await confirmBox(t('Delete this record?')+' '+r.name)){removeRec('products',r.id);L.draw()}},'sm ghost'):null)}],
+      {l:'Actions',f:r=>h('div',{class:'acts'},btn('📜',()=>openReport('productHistory',{product:r.id}),'sm ghost',{title:t('Stock History')}),can('products',3)?btn('✏️',()=>productModal(byId('products',r.id),()=>L.draw()),'sm ghost'):null,can('products',3)?btn('🗑',async()=>{if(DB.vouchers.some(x=>x.items.some(i=>i.pid===r.id))){toast(t('This product is used in transactions. Mark it inactive instead.'),'err');return}if(await deleteBox(t('Delete this record?')+' '+r.name)){removeRec('products',r.id);L.draw()}},'sm ghost'):null)}],
     text:r=>[r.code,r.name,r.nameBn,nm(catOf(r)),nm(byId('brands',r.brandId)),nm(byId('sizes',r.sizeId)),...Object.values(r.attrs||{})].join(' '),top:cC.el});
 };
 ROUTES.stock=v=>{
@@ -332,7 +332,7 @@ ROUTES['opening-stock']=v=>{
   function saveAll(){ins.forEach(x=>{const b=snap(x.p);x.p.openingQty=num(x.a.value);x.p.openingRate=num(x.b.value);x.p.openingDate=od.value;if(b.openingQty!==x.p.openingQty||b.openingRate!==x.p.openingRate||(b.openingDate||'')!==x.p.openingDate)pushHist('products',x.p.id,b,x.p,nm(x.p)+' — '+t('Opening Stock'))});save();logAct('Updated opening stock');toast(t('Opening stock saved'))}
 };
 ROUTES.adjust=v=>{
-  if(!guard(v,'inventory'))return;const pg=h('div',{class:'page'});v.append(pg);
+  if(!isAdmin()){v.append(h('div',{class:'page'},h('div',{class:'card empty'},'🔒 '+t('Only an administrator can adjust stock.'))));return}const pg=h('div',{class:'page'});v.append(pg);
   const cfg={coll:'adjustments',title:'Stock Adjustment',mod:'inventory',fields:[{k:'date',l:'Date',type:'date',req:1},{k:'pid',l:'Product',type:'combo',items:prodItems,req:1},{k:'qty',l:'Quantity (+ add / − reduce)',type:'number',req:1,help:'Use minus (−) to reduce stock, e.g. -2'},{k:'rate',l:'Rate (optional)',type:'number'},{k:'reason',l:'Reason',type:'select',opts:()=>['Damage','Lost / Shortage','Physical count correction','Gift / Sample','Excess found','Other'].map(x=>[x,t(x)])},{k:'note',l:'Note'}],
     defaults:()=>({date:today(),outletId:'o_main'}),beforeSave:(o,n)=>{if(n){o.createdAt=new Date().toISOString();o.createdBy=ME.username}},validate:o=>!num(o.qty)?t('Quantity cannot be zero'):null,
     cols:[{l:'Date',k:'date',t:'date'},{l:'Product',v:r=>pname(r.pid)},{l:'Qty',k:'qty',t:'qty',cls:r=>r.qty<0?'neg':'pos'},{l:'Reason',v:r=>t(r.reason||'')},{l:'Note',k:'note',cls:'mut'},{l:'By',k:'createdBy',cls:'mut'}]};

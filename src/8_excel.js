@@ -33,7 +33,7 @@ function exportTableXlsx(title,cols,rows,meta){const head=[[DB.settings.bizName]
   const blob=makeXlsx([{name:title,rows:body},{name:'Info',rows:[['Business',DB.settings.bizName],['Report',title],['Period / Filter',meta||''],['Exported by',ME?ME.name:''],['Exported at',new Date().toLocaleString()],['Software','FRB']]}]);
   const fn=String(title).replace(/[^\wঀ-৿-]+/g,'_').slice(0,40)+'_'+fileStamp()+'.xlsx';try{downloadBlob(blob,fn);logAct('Exported to Excel: '+title)}catch(e){toast(t('Download is not available here'),'err')}return fn}
 function openGoogleSheets(){try{window.open('https://sheets.new','_blank')}catch(e){}toast(t('Excel file downloaded. In Google Sheets choose File → Import → Upload and select that file.'))}
-function excelButtons(getTitle,getCols,getRows,getMeta){return[btn('⬇ '+t('Excel'),()=>exportTableXlsx(getTitle(),getCols(),getRows(),getMeta&&getMeta()),'',{title:t('Download as Excel (.xlsx)')}),btn('🟩 '+t('Google Sheets'),()=>{exportTableXlsx(getTitle(),getCols(),getRows(),getMeta&&getMeta());openGoogleSheets()},'',{title:t('Open in Google Sheets')})]}
+function excelButtons(getTitle,getCols,getRows,getMeta){return[btn('🖨 '+t('Print A4'),()=>printTable(getTitle(),getCols(),getRows(),getMeta&&getMeta()),'',{title:t('Print this list on A4 paper')}),btn('⬇ '+t('Excel'),()=>exportTableXlsx(getTitle(),getCols(),getRows(),getMeta&&getMeta()),'',{title:t('Download as Excel (.xlsx)')}),btn('🟩 '+t('Google Sheets'),()=>{exportTableXlsx(getTitle(),getCols(),getRows(),getMeta&&getMeta());openGoogleSheets()},'',{title:t('Open in Google Sheets')})]}
 
 /* ===== FULL EXCEL BACKUP ===== */
 function excelBackupSheets(){

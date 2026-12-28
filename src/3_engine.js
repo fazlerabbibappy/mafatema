@@ -57,6 +57,7 @@ function moneyFlows(){
     else if(s.type==='invest')push(s.date,s.acc,0,num(s.amount),nm(b)+': '+t('Fund Invested'),'','side',s.createdAt);else if(s.type==='withdraw')push(s.date,s.acc,num(s.amount),0,nm(b)+': '+t('Fund Withdrawn'),'','side',s.createdAt);else if(s.type==='income')push(s.date,s.acc,num(s.amount),0,nm(b)+': '+t('Dividend / Income'),'','side',s.createdAt)}
   for(const y of DB.commAdj)if(y.mode==='cash')push(y.date,y.acc,num(y.amount),0,t('Commission received from')+' '+partyName(y.partyId),y.ref,'commission',y.createdAt);
   for(const x of DB.transfers){if(x.type==='transfer'){push(x.date,x.from,0,num(x.amount),t('Transfer to')+' '+accName(x.to)+(x.note?' — '+x.note:''),'','transfer',x.createdAt);push(x.date,x.to,num(x.amount),0,t('Transfer from')+' '+accName(x.from)+(x.note?' — '+x.note:''),'','transfer',x.createdAt)}
+    else if(x.type==='adjust')push(x.date,x.acc,num(x.amount)>0?num(x.amount):0,num(x.amount)<0?-num(x.amount):0,t('Balance Adjustment')+(x.reason?' — '+x.reason:''),'','adjust',x.createdAt);
     else if(x.type==='deposit')push(x.date,x.to,num(x.amount),0,t('Capital / Deposit')+(x.note?' — '+x.note:''),'','deposit',x.createdAt);else push(x.date,x.from,0,num(x.amount),t('Owner Withdrawal')+(x.note?' — '+x.note:''),'','withdraw',x.createdAt)}
   return F.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.c<b.c?-1:1));
 }
@@ -96,7 +97,7 @@ function navDef(){return[
   {g:'System'},['reports','📑','Reports','reports'],['settings','⚙','Settings','settings'],['users','🔐','Users & Access','users']]}
 function sidebar(){
   const nav=h('nav',{class:'nav'});let pendingG=null;
-  for(const n of navDef()){if(!Array.isArray(n)){pendingG=n.g;continue}if(!can(n[3]))continue;if(pendingG){nav.append(h('div',{class:'nav-g'},t(pendingG)));pendingG=null}
+  for(const n of navDef()){if(!Array.isArray(n)){pendingG=n.g;continue}if(!can(n[3])||(n[0]==='adjust'&&!isAdmin()))continue;if(pendingG){nav.append(h('div',{class:'nav-g'},t(pendingG)));pendingG=null}
     nav.append(h('a',{href:'#/'+n[0],'data-r':n[0],onclick:()=>document.body.classList.remove('nav-open')},h('i',null,n[1]),h('span',null,n[4]?n[2]:t(n[2]))))}
   return h('aside',{class:'side'},h('div',{class:'brand'},DB.settings.invoice.logo?h('img',{src:DB.settings.invoice.logo,class:'logo-img',alt:''}):h('div',{class:'logo-mark'},'MF'),h('div',null,h('b',null,isBn()?DB.settings.bizNameBn||DB.settings.bizName:DB.settings.bizName),h('small',null,t('Proprietor')+': '+(isBn()?DB.settings.proprietorBn||DB.settings.proprietor:DB.settings.proprietor)),h('small',null,nm(DB.outlets[0])))),nav,h('div',{class:'credit'},t('Software by')+' '+DB.settings.developer));
 }
@@ -111,20 +112,29 @@ function topbar(){
     can('sales',2)?btn('+ '+t('Sale'),()=>go('voucher/sale'),'pri sm'):null,
     typeof cloudChip==='function'&&srvOn()?cloudChip():null,
     btn(isBn()?'English':'বাংলা',()=>{DB.settings.lang=isBn()?'en':'bn';save();renderApp()},'sm',{title:t('Language')}),
-    btn(DB.settings.theme==='dark'?'☀':'🌙',()=>{DB.settings.theme=DB.settings.theme==='dark'?'light':'dark';save();applyTheme();renderApp()},'sm',{title:t('Theme')}),
+    btn(themeIcon(),()=>{DB.settings.theme=nextTheme();save();applyTheme();renderApp();toast(t('Theme')+': '+t(({light:'Light',dark:'Dark',auto:'Auto (follows the phone / computer)'})[DB.settings.theme]))},'sm',{title:t('Theme')+': '+t(({light:'Light',dark:'Dark',auto:'Auto'})[DB.settings.theme]||'Light')}),
     h('span',{class:'uchip'},'👤 '+ME.name+(ME.username&&ME.username!==ME.name?' ('+ME.username+')':'')),btn(t('Logout'),logout,'sm ghost'));
 }
+/* invoice number match: full number, or just the last digits ("45" finds INV-00045) */
+function invMatch(v,q){q=String(q||'').trim().toLowerCase();if(!q||!v.no)return false;const no=String(v.no).toLowerCase();if(/^\d+$/.test(q)){const d=(no.match(/(\d+)\D*$/)||[])[1];return!!d&&(d.endsWith(q)&&(+d===+q||q.length>=2))}return q.length>=3&&no.includes(q)}
+function findInvoice(){const q=h('input',{class:'inp',placeholder:t('Invoice number, or just the last digits (e.g. 45)'),autocomplete:'off'});const box=h('div');
+  const draw=()=>{box.innerHTML='';const v=q.value.trim();if(!v)return;const R=DB.vouchers.filter(x=>can(KIND[x.kind].mod)&&invMatch(x,v)).sort((a,b)=>ts(b)<ts(a)?-1:1);box.append(tbl([{l:'Date',k:'date',t:'date'},{l:'No',k:'no'},{l:'Type',v:r=>t(KIND[r.kind].l)},{l:'Party',v:r=>vParty(r)},{l:'Total',k:'total',t:'money'},{l:'Due',v:r=>r2(r.total-r.paid),t:'money'}],R,{click:r=>{m.close();previewVoucher(r)},empty:t('No invoice found')}))};
+  q.addEventListener('input',draw);const m=modal('🔎 '+t('Find Invoice'),h('div',{class:'no-enter'},q,box),[],{wide:true});setTimeout(()=>q.focus(),60)}
 function globalSearch(q){
   const out=[];const add=(l,s,g,text)=>{if(matchQ(q,l+' '+s+' '+(text||'')))out.push({l,s,go:g})};
-  for(const n of navDef())if(Array.isArray(n)&&can(n[3]))add((n[4]?n[2]:t(n[2])),t('Page'),()=>go(n[0]),n[2]);
+  for(const n of navDef())if(Array.isArray(n)&&can(n[3])&&!(n[0]==='adjust'&&!isAdmin()))add((n[4]?n[2]:t(n[2])),t('Page'),()=>go(n[0]),n[2]);
   if(can('reports'))for(const r of REPORTS)add(t(r.l),t('Report')+' • '+t(r.g),()=>openReport(r.k),r.l);
   if(can('products'))for(const p of DB.products)add(nm(p),t('Product')+' • '+prodSub(p)+' • '+t('Stock')+': '+fq(stockOf(p.id))+' '+unitName(p.unit),()=>openReport('productHistory',{product:p.id}),p.code+' '+p.name+' '+(p.nameBn||''));
   if(can('parties'))for(const p of DB.parties)add(nm(p),(p.type==='supplier'?t('Supplier'):t('Customer'))+' • '+(p.phone||'')+' • '+balTxt(partyBalance(p.id),true),()=>openReport(p.type==='supplier'?'suppLedger':'custLedger',{party:p.id}),p.name+' '+(p.nameBn||'')+' '+(p.address||''));
-  for(const v of DB.vouchers){const k=KIND[v.kind];if(!can(k.mod))continue;add(v.no+' — '+vParty(v),t(k.l)+' • '+fd(v.date)+' • '+tk(v.total),()=>previewVoucher(v),v.custPhone||'')}
-  return out;
+  const hits=[];for(const v of DB.vouchers){const k=KIND[v.kind];if(!can(k.mod))continue;if(invMatch(v,q)){hits.push({l:v.no+' — '+vParty(v),s:'🔎 '+t(k.l)+' • '+fd(v.date)+' • '+tk(v.total),go:()=>previewVoucher(v)});continue}add(v.no+' — '+vParty(v),t(k.l)+' • '+fd(v.date)+' • '+tk(v.total),()=>previewVoucher(v),v.custPhone||'')}
+  return[...hits,...out];
 }
 function markNav(){document.body.classList.remove('nav-open');const r=(location.hash.slice(2)||'dashboard');$$('.nav a,.bnav a').forEach(a=>a.classList.toggle('on',r===a.dataset.r||r.startsWith(a.dataset.r+'/')&&a.dataset.r.includes('/')))}
-function applyTheme(){applyBnFont();document.documentElement.dataset.theme=DB.settings.theme;document.documentElement.lang=isBn()?'bn':'en'}
+const effTheme=()=>DB.settings.theme==='auto'?(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):DB.settings.theme;
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(DB&&DB.settings.theme==='auto')applyTheme()})}catch(e){}
+const nextTheme=()=>({light:'dark',dark:'auto',auto:'light'})[DB.settings.theme]||'dark';
+const themeIcon=()=>({light:'☀',dark:'🌙',auto:'🌓'})[DB.settings.theme]||'☀';
+function applyTheme(){applyBnFont();document.documentElement.dataset.theme=effTheme();document.documentElement.lang=isBn()?'bn':'en'}
 function renderApp(){applyTheme();const root=$('#root');root.innerHTML='';closeCombos();if(!ME){renderLogin();return}root.append(h('div',{class:'app'},sidebar(),h('div',{class:'side-ov',onclick:()=>document.body.classList.remove('nav-open')}),h('div',{class:'main'},topbar(),h('div',{id:'view'})),bottomNav()));route()}
 function bottomNav(){const it=[['dashboard','🏠','Home','dashboard'],['voucher/sale','🧾','Sale','sales'],['payments','💳','Collection','payments'],['reports','📑','Reports','reports']].filter(x=>can(x[3]));
   return h('nav',{class:'bnav'},it.map(x=>h('a',{href:'#/'+x[0],'data-r':x[0]},h('i',null,x[1]),h('span',null,t(x[2])))),h('a',{href:'javascript:void 0',onclick:()=>document.body.classList.toggle('nav-open')},h('i',null,'☰'),h('span',null,t('Menu'))))}

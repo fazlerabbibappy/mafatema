@@ -79,11 +79,12 @@ function nm(r){if(!r)return'';return isBn()&&r.nameBn?r.nameBn:(r.name||'')}
 const TRACK=new Set(['users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','dps','sideBiz','sideItems','sideTxns','commAdj']);
 const snap=(r,keepPw)=>{const o=JSON.parse(JSON.stringify(r??{}));if(!keepPw)delete o.pw;return o};
 function pushHist(coll,rid,before,after,label){DB.history.unshift({id:uid(),coll,rid,at:new Date().toISOString(),by:ME?ME.username:'-',before:snap(before),after:snap(after),label:label||''});if(DB.history.length>4000)DB.history.length=4000}
-function pushTrash(coll,rec,label){DB.trash.unshift({id:uid(),coll,rec:snap(rec,true),at:new Date().toISOString(),by:ME?ME.username:'-',label:label||''});if(DB.trash.length>3000)DB.trash.length=3000}
+function pushTrash(coll,rec,label){DB.trash.unshift({id:uid(),coll,rec:snap(rec,true),at:new Date().toISOString(),by:ME?ME.username:'-',label:label||'',reason:DEL_REASON||''});if(DB.trash.length>3000)DB.trash.length=3000}
 function upsert(c,rec){const i=DB[c].findIndex(x=>x.id===rec.id);
   if(i>=0){const old=DB[c][i];if(TRACK.has(c)&&old!==rec){const a=snap(old),b=snap(rec);['editCount','editedBy','editedAt','updatedAt','updatedBy'].forEach(k=>{delete a[k];delete b[k]});if(JSON.stringify(a)!==JSON.stringify(b)){rec.editCount=(old.editCount||0)+1;rec.editedBy=ME?ME.username:'';rec.editedAt=new Date().toISOString();pushHist(c,rec.id,old,rec,recLabel(c,rec))}}DB[c][i]=rec}
   else{if(TRACK.has(c)&&!rec.createdAt){rec.createdAt=new Date().toISOString();rec.createdBy=rec.createdBy||(ME?ME.username:'')}DB[c].push(rec)}save()}
-function removeRec(c,id){const old=DB[c].find(x=>x.id===id);if(old&&TRACK.has(c))pushTrash(c,old,recLabel(c,old));DB[c]=DB[c].filter(x=>x.id!==id);if(old)logAct('Deleted '+(typeof COLL_L!=='undefined'&&COLL_L[c]||c)+': '+recLabel(c,old),'delete');else save()}
+let DEL_REASON='';
+function removeRec(c,id){const old=DB[c].find(x=>x.id===id);if(old&&TRACK.has(c))pushTrash(c,old,recLabel(c,old));DB[c]=DB[c].filter(x=>x.id!==id);if(old)logAct('Deleted '+(typeof COLL_L!=='undefined'&&COLL_L[c]||c)+': '+recLabel(c,old)+(DEL_REASON?' — '+t('Reason')+': '+DEL_REASON:''),'delete');else save()}
 function logType(a){a=String(a);if(/^(Created|Added|Recorded)/i.test(a))return'create';if(/^(Edited|Updated|Changed|Saved)/i.test(a))return'edit';if(/^(Deleted|Cleared|Permanently|Factory)/i.test(a))return'delete';if(/^Restored/i.test(a))return'restore';if(/^Logged/i.test(a))return'login';if(/^Print/i.test(a))return'print';return'other'}
 function logAct(a,type){DB.log.unshift({id:uid(),t:new Date().toISOString(),u:ME?ME.username:'-',a,type:type||logType(a)});if(DB.log.length>6000)DB.log.length=6000;save()}
 
@@ -121,6 +122,11 @@ function modal(title,body,buttons=[],opt={}){
   return{close,el:m};
 }
 function confirmBox(msg,yes){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;m.close();res(v)};const m=modal(t('Please confirm'),h('p',null,msg),[btn(t('Cancel'),()=>fin(false),'ghost'),btn(yes||t('Yes, continue'),()=>fin(true),'danger',{'data-submit':1})],{onClose:()=>{if(!done){done=true;res(false)}}});setTimeout(()=>m.el.querySelector('.danger').focus(),60)})}
+
+/* delete needs a typed reason + the word "delete"; the reason is kept in Deleted Data and the Activity Log */
+function deleteBox(msg){return new Promise(res=>{let done=false;const rs=h('textarea',{class:'inp',rows:2,placeholder:t('Why are you deleting this?')}),cf=h('input',{class:'inp',autocomplete:'off',placeholder:'delete'});
+  const fin=v=>{if(done)return;if(v){const r=rs.value.trim();if(r.length<3){toast(t('Write the reason for deleting'),'err');rs.focus();return}if(cf.value.trim().toLowerCase()!=='delete'){toast(t('Type the word delete to confirm'),'err');cf.focus();return}DEL_REASON=r;setTimeout(()=>{DEL_REASON=''},1500)}done=true;m.close();res(v)};
+  const m=modal('🗑 '+t('Delete'),h('div',null,h('p',null,msg),h('label',{class:'fld'},h('span',null,t('Reason')+' *'),rs),h('label',{class:'fld'},h('span',null,t('Type the word delete to confirm')+' *'),cf),h('p',{class:'hint'},t('A copy is kept in Settings → Deleted Data with your name, the time and this reason.'))),[btn(t('Cancel'),()=>fin(false),'ghost'),btn('🗑 '+t('Delete'),()=>fin(true),'danger',{'data-submit':1})],{onClose:()=>{if(!done){done=true;res(false)}}});setTimeout(()=>rs.focus(),60)})}
 
 /* ===== TYPE-TO-SEARCH COMBO ===== */
 let OPEN_COMBO=null;
@@ -231,7 +237,7 @@ function searchList(container,{rows,cols,text,top,click,ph,noExport}){
 }
 function crudList(container,cfg){
   let L=null;const LR={draw:()=>L&&L.draw()};
-  const actions=r=>h('div',{class:'acts'},...(cfg.extra?cfg.extra(r,LR):[]),r.editCount?btn('🕘',()=>showRecHistory(cfg.coll,r.id),'sm ghost',{title:t('Edit History')}):null,can(cfg.mod,3)&&!(cfg.locked&&cfg.locked(r))?btn('✏️',()=>editModal(cfg,r,()=>L.draw()),'sm ghost',{title:t('Edit')}):null,can(cfg.mod,3)&&!(cfg.locked&&cfg.locked(r))?btn('🗑',async()=>{const msg=cfg.inUse&&cfg.inUse(r);if(msg){toast(msg,'err');return}if(await confirmBox(t('Delete this record?')+' '+(r.name||'')))
+  const actions=r=>h('div',{class:'acts'},...(cfg.extra?cfg.extra(r,LR):[]),r.editCount?btn('🕘',()=>showRecHistory(cfg.coll,r.id),'sm ghost',{title:t('Edit History')}):null,can(cfg.mod,3)&&!(cfg.locked&&cfg.locked(r))?btn('✏️',()=>editModal(cfg,r,()=>L.draw()),'sm ghost',{title:t('Edit')}):null,can(cfg.mod,3)&&!(cfg.locked&&cfg.locked(r))?btn('🗑',async()=>{const msg=cfg.inUse&&cfg.inUse(r);if(msg){toast(msg,'err');return}if(await deleteBox(t('Delete this record?')+' '+(r.name||recLabel(cfg.coll,r)||'')))
     {removeRec(cfg.coll,r.id);toast(t('Deleted — a copy is kept in Settings → Deleted Data'));L.draw();cfg.after&&cfg.after()}},'sm ghost',{title:t('Delete')}):null);
   const top=h('div',{class:'pa'},cfg.top||null,can(cfg.mod,2)?btn('+ '+t('Add New'),()=>editModal(cfg,null,()=>{L.draw();cfg.after&&cfg.after()}),'pri'):null);
   L=searchList(container,{rows:()=>DB[cfg.coll].filter(cfg.filter||(()=>true)),cols:[...cfg.cols,{l:'Actions',f:actions}],text:r=>cfg.cols.map(c=>{const v=cellVal(c,r);return v}).join(' ')+' '+(r.nameBn||''),top,click:cfg.click});
@@ -265,4 +271,11 @@ const inR=(d,[a,b])=>(d||'')>=a&&(d||'')<=b;
 const MODS=[['dashboard','Dashboard'],['sales','Sales'],['purchases','Purchases'],['returns','Returns'],['payments','Collection & Payment'],['products','Products'],['inventory','Inventory'],['parties','Parties'],['expenses','Expenses'],['salary','Staff & Salary'],['loans','Loans'],['accounts','Accounts & Funds'],['side','Side Business'],['reports','Reports'],['settings','Settings'],['users','Users & Access']];
 const LEVELS=[[0,'No Access'],[1,'View'],[2,'Add New'],[3,'Full (Edit & Delete)']];
 function can(mod,l=1){if(!ME)return false;if(ME.role==='admin')return true;return num((ME.perms||{})[mod])>=l}
+const isAdmin=()=>!!ME&&ME.role==='admin';
+const ROLES=[['user','User (custom access)'],['moderator','Moderator'],['ceo','CEO (sees everything, changes nothing)'],['salesrep','Sales Rep'],['admin','Administrator (full access)']];
+const roleName=r=>t(({admin:'Administrator',moderator:'Moderator',ceo:'CEO',salesrep:'Sales Rep'})[r]||'User');
+const ROLE_TPL={
+  moderator:{dashboard:1,sales:3,purchases:3,returns:3,payments:3,products:3,inventory:3,parties:3,expenses:3,salary:2,loans:2,accounts:2,side:2,reports:1,settings:1,users:0},
+  ceo:{dashboard:1,sales:1,purchases:1,returns:1,payments:1,products:1,inventory:1,parties:1,expenses:1,salary:1,loans:1,accounts:1,side:1,reports:1,settings:1,users:1},
+  salesrep:{dashboard:1,sales:2,purchases:0,returns:2,payments:2,products:1,inventory:1,parties:2,expenses:0,salary:0,loans:0,accounts:0,side:0,reports:1,settings:0,users:0}};
 function guard(v,mod,l=1){if(can(mod,l))return true;v.append(h('div',{class:'page'},h('div',{class:'card empty'},'🔒 '+t('You do not have access to this section.'))));return false}

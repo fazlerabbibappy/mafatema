@@ -773,6 +773,52 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Reason|কারণ
+Why are you deleting this?|কেন মুছছেন?
+Write the reason for deleting|মোছার কারণ লিখুন
+Type the word delete to confirm|নিশ্চিত করতে delete শব্দটি লিখুন
+A copy is kept in Settings → Deleted Data with your name, the time and this reason.|সেটিংস → মুছে ফেলা ডেটায় আপনার নাম, সময় ও কারণসহ একটি কপি রাখা হয়।
+Moderator|মডারেটর
+CEO|সিইও
+Sales Rep|সেলস রিপ্রেজেন্টেটিভ
+Administrator|অ্যাডমিনিস্ট্রেটর
+CEO (sees everything, changes nothing)|সিইও (সব দেখবেন, কিছু বদলাবেন না)
+Only an administrator can adjust stock.|শুধু অ্যাডমিনিস্ট্রেটর স্টক সমন্বয় করতে পারেন।
+Find Invoice|ইনভয়েস খুঁজুন
+Invoice number, or just the last digits (e.g. 45)|ইনভয়েস নম্বর, বা শুধু শেষের সংখ্যা (যেমন ৪৫)
+No invoice found|কোনো ইনভয়েস পাওয়া যায়নি
+Auto (follows the phone / computer)|অটো (ফোন / কম্পিউটারের মতো)
+Auto|অটো
+Adjust Balance|ব্যালেন্স সমন্বয়
+Balance Adjustment|ব্যালেন্স সমন্বয়
+Balance now (software)|বর্তমান ব্যালেন্স (সফটওয়্যার)
+Actual balance|আসল ব্যালেন্স
+Difference|পার্থক্য
+Enter the actual balance|আসল ব্যালেন্স লিখুন
+No difference — nothing to adjust|কোনো পার্থক্য নেই
+Write the reason|কারণ লিখুন
+Before → After|আগে → পরে
+Only an administrator can adjust a balance.|শুধু অ্যাডমিনিস্ট্রেটর ব্যালেন্স সমন্বয় করতে পারেন।
+Party Monthly Stats (Bills & Payments)|পার্টির মাসিক হিসাব (বিল ও পরিশোধ)
+Party Contact Sheet (no balances)|পার্টির যোগাযোগ তালিকা (ব্যালেন্স ছাড়া)
+Order Value|অর্ডারের মূল্য
+Amount Paid|পরিশোধিত টাকা
+Balance at Month End|মাস শেষে ব্যালেন্স
+Print A4|A4 প্রিন্ট
+Printed on|প্রিন্টের তারিখ
+Server Backups|সার্ভার ব্যাকআপ
+Make a backup now|এখনই ব্যাকআপ নিন
+Download Excel copy|এক্সেল কপি ডাউনলোড
+Automatic (nightly)|স্বয়ংক্রিয় (রাতে)
+Preview|প্রিভিউ
+Restore|রিস্টোর
+Restore Server Backup|সার্ভার ব্যাকআপ রিস্টোর
+Type the word restore to confirm|নিশ্চিত করতে restore শব্দটি লিখুন
+Why are you restoring?|কেন রিস্টোর করছেন?
+In backup|ব্যাকআপে
+Now|এখন
+Server backup made|সার্ভার ব্যাকআপ নেওয়া হয়েছে
+Restoring…|রিস্টোর হচ্ছে…
 Fund Accounts|ফান্ড অ্যাকাউন্ট
 DPS & Fixed Deposits|ডিপিএস ও স্থায়ী আমানত
 Deposit|জমা

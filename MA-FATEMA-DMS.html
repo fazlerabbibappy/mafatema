@@ -306,7 +306,7 @@ body{font-family:"Inter","MFE Bangla","Hind Siliguri","Segoe UI","Nirmala UI","V
 .inv-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5em;color:rgba(0,0,0,.05);font-weight:800;transform:rotate(-25deg);pointer-events:none}
 .rp{font-family:"Segoe UI","MFE Bangla","Nirmala UI",Arial,sans-serif;color:#000}
 .rp-h{text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px}
-.rp-h h1{margin:0;font-size:20px}.rp-h div{font-size:12px}
+.rp-h h1{margin:0;font-size:24px;letter-spacing:.5px}.rp-h div{font-size:12px}.rp-h .rp-g{font-size:11px;opacity:.85}
 .rp-h h2{margin:6px 0 0;font-size:15px}
 .rp table{width:100%;border-collapse:collapse;font-size:11.5px}
 .rp th,.rp td{border:1px solid #999;padding:3px 5px;text-align:left}
@@ -1106,6 +1106,52 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Reason|কারণ
+Why are you deleting this?|কেন মুছছেন?
+Write the reason for deleting|মোছার কারণ লিখুন
+Type the word delete to confirm|নিশ্চিত করতে delete শব্দটি লিখুন
+A copy is kept in Settings → Deleted Data with your name, the time and this reason.|সেটিংস → মুছে ফেলা ডেটায় আপনার নাম, সময় ও কারণসহ একটি কপি রাখা হয়।
+Moderator|মডারেটর
+CEO|সিইও
+Sales Rep|সেলস রিপ্রেজেন্টেটিভ
+Administrator|অ্যাডমিনিস্ট্রেটর
+CEO (sees everything, changes nothing)|সিইও (সব দেখবেন, কিছু বদলাবেন না)
+Only an administrator can adjust stock.|শুধু অ্যাডমিনিস্ট্রেটর স্টক সমন্বয় করতে পারেন।
+Find Invoice|ইনভয়েস খুঁজুন
+Invoice number, or just the last digits (e.g. 45)|ইনভয়েস নম্বর, বা শুধু শেষের সংখ্যা (যেমন ৪৫)
+No invoice found|কোনো ইনভয়েস পাওয়া যায়নি
+Auto (follows the phone / computer)|অটো (ফোন / কম্পিউটারের মতো)
+Auto|অটো
+Adjust Balance|ব্যালেন্স সমন্বয়
+Balance Adjustment|ব্যালেন্স সমন্বয়
+Balance now (software)|বর্তমান ব্যালেন্স (সফটওয়্যার)
+Actual balance|আসল ব্যালেন্স
+Difference|পার্থক্য
+Enter the actual balance|আসল ব্যালেন্স লিখুন
+No difference — nothing to adjust|কোনো পার্থক্য নেই
+Write the reason|কারণ লিখুন
+Before → After|আগে → পরে
+Only an administrator can adjust a balance.|শুধু অ্যাডমিনিস্ট্রেটর ব্যালেন্স সমন্বয় করতে পারেন।
+Party Monthly Stats (Bills & Payments)|পার্টির মাসিক হিসাব (বিল ও পরিশোধ)
+Party Contact Sheet (no balances)|পার্টির যোগাযোগ তালিকা (ব্যালেন্স ছাড়া)
+Order Value|অর্ডারের মূল্য
+Amount Paid|পরিশোধিত টাকা
+Balance at Month End|মাস শেষে ব্যালেন্স
+Print A4|A4 প্রিন্ট
+Printed on|প্রিন্টের তারিখ
+Server Backups|সার্ভার ব্যাকআপ
+Make a backup now|এখনই ব্যাকআপ নিন
+Download Excel copy|এক্সেল কপি ডাউনলোড
+Automatic (nightly)|স্বয়ংক্রিয় (রাতে)
+Preview|প্রিভিউ
+Restore|রিস্টোর
+Restore Server Backup|সার্ভার ব্যাকআপ রিস্টোর
+Type the word restore to confirm|নিশ্চিত করতে restore শব্দটি লিখুন
+Why are you restoring?|কেন রিস্টোর করছেন?
+In backup|ব্যাকআপে
+Now|এখন
+Server backup made|সার্ভার ব্যাকআপ নেওয়া হয়েছে
+Restoring…|রিস্টোর হচ্ছে…
 Fund Accounts|ফান্ড অ্যাকাউন্ট
 DPS & Fixed Deposits|ডিপিএস ও স্থায়ী আমানত
 Deposit|জমা
@@ -1512,11 +1558,12 @@ function nm(r){if(!r)return'';return isBn()&&r.nameBn?r.nameBn:(r.name||'')}
 const TRACK=new Set(['users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','dps','sideBiz','sideItems','sideTxns','commAdj']);
 const snap=(r,keepPw)=>{const o=JSON.parse(JSON.stringify(r??{}));if(!keepPw)delete o.pw;return o};
 function pushHist(coll,rid,before,after,label){DB.history.unshift({id:uid(),coll,rid,at:new Date().toISOString(),by:ME?ME.username:'-',before:snap(before),after:snap(after),label:label||''});if(DB.history.length>4000)DB.history.length=4000}
-function pushTrash(coll,rec,label){DB.trash.unshift({id:uid(),coll,rec:snap(rec,true),at:new Date().toISOString(),by:ME?ME.username:'-',label:label||''});if(DB.trash.length>3000)DB.trash.length=3000}
+function pushTrash(coll,rec,label){DB.trash.unshift({id:uid(),coll,rec:snap(rec,true),at:new Date().toISOString(),by:ME?ME.username:'-',label:label||'',reason:DEL_REASON||''});if(DB.trash.length>3000)DB.trash.length=3000}
 function upsert(c,rec){const i=DB[c].findIndex(x=>x.id===rec.id);
   if(i>=0){const old=DB[c][i];if(TRACK.has(c)&&old!==rec){const a=snap(old),b=snap(rec);['editCount','editedBy','editedAt','updatedAt','updatedBy'].forEach(k=>{delete a[k];delete b[k]});if(JSON.stringify(a)!==JSON.stringify(b)){rec.editCount=(old.editCount||0)+1;rec.editedBy=ME?ME.username:'';rec.editedAt=new Date().toISOString();pushHist(c,rec.id,old,rec,recLabel(c,rec))}}DB[c][i]=rec}
   else{if(TRACK.has(c)&&!rec.createdAt){rec.createdAt=new Date().toISOString();rec.createdBy=rec.createdBy||(ME?ME.username:'')}DB[c].push(rec)}save()}
-function removeRec(c,id){const old=DB[c].find(x=>x.id===id);if(old&&TRACK.has(c))pushTrash(c,old,recLabel(c,old));DB[c]=DB[c].filter(x=>x.id!==id);if(old)logAct('Deleted '+(typeof COLL_L!=='undefined'&&COLL_L[c]||c)+': '+recLabel(c,old),'delete');else save()}
+let DEL_REASON='';
+function removeRec(c,id){const old=DB[c].find(x=>x.id===id);if(old&&TRACK.has(c))pushTrash(c,old,recLabel(c,old));DB[c]=DB[c].filter(x=>x.id!==id);if(old)logAct('Deleted '+(typeof COLL_L!=='undefined'&&COLL_L[c]||c)+': '+recLabel(c,old)+(DEL_REASON?' — '+t('Reason')+': '+DEL_REASON:''),'delete');else save()}
 function logType(a){a=String(a);if(/^(Created|Added|Recorded)/i.test(a))return'create';if(/^(Edited|Updated|Changed|Saved)/i.test(a))return'edit';if(/^(Deleted|Cleared|Permanently|Factory)/i.test(a))return'delete';if(/^Restored/i.test(a))return'restore';if(/^Logged/i.test(a))return'login';if(/^Print/i.test(a))return'print';return'other'}
 function logAct(a,type){DB.log.unshift({id:uid(),t:new Date().toISOString(),u:ME?ME.username:'-',a,type:type||logType(a)});if(DB.log.length>6000)DB.log.length=6000;save()}
 
@@ -1554,6 +1601,11 @@ function modal(title,body,buttons=[],opt={}){
   return{close,el:m};
 }
 function confirmBox(msg,yes){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;m.close();res(v)};const m=modal(t('Please confirm'),h('p',null,msg),[btn(t('Cancel'),()=>fin(false),'ghost'),btn(yes||t('Yes, continue'),()=>fin(true),'danger',{'data-submit':1})],{onClose:()=>{if(!done){done=true;res(false)}}});setTimeout(()=>m.el.querySelector('.danger').focus(),60)})}
+
+/* delete needs a typed reason + the word "delete"; the reason is kept in Deleted Data and the Activity Log */
+function deleteBox(msg){return new Promise(res=>{let done=false;const rs=h('textarea',{class:'inp',rows:2,placeholder:t('Why are you deleting this?')}),cf=h('input',{class:'inp',autocomplete:'off',placeholder:'delete'});
+  const fin=v=>{if(done)return;if(v){const r=rs.value.trim();if(r.length<3){toast(t('Write the reason for deleting'),'err');rs.focus();return}if(cf.value.trim().toLowerCase()!=='delete'){toast(t('Type the word delete to confirm'),'err');cf.focus();return}DEL_REASON=r;setTimeout(()=>{DEL_REASON=''},1500)}done=true;m.close();res(v)};
+  const m=modal('🗑 '+t('Delete'),h('div',null,h('p',null,msg),h('label',{class:'fld'},h('span',null,t('Reason')+' *'),rs),h('label',{class:'fld'},h('span',null,t('Type the word delete to confirm')+' *'),cf),h('p',{class:'hint'},t('A copy is kept in Settings → Deleted Data with your name, the time and this reason.'))),[btn(t('Cancel'),()=>fin(false),'ghost'),btn('🗑 '+t('Delete'),()=>fin(true),'danger',{'data-submit':1})],{onClose:()=>{if(!done){done=true;res(false)}}});setTimeout(()=>rs.focus(),60)})}
 
 /* ===== TYPE-TO-SEARCH COMBO ===== */
 let OPEN_COMBO=null;
@@ -1664,7 +1716,7 @@ function searchList(container,{rows,cols,text,top,click,ph,noExport}){
 }
 function crudList(container,cfg){
   let L=null;const LR={draw:()=>L&&L.draw()};
-  const actions=r=>h('div',{class:'acts'},...(cfg.extra?cfg.extra(r,LR):[]),r.editCount?btn('🕘',()=>showRecHistory(cfg.coll,r.id),'sm ghost',{title:t('Edit History')}):null,can(cfg.mod,3)&&!(cfg.locked&&cfg.locked(r))?btn('✏️',()=>editModal(cfg,r,()=>L.draw()),'sm ghost',{title:t('Edit')}):null,can(cfg.mod,3)&&!(cfg.locked&&cfg.locked(r))?btn('🗑',async()=>{const msg=cfg.inUse&&cfg.inUse(r);if(msg){toast(msg,'err');return}if(await confirmBox(t('Delete this record?')+' '+(r.name||'')))
+  const actions=r=>h('div',{class:'acts'},...(cfg.extra?cfg.extra(r,LR):[]),r.editCount?btn('🕘',()=>showRecHistory(cfg.coll,r.id),'sm ghost',{title:t('Edit History')}):null,can(cfg.mod,3)&&!(cfg.locked&&cfg.locked(r))?btn('✏️',()=>editModal(cfg,r,()=>L.draw()),'sm ghost',{title:t('Edit')}):null,can(cfg.mod,3)&&!(cfg.locked&&cfg.locked(r))?btn('🗑',async()=>{const msg=cfg.inUse&&cfg.inUse(r);if(msg){toast(msg,'err');return}if(await deleteBox(t('Delete this record?')+' '+(r.name||recLabel(cfg.coll,r)||'')))
     {removeRec(cfg.coll,r.id);toast(t('Deleted — a copy is kept in Settings → Deleted Data'));L.draw();cfg.after&&cfg.after()}},'sm ghost',{title:t('Delete')}):null);
   const top=h('div',{class:'pa'},cfg.top||null,can(cfg.mod,2)?btn('+ '+t('Add New'),()=>editModal(cfg,null,()=>{L.draw();cfg.after&&cfg.after()}),'pri'):null);
   L=searchList(container,{rows:()=>DB[cfg.coll].filter(cfg.filter||(()=>true)),cols:[...cfg.cols,{l:'Actions',f:actions}],text:r=>cfg.cols.map(c=>{const v=cellVal(c,r);return v}).join(' ')+' '+(r.nameBn||''),top,click:cfg.click});
@@ -1698,6 +1750,13 @@ const inR=(d,[a,b])=>(d||'')>=a&&(d||'')<=b;
 const MODS=[['dashboard','Dashboard'],['sales','Sales'],['purchases','Purchases'],['returns','Returns'],['payments','Collection & Payment'],['products','Products'],['inventory','Inventory'],['parties','Parties'],['expenses','Expenses'],['salary','Staff & Salary'],['loans','Loans'],['accounts','Accounts & Funds'],['side','Side Business'],['reports','Reports'],['settings','Settings'],['users','Users & Access']];
 const LEVELS=[[0,'No Access'],[1,'View'],[2,'Add New'],[3,'Full (Edit & Delete)']];
 function can(mod,l=1){if(!ME)return false;if(ME.role==='admin')return true;return num((ME.perms||{})[mod])>=l}
+const isAdmin=()=>!!ME&&ME.role==='admin';
+const ROLES=[['user','User (custom access)'],['moderator','Moderator'],['ceo','CEO (sees everything, changes nothing)'],['salesrep','Sales Rep'],['admin','Administrator (full access)']];
+const roleName=r=>t(({admin:'Administrator',moderator:'Moderator',ceo:'CEO',salesrep:'Sales Rep'})[r]||'User');
+const ROLE_TPL={
+  moderator:{dashboard:1,sales:3,purchases:3,returns:3,payments:3,products:3,inventory:3,parties:3,expenses:3,salary:2,loans:2,accounts:2,side:2,reports:1,settings:1,users:0},
+  ceo:{dashboard:1,sales:1,purchases:1,returns:1,payments:1,products:1,inventory:1,parties:1,expenses:1,salary:1,loans:1,accounts:1,side:1,reports:1,settings:1,users:1},
+  salesrep:{dashboard:1,sales:2,purchases:0,returns:2,payments:2,products:1,inventory:1,parties:2,expenses:0,salary:0,loans:0,accounts:0,side:0,reports:1,settings:0,users:0}};
 function guard(v,mod,l=1){if(can(mod,l))return true;v.append(h('div',{class:'page'},h('div',{class:'card empty'},'🔒 '+t('You do not have access to this section.'))));return false}
 /* ===== BUSINESS ENGINE ===== */
 const KIND={
@@ -1758,6 +1817,7 @@ function moneyFlows(){
     else if(s.type==='invest')push(s.date,s.acc,0,num(s.amount),nm(b)+': '+t('Fund Invested'),'','side',s.createdAt);else if(s.type==='withdraw')push(s.date,s.acc,num(s.amount),0,nm(b)+': '+t('Fund Withdrawn'),'','side',s.createdAt);else if(s.type==='income')push(s.date,s.acc,num(s.amount),0,nm(b)+': '+t('Dividend / Income'),'','side',s.createdAt)}
   for(const y of DB.commAdj)if(y.mode==='cash')push(y.date,y.acc,num(y.amount),0,t('Commission received from')+' '+partyName(y.partyId),y.ref,'commission',y.createdAt);
   for(const x of DB.transfers){if(x.type==='transfer'){push(x.date,x.from,0,num(x.amount),t('Transfer to')+' '+accName(x.to)+(x.note?' — '+x.note:''),'','transfer',x.createdAt);push(x.date,x.to,num(x.amount),0,t('Transfer from')+' '+accName(x.from)+(x.note?' — '+x.note:''),'','transfer',x.createdAt)}
+    else if(x.type==='adjust')push(x.date,x.acc,num(x.amount)>0?num(x.amount):0,num(x.amount)<0?-num(x.amount):0,t('Balance Adjustment')+(x.reason?' — '+x.reason:''),'','adjust',x.createdAt);
     else if(x.type==='deposit')push(x.date,x.to,num(x.amount),0,t('Capital / Deposit')+(x.note?' — '+x.note:''),'','deposit',x.createdAt);else push(x.date,x.from,0,num(x.amount),t('Owner Withdrawal')+(x.note?' — '+x.note:''),'','withdraw',x.createdAt)}
   return F.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.c<b.c?-1:1));
 }
@@ -1797,7 +1857,7 @@ function navDef(){return[
   {g:'System'},['reports','📑','Reports','reports'],['settings','⚙','Settings','settings'],['users','🔐','Users & Access','users']]}
 function sidebar(){
   const nav=h('nav',{class:'nav'});let pendingG=null;
-  for(const n of navDef()){if(!Array.isArray(n)){pendingG=n.g;continue}if(!can(n[3]))continue;if(pendingG){nav.append(h('div',{class:'nav-g'},t(pendingG)));pendingG=null}
+  for(const n of navDef()){if(!Array.isArray(n)){pendingG=n.g;continue}if(!can(n[3])||(n[0]==='adjust'&&!isAdmin()))continue;if(pendingG){nav.append(h('div',{class:'nav-g'},t(pendingG)));pendingG=null}
     nav.append(h('a',{href:'#/'+n[0],'data-r':n[0],onclick:()=>document.body.classList.remove('nav-open')},h('i',null,n[1]),h('span',null,n[4]?n[2]:t(n[2]))))}
   return h('aside',{class:'side'},h('div',{class:'brand'},DB.settings.invoice.logo?h('img',{src:DB.settings.invoice.logo,class:'logo-img',alt:''}):h('div',{class:'logo-mark'},'MF'),h('div',null,h('b',null,isBn()?DB.settings.bizNameBn||DB.settings.bizName:DB.settings.bizName),h('small',null,t('Proprietor')+': '+(isBn()?DB.settings.proprietorBn||DB.settings.proprietor:DB.settings.proprietor)),h('small',null,nm(DB.outlets[0])))),nav,h('div',{class:'credit'},t('Software by')+' '+DB.settings.developer));
 }
@@ -1812,20 +1872,29 @@ function topbar(){
     can('sales',2)?btn('+ '+t('Sale'),()=>go('voucher/sale'),'pri sm'):null,
     typeof cloudChip==='function'&&srvOn()?cloudChip():null,
     btn(isBn()?'English':'বাংলা',()=>{DB.settings.lang=isBn()?'en':'bn';save();renderApp()},'sm',{title:t('Language')}),
-    btn(DB.settings.theme==='dark'?'☀':'🌙',()=>{DB.settings.theme=DB.settings.theme==='dark'?'light':'dark';save();applyTheme();renderApp()},'sm',{title:t('Theme')}),
+    btn(themeIcon(),()=>{DB.settings.theme=nextTheme();save();applyTheme();renderApp();toast(t('Theme')+': '+t(({light:'Light',dark:'Dark',auto:'Auto (follows the phone / computer)'})[DB.settings.theme]))},'sm',{title:t('Theme')+': '+t(({light:'Light',dark:'Dark',auto:'Auto'})[DB.settings.theme]||'Light')}),
     h('span',{class:'uchip'},'👤 '+ME.name+(ME.username&&ME.username!==ME.name?' ('+ME.username+')':'')),btn(t('Logout'),logout,'sm ghost'));
 }
+/* invoice number match: full number, or just the last digits ("45" finds INV-00045) */
+function invMatch(v,q){q=String(q||'').trim().toLowerCase();if(!q||!v.no)return false;const no=String(v.no).toLowerCase();if(/^\d+$/.test(q)){const d=(no.match(/(\d+)\D*$/)||[])[1];return!!d&&(d.endsWith(q)&&(+d===+q||q.length>=2))}return q.length>=3&&no.includes(q)}
+function findInvoice(){const q=h('input',{class:'inp',placeholder:t('Invoice number, or just the last digits (e.g. 45)'),autocomplete:'off'});const box=h('div');
+  const draw=()=>{box.innerHTML='';const v=q.value.trim();if(!v)return;const R=DB.vouchers.filter(x=>can(KIND[x.kind].mod)&&invMatch(x,v)).sort((a,b)=>ts(b)<ts(a)?-1:1);box.append(tbl([{l:'Date',k:'date',t:'date'},{l:'No',k:'no'},{l:'Type',v:r=>t(KIND[r.kind].l)},{l:'Party',v:r=>vParty(r)},{l:'Total',k:'total',t:'money'},{l:'Due',v:r=>r2(r.total-r.paid),t:'money'}],R,{click:r=>{m.close();previewVoucher(r)},empty:t('No invoice found')}))};
+  q.addEventListener('input',draw);const m=modal('🔎 '+t('Find Invoice'),h('div',{class:'no-enter'},q,box),[],{wide:true});setTimeout(()=>q.focus(),60)}
 function globalSearch(q){
   const out=[];const add=(l,s,g,text)=>{if(matchQ(q,l+' '+s+' '+(text||'')))out.push({l,s,go:g})};
-  for(const n of navDef())if(Array.isArray(n)&&can(n[3]))add((n[4]?n[2]:t(n[2])),t('Page'),()=>go(n[0]),n[2]);
+  for(const n of navDef())if(Array.isArray(n)&&can(n[3])&&!(n[0]==='adjust'&&!isAdmin()))add((n[4]?n[2]:t(n[2])),t('Page'),()=>go(n[0]),n[2]);
   if(can('reports'))for(const r of REPORTS)add(t(r.l),t('Report')+' • '+t(r.g),()=>openReport(r.k),r.l);
   if(can('products'))for(const p of DB.products)add(nm(p),t('Product')+' • '+prodSub(p)+' • '+t('Stock')+': '+fq(stockOf(p.id))+' '+unitName(p.unit),()=>openReport('productHistory',{product:p.id}),p.code+' '+p.name+' '+(p.nameBn||''));
   if(can('parties'))for(const p of DB.parties)add(nm(p),(p.type==='supplier'?t('Supplier'):t('Customer'))+' • '+(p.phone||'')+' • '+balTxt(partyBalance(p.id),true),()=>openReport(p.type==='supplier'?'suppLedger':'custLedger',{party:p.id}),p.name+' '+(p.nameBn||'')+' '+(p.address||''));
-  for(const v of DB.vouchers){const k=KIND[v.kind];if(!can(k.mod))continue;add(v.no+' — '+vParty(v),t(k.l)+' • '+fd(v.date)+' • '+tk(v.total),()=>previewVoucher(v),v.custPhone||'')}
-  return out;
+  const hits=[];for(const v of DB.vouchers){const k=KIND[v.kind];if(!can(k.mod))continue;if(invMatch(v,q)){hits.push({l:v.no+' — '+vParty(v),s:'🔎 '+t(k.l)+' • '+fd(v.date)+' • '+tk(v.total),go:()=>previewVoucher(v)});continue}add(v.no+' — '+vParty(v),t(k.l)+' • '+fd(v.date)+' • '+tk(v.total),()=>previewVoucher(v),v.custPhone||'')}
+  return[...hits,...out];
 }
 function markNav(){document.body.classList.remove('nav-open');const r=(location.hash.slice(2)||'dashboard');$$('.nav a,.bnav a').forEach(a=>a.classList.toggle('on',r===a.dataset.r||r.startsWith(a.dataset.r+'/')&&a.dataset.r.includes('/')))}
-function applyTheme(){applyBnFont();document.documentElement.dataset.theme=DB.settings.theme;document.documentElement.lang=isBn()?'bn':'en'}
+const effTheme=()=>DB.settings.theme==='auto'?(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):DB.settings.theme;
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(DB&&DB.settings.theme==='auto')applyTheme()})}catch(e){}
+const nextTheme=()=>({light:'dark',dark:'auto',auto:'light'})[DB.settings.theme]||'dark';
+const themeIcon=()=>({light:'☀',dark:'🌙',auto:'🌓'})[DB.settings.theme]||'☀';
+function applyTheme(){applyBnFont();document.documentElement.dataset.theme=effTheme();document.documentElement.lang=isBn()?'bn':'en'}
 function renderApp(){applyTheme();const root=$('#root');root.innerHTML='';closeCombos();if(!ME){renderLogin();return}root.append(h('div',{class:'app'},sidebar(),h('div',{class:'side-ov',onclick:()=>document.body.classList.remove('nav-open')}),h('div',{class:'main'},topbar(),h('div',{id:'view'})),bottomNav()));route()}
 function bottomNav(){const it=[['dashboard','🏠','Home','dashboard'],['voucher/sale','🧾','Sale','sales'],['payments','💳','Collection','payments'],['reports','📑','Reports','reports']].filter(x=>can(x[3]));
   return h('nav',{class:'bnav'},it.map(x=>h('a',{href:'#/'+x[0],'data-r':x[0]},h('i',null,x[1]),h('span',null,t(x[2])))),h('a',{href:'javascript:void 0',onclick:()=>document.body.classList.toggle('nav-open')},h('i',null,'☰'),h('span',null,t('Menu'))))}
@@ -2114,12 +2183,12 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   }
   let confirm2=false;
 };
-function delVoucher(x,after){confirmBox(t('Delete')+' '+x.no+'? '+t('Stock and balances will be updated.')).then(ok=>{if(!ok)return;removeRec('vouchers',x.id);toast(t('Deleted — a copy is kept in Settings → Deleted Data'));after&&after()})}
+function delVoucher(x,after){deleteBox(t('Delete')+' '+x.no+'? '+t('Stock and balances will be updated.')).then(ok=>{if(!ok)return;removeRec('vouchers',x.id);toast(t('Deleted — a copy is kept in Settings → Deleted Data'));after&&after()})}
 ROUTES.vouchers=(v,kind)=>{
   const kinds=kind==='ret'?['sret','pret']:[kind];const mod=kind==='ret'?'returns':KIND[kind].mod;if(!guard(v,mod))return;
   const pg=h('div',{class:'page'});v.append(pg);
   const title=kind==='sale'?'Sales List':kind==='purchase'?'Purchase List':'Returns List';
-  pg.append(pageHead(t(title),kind==='sale'?btn('👁 '+t('Sample Invoice'),()=>showSampleInvoice()):null,...kinds.map(k=>can(mod,2)?btn('+ '+t('New')+' '+t(KIND[k].l),()=>go('voucher/'+k),'pri'):null)));
+  pg.append(pageHead(t(title),btn('🔎 '+t('Find Invoice'),findInvoice),kind==='sale'?btn('👁 '+t('Sample Invoice'),()=>showSampleInvoice()):null,...kinds.map(k=>can(mod,2)?btn('+ '+t('New')+' '+t(KIND[k].l),()=>go('voucher/'+k),'pri'):null)));
   const dr=dateRange('thisMonth',()=>L.draw());
   const cP=combo({items:partyItemsFor(kind==='purchase'?'supplier':kind==='sale'?'customer':''),ph:t('All parties'),onSelect:()=>L.draw()});cP.el.style.width='240px';
   const st=select([['',t('All')],['due',t('With due')],['paid',t('Fully paid')]],'');st.addEventListener('change',()=>L.draw());
@@ -2203,7 +2272,7 @@ ROUTES.payments=v=>{
   const dr=dateRange('thisMonth',()=>L.draw());const ty=select([['',t('All')],['receive',t('Received')],['pay',t('Paid')]],'');ty.addEventListener('change',()=>L.draw());
   const L=searchList(pg,{rows:()=>DB.payments.filter(p=>inR(p.date,dr.get())&&(!ty.value||p.type===ty.value)).sort((a,b)=>ts(b)<ts(a)?-1:1),
     cols:[{l:'Date',k:'date',t:'date'},{l:'No',k:'no'},{l:'Type',v:r=>r.type==='receive'?t('Received'):t('Paid'),cls:r=>r.type==='receive'?'pos':'neg'},{l:'Party',v:r=>partyName(r.partyId)},{l:'Account',v:r=>accName(r.acc)},{l:'Method',v:r=>t(r.method||'')},{l:'Received',v:r=>r.type==='receive'?r.amount:0,t:'money',tot:1},{l:'Paid',v:r=>r.type==='pay'?r.amount:0,t:'money',tot:1},{l:'Discount',k:'discount',t:'money',tot:1},{l:'Note',k:'note',cls:'mut'},
-      {l:'Actions',f:r=>h('div',{class:'acts'},btn('🖨',()=>previewReceipt(r),'sm ghost',{title:t('Print Receipt')}),can('payments',3)?btn('✏️',()=>payForm(r,r.type,()=>L.draw()),'sm ghost'):null,can('payments',3)?btn('🗑',async()=>{if(await confirmBox(t('Delete this record?'))){removeRec('payments',r.id);L.draw()}},'sm ghost'):null)}],
+      {l:'Actions',f:r=>h('div',{class:'acts'},btn('🖨',()=>previewReceipt(r),'sm ghost',{title:t('Print Receipt')}),can('payments',3)?btn('✏️',()=>payForm(r,r.type,()=>L.draw()),'sm ghost'):null,can('payments',3)?btn('🗑',async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('payments',r.id);L.draw()}},'sm ghost'):null)}],
     text:r=>[r.no,partyName(r.partyId),r.note,r.refNo,accName(r.acc),r.method].join(' '),top:h('div',{class:'pa'},dr.el,ty)});
 };
 function payForm(rec,type,done){
@@ -2284,7 +2353,7 @@ ROUTES.products=v=>{
   const cC=combo({items:catItems,ph:t('All categories'),onSelect:()=>L.draw()});cC.el.style.width='200px';
   const L=searchList(pg,{rows:()=>{const sm=stockMap();return DB.products.filter(p=>!cC.get()||p.catId===cC.get()).map(p=>({...p,_st:sm[p.id]||0}))},
     cols:[{l:'Code',k:'code',cls:'mut'},{l:'Product',v:r=>nm(r)},{l:'Category',v:r=>nm(catOf(r))},{l:'Brand',v:r=>nm(byId('brands',r.brandId))},{l:'Size',v:r=>nm(byId('sizes',r.sizeId))},{l:'Details',v:r=>Object.values(r.attrs||{}).join(', '),cls:'mut'},{l:'Unit',v:r=>unitName(r.unit)},{l:'Purchase',k:'purchasePrice',t:'money'},{l:'Sale',k:'salePrice',t:'money'},{l:'Stock',k:'_st',t:'qty',cls:r=>r._st<=num(r.reorder)&&num(r.reorder)?'neg b':'b'},
-      {l:'Actions',f:r=>h('div',{class:'acts'},btn('📜',()=>openReport('productHistory',{product:r.id}),'sm ghost',{title:t('Stock History')}),can('products',3)?btn('✏️',()=>productModal(byId('products',r.id),()=>L.draw()),'sm ghost'):null,can('products',3)?btn('🗑',async()=>{if(DB.vouchers.some(x=>x.items.some(i=>i.pid===r.id))){toast(t('This product is used in transactions. Mark it inactive instead.'),'err');return}if(await confirmBox(t('Delete this record?')+' '+r.name)){removeRec('products',r.id);L.draw()}},'sm ghost'):null)}],
+      {l:'Actions',f:r=>h('div',{class:'acts'},btn('📜',()=>openReport('productHistory',{product:r.id}),'sm ghost',{title:t('Stock History')}),can('products',3)?btn('✏️',()=>productModal(byId('products',r.id),()=>L.draw()),'sm ghost'):null,can('products',3)?btn('🗑',async()=>{if(DB.vouchers.some(x=>x.items.some(i=>i.pid===r.id))){toast(t('This product is used in transactions. Mark it inactive instead.'),'err');return}if(await deleteBox(t('Delete this record?')+' '+r.name)){removeRec('products',r.id);L.draw()}},'sm ghost'):null)}],
     text:r=>[r.code,r.name,r.nameBn,nm(catOf(r)),nm(byId('brands',r.brandId)),nm(byId('sizes',r.sizeId)),...Object.values(r.attrs||{})].join(' '),top:cC.el});
 };
 ROUTES.stock=v=>{
@@ -2309,7 +2378,7 @@ ROUTES['opening-stock']=v=>{
   function saveAll(){ins.forEach(x=>{const b=snap(x.p);x.p.openingQty=num(x.a.value);x.p.openingRate=num(x.b.value);x.p.openingDate=od.value;if(b.openingQty!==x.p.openingQty||b.openingRate!==x.p.openingRate||(b.openingDate||'')!==x.p.openingDate)pushHist('products',x.p.id,b,x.p,nm(x.p)+' — '+t('Opening Stock'))});save();logAct('Updated opening stock');toast(t('Opening stock saved'))}
 };
 ROUTES.adjust=v=>{
-  if(!guard(v,'inventory'))return;const pg=h('div',{class:'page'});v.append(pg);
+  if(!isAdmin()){v.append(h('div',{class:'page'},h('div',{class:'card empty'},'🔒 '+t('Only an administrator can adjust stock.'))));return}const pg=h('div',{class:'page'});v.append(pg);
   const cfg={coll:'adjustments',title:'Stock Adjustment',mod:'inventory',fields:[{k:'date',l:'Date',type:'date',req:1},{k:'pid',l:'Product',type:'combo',items:prodItems,req:1},{k:'qty',l:'Quantity (+ add / − reduce)',type:'number',req:1,help:'Use minus (−) to reduce stock, e.g. -2'},{k:'rate',l:'Rate (optional)',type:'number'},{k:'reason',l:'Reason',type:'select',opts:()=>['Damage','Lost / Shortage','Physical count correction','Gift / Sample','Excess found','Other'].map(x=>[x,t(x)])},{k:'note',l:'Note'}],
     defaults:()=>({date:today(),outletId:'o_main'}),beforeSave:(o,n)=>{if(n){o.createdAt=new Date().toISOString();o.createdBy=ME.username}},validate:o=>!num(o.qty)?t('Quantity cannot be zero'):null,
     cols:[{l:'Date',k:'date',t:'date'},{l:'Product',v:r=>pname(r.pid)},{l:'Qty',k:'qty',t:'qty',cls:r=>r.qty<0?'neg':'pos'},{l:'Reason',v:r=>t(r.reason||'')},{l:'Note',k:'note',cls:'mut'},{l:'By',k:'createdBy',cls:'mut'}]};
@@ -2374,7 +2443,7 @@ ROUTES.expenses=v=>{
   const kp=h('div',{class:'kpis'});const sm=()=>{const R=rows();const ex=sum(R.filter(e=>e.amount>0),e=>e.amount),inc=-sum(R.filter(e=>e.amount<0),e=>e.amount);kp.innerHTML='';kp.append(h('div',{class:'kpi c3'},h('small',null,t('Total Expense')),h('b',null,tk(ex))),h('div',{class:'kpi c1'},h('small',null,t('Earnings (negative entries)')),h('b',null,tk(inc))),h('div',{class:'kpi c2'},h('small',null,t('Net Expense')),h('b',null,tk(ex-inc))))};
   pg.append(kp);sm();
   const L=searchList(pg,{rows,cols:[{l:'Date',k:'date',t:'date'},{l:'Business',v:r=>scopeName(r.scope)},{l:'Head',v:r=>nm(byId('heads',r.headId))},{l:'Note',k:'note',cls:'mut'},{l:'Account',v:r=>accName(r.acc)},{l:'Amount',k:'amount',t:'money',tot:1,cls:r=>r.amount<0?'pos b':''},{l:'By',k:'createdBy',cls:'mut'},
-    {l:'Actions',f:r=>r.src?h('span',{class:'badge'},t('Salary')):h('div',{class:'acts'},can('expenses',3)?btn('✏️',()=>expenseModal(r,()=>{L.draw();sm()}),'sm ghost'):null,can('expenses',3)?btn('🗑',async()=>{if(await confirmBox(t('Delete this record?'))){removeRec('expenses',r.id);L.draw();sm()}},'sm ghost'):null)}],
+    {l:'Actions',f:r=>r.src?h('span',{class:'badge'},t('Salary')):h('div',{class:'acts'},can('expenses',3)?btn('✏️',()=>expenseModal(r,()=>{L.draw();sm()}),'sm ghost'):null,can('expenses',3)?btn('🗑',async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('expenses',r.id);L.draw();sm()}},'sm ghost'):null)}],
     text:r=>[nm(byId('heads',r.headId)),r.note,accName(r.acc),scopeName(r.scope)].join(' '),top:h('div',{class:'pa'},dr.el,sc,cH.el)});
 };
 
@@ -2425,7 +2494,7 @@ function loanPayModal(l,done,rec){
   const m=modal((l.kind==='taken'?t('Loan Repayment'):t('Loan Collection'))+' — '+l.name,h('div',null,h('p',{class:'hint'},t('Outstanding')+': '+tk(st.outstanding)+(num(l.installment)?' • '+t('Installment')+': '+tk(l.installment):'')),F.el),[btn(t('Cancel'),()=>m.close(),'ghost'),btn(t('Save'),()=>{const o=F.get();if(!o)return;if(!num(o.principal)&&!num(o.profit)){toast(t('Enter amount'),'err');return}upsert('loanPays',{...d,...o,createdAt:d.createdAt||new Date().toISOString(),createdBy:ME.username});logAct('Loan payment '+l.name+' '+fmt(num(o.principal)+num(o.profit)));toast(t('Saved successfully'));m.close();done&&done()},'pri',{'data-submit':1})]);
 }
 function loanDetail(l,done){const st=loanStatus(l);const box=h('div');const draw=()=>{box.innerHTML='';const s=loanStatus(l);box.append(h('div',{class:'kpis'},h('div',{class:'kpi c1'},h('small',null,t('Principal')),h('b',null,tk(l.principal))),h('div',{class:'kpi c2'},h('small',null,t('Principal Paid')),h('b',null,tk(s.paidPrincipal))),h('div',{class:'kpi c3'},h('small',null,t('Outstanding')),h('b',null,tk(s.outstanding))),h('div',{class:'kpi c4'},h('small',null,t('Profit Paid')),h('b',null,tk(s.paidProfit)))),
-  tbl([{l:'Date',k:'date',t:'date'},{l:'Principal',k:'principal',t:'money',tot:1},{l:'Profit',k:'profit',t:'money',tot:1},{l:'Account',v:r=>accName(r.acc)},{l:'Note',k:'note'},{l:'Actions',f:r=>h('div',{class:'acts'},can('loans',3)?btn('✏️',()=>loanPayModal(l,()=>{draw();done&&done()},r),'sm ghost'):null,can('loans',3)?btn('🗑',async()=>{if(await confirmBox(t('Delete this record?'))){removeRec('loanPays',r.id);draw();done&&done()}},'sm ghost'):null)}],[...s.pays].sort((a,b)=>a.date<b.date?-1:1)))};draw();
+  tbl([{l:'Date',k:'date',t:'date'},{l:'Principal',k:'principal',t:'money',tot:1},{l:'Profit',k:'profit',t:'money',tot:1},{l:'Account',v:r=>accName(r.acc)},{l:'Note',k:'note'},{l:'Actions',f:r=>h('div',{class:'acts'},can('loans',3)?btn('✏️',()=>loanPayModal(l,()=>{draw();done&&done()},r),'sm ghost'):null,can('loans',3)?btn('🗑',async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('loanPays',r.id);draw();done&&done()}},'sm ghost'):null)}],[...s.pays].sort((a,b)=>a.date<b.date?-1:1)))};draw();
   modal(l.name+' — '+(l.kind==='taken'?t('Loan Taken'):t('Loan Given')),box,[btn('+ '+t('Add Payment'),()=>loanPayModal(l,()=>{draw();done&&done()}),'pri')],{wide:true})}
 
 /* Accounts & Funds: see 10_funds.js */
@@ -2443,7 +2512,7 @@ ROUTES.side=(v,id)=>{
     if(tab==='items')crudList(box,{coll:'sideItems',title:'Item',mod:'side',filter:x=>x.bizId===b.id,fields:[{k:'name',l:'Item Name',req:1,help:'e.g. share name / product name'},{k:'nameBn',l:'Name (Bangla)'},{k:'code',l:'Code / Symbol'},{k:'unit',l:'Unit',ph:'Share / Kg / Pcs'},{k:'openingQty',l:'Opening Qty',type:'number'},{k:'openingRate',l:'Opening Rate (cost)',type:'number'},{k:'openingDate',l:'Opening Date',type:'date'},{k:'marketRate',l:'Current Market Rate',type:'number'}],defaults:{bizId:b.id},
       cols:[{l:'Item',v:r=>nm(r)},{l:'Code',k:'code'},{l:'Unit',k:'unit'},{l:'Opening Qty',k:'openingQty',t:'qty'},{l:'Opening Rate',k:'openingRate',t:'money'},{l:'Current Qty',v:r=>c.st[r.id]?c.st[r.id].qty:0,t:'qty'},{l:'Market Rate',k:'marketRate',t:'money'}],inUse:r=>DB.sideTxns.some(x=>x.itemId===r.id)?t('This item has transactions.'):null,after:()=>draw()});
     if(tab==='txn')searchList(box,{rows:()=>DB.sideTxns.filter(x=>x.bizId===b.id&&inR(x.date,R)).sort((a,b2)=>ts(b2)<ts(a)?-1:1),cols:[{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>t(SIDE_T[r.type]),cls:r=>r.type==='sell'||r.type==='income'||r.type==='withdraw'?'pos':'neg'},{l:'Item',v:r=>nm(byId('sideItems',r.itemId))},{l:'Qty',k:'qty',t:'qty'},{l:'Rate',k:'rate',t:'money'},{l:'Charges',k:'charges',t:'money',tot:1},{l:'Amount',v:r=>r.itemId?num(r.qty)*num(r.rate):num(r.amount),t:'money',tot:1},{l:'Account',v:r=>accName(r.acc)},{l:'Note',k:'note',cls:'mut'},
-      {l:'Actions',f:r=>h('div',{class:'acts'},can('side',3)?btn('✏️',()=>sideTxnModal(b,r.type,r,()=>draw()),'sm ghost'):null,can('side',3)?btn('🗑',async()=>{if(await confirmBox(t('Delete this record?'))){removeRec('sideTxns',r.id);draw()}},'sm ghost'):null)}],text:r=>[nm(byId('sideItems',r.itemId)),r.note,r.type].join(' ')});
+      {l:'Actions',f:r=>h('div',{class:'acts'},can('side',3)?btn('✏️',()=>sideTxnModal(b,r.type,r,()=>draw()),'sm ghost'):null,can('side',3)?btn('🗑',async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('sideTxns',r.id);draw()}},'sm ghost'):null)}],text:r=>[nm(byId('sideItems',r.itemId)),r.note,r.type].join(' ')});
     if(tab==='exp')box.append(tbl([{l:'Date',k:'date',t:'date'},{l:'Head',v:r=>nm(byId('heads',r.headId))},{l:'Note',k:'note'},{l:'Account',v:r=>accName(r.acc)},{l:'Amount',k:'amount',t:'money',tot:1}],DB.expenses.filter(e=>e.scope===b.id&&inR(e.date,R))));
   }
 };
@@ -2486,7 +2555,7 @@ SET.pref=box=>{const S=DB.settings;
      h('p',{class:'hint'},'ℹ '+t('SutonnyMJ is a Bijoy (ANSI) font and cannot show Unicode Bangla. This software uses SutonnyOMJ — the Unicode version of the same Sutonny letters, installed with Bijoy 52 / Bijoy Bayanno. If it is not installed, upload the SutonnyOMJ .ttf file here once.')),
      h('div',{class:'pa'},h('b',null,t('Upload font file')+': '),up,S.bnFontData?btn(t('Remove saved font'),()=>{S.bnFontData='';save();applyBnFont();route()},'sm'):null,btn('💾 '+t('Save'),apply,'pri'))));syn();setTimeout(chk,300)}
   box.append(h('div',{class:'card'},h('h3',null,'🌐 '+t('Bangla Names')),h('p',{class:'hint'},t('Products, brands and sizes get a Bangla name automatically so Bangla invoices are fully in Bangla. You can correct any name in Products → Edit → Name (Bangla).')),btn(t('Fill missing Bangla names'),()=>{const n=bnNamesMigrate(true);toast(t('Updated')+': '+dg(n))})));
-settingsForm(box,[{k:'lang',l:'Software Language',type:'select',opts:[['en','English'],['bn','বাংলা']]},{k:'theme',l:'Theme',type:'select',opts:[['light',t('Light')],['dark',t('Dark')]]},{k:'bnDigits',l:'Use Bangla digits in Bangla mode',type:'check'},{k:'allowNegative',l:'Allow selling more than stock (negative stock)',type:'check'},{k:'autoPrintPopup',l:'Show print window automatically after saving a sale / purchase / payment',type:'check'}],S,()=>renderApp());
+settingsForm(box,[{k:'lang',l:'Software Language',type:'select',opts:[['en','English'],['bn','বাংলা']]},{k:'theme',l:'Theme',type:'select',opts:[['light',t('Light')],['dark',t('Dark')],['auto',t('Auto (follows the phone / computer)')]]},{k:'bnDigits',l:'Use Bangla digits in Bangla mode',type:'check'},{k:'allowNegative',l:'Allow selling more than stock (negative stock)',type:'check'},{k:'autoPrintPopup',l:'Show print window automatically after saving a sale / purchase / payment',type:'check'}],S,()=>renderApp());
   const P=S.prefix;settingsForm(box,[{type:'section',l:'Number Prefixes'},{k:'sale',l:'Sales Invoice'},{k:'purchase',l:'Purchase'},{k:'sret',l:'Sales Return'},{k:'pret',l:'Purchase Return'},{k:'pay',l:'Money Receipt'}],P)};
 function masterCfg(coll,title,extraF=[],extraC=[],inUse){return{coll,title,mod:'settings',fields:[{k:'name',l:'Name',req:1},{k:'nameBn',l:'Name (Bangla)'},...extraF],cols:[{l:'Name',k:'name'},{l:'Name (Bangla)',k:'nameBn'},...extraC],inUse}}
 SET.categories=box=>{box.append(h('p',{class:'hint'},t('Category details: write the extra fields you want for products of this category, separated by comma. Example for Rod: Grade, Length (ft). For Cement: Type (OPC/PCC), Bag Weight (kg).')));crudList(box,masterCfg('categories','Category',[{k:'fields',l:'Category details (comma separated)',span:1}],[{l:'Details',k:'fields',cls:'mut'},{l:'Products',v:r=>DB.products.filter(p=>p.catId===r.id).length,t:'num'}],r=>DB.products.some(p=>p.catId===r.id)?t('Used by products.'):null))};
@@ -2520,6 +2589,7 @@ SET.data=box=>{
     if(!await confirmBox(t('Restore this backup? Current data will be replaced.')+' ('+f.name+')')){fi.value='';return}
     const me=ME&&ME.id;DB=d;migrate();save();ME=DB.users.find(u=>u.id===me)||DB.users.find(u=>u.role==='admin')||DB.users[0];logAct('Restored backup from '+f.name);toast(t('Backup restored'));renderApp()});
   const size=(JSON.stringify(DB).length/1024).toFixed(1);const isAdmin=ME.role==='admin';
+  if(typeof serverBackupCard==='function'&&srvOn())box.append(serverBackupCard());
   box.append(h('div',{class:'grid2'},
     h('div',{class:'card'},h('h3',null,'💾 '+t('Backup')),h('p',{class:'hint'},t('All data is stored inside this browser on this computer. Take a backup file regularly (daily is best) and keep it on a pen drive or Google Drive.')),
       h('p',null,t('Data size')+': '+dg(size)+' KB • '+t('Products')+': '+dg(DB.products.length)+' • '+t('Parties')+': '+dg(DB.parties.length)+' • '+t('Invoices')+': '+dg(DB.vouchers.length)),
@@ -2537,16 +2607,16 @@ SET.data=box=>{
 ROUTES.users=v=>{
   if(!guard(v,'users'))return;const pg=h('div',{class:'page'});v.append(pg);
   pg.append(pageHead(t('Users & Access'),btn('🔑 '+t('Change My Password'),changePw),can('users',2)?btn('+ '+t('Add User'),()=>userModal(null,()=>route()),'pri'):null));
-  const box=h('div');pg.append(tabs([['u','Users'],['log','Activity Log']],k=>{box.innerHTML='';if(k==='u')searchList(box,{rows:()=>DB.users,cols:[{l:'Name',k:'name'},{l:'Username',k:'username'},{l:'Role',v:r=>t(r.role==='admin'?'Administrator':'User')},{l:'Status',f:r=>h('span',{class:'badge '+(r.active!==false?'ok':'bad')},r.active!==false?t('Active'):t('Disabled'))},{l:'Access',v:r=>r.role==='admin'?t('Everything'):MODS.filter(([m])=>num(r.perms?.[m])>0).map(([m,l])=>t(l)+'('+num(r.perms[m])+')').join(', '),cls:'mut'},
-    {l:'Actions',f:r=>h('div',{class:'acts'},can('users',3)?btn('✏️',()=>userModal(r,()=>route()),'sm ghost'):null,can('users',3)&&r.id!==ME.id&&r.id!=='u_admin'&&r.username!=='fazlerabbibappy'?btn('🗑',async()=>{if(await confirmBox(t('Delete this user?'))){if(srvLive()){try{await srvUserDelete(r.id);logAct('Deleted user '+r.username)}catch(e){toast(srvMsg(e),'err');return}}else removeRec('users',r.id);route()}},'sm ghost'):null)}],text:r=>r.name+' '+r.username});
+  const box=h('div');pg.append(tabs([['u','Users'],['log','Activity Log']],k=>{box.innerHTML='';if(k==='u')searchList(box,{rows:()=>DB.users,cols:[{l:'Name',k:'name'},{l:'Username',k:'username'},{l:'Role',v:r=>roleName(r.role)},{l:'Status',f:r=>h('span',{class:'badge '+(r.active!==false?'ok':'bad')},r.active!==false?t('Active'):t('Disabled'))},{l:'Access',v:r=>r.role==='admin'?t('Everything'):MODS.filter(([m])=>num(r.perms?.[m])>0).map(([m,l])=>t(l)+'('+num(r.perms[m])+')').join(', '),cls:'mut'},
+    {l:'Actions',f:r=>h('div',{class:'acts'},can('users',3)?btn('✏️',()=>userModal(r,()=>route()),'sm ghost'):null,can('users',3)&&r.id!==ME.id&&r.id!=='u_admin'&&r.username!=='fazlerabbibappy'?btn('🗑',async()=>{if(await deleteBox(t('Delete this user?'))){if(srvLive()){try{await srvUserDelete(r.id);logAct('Deleted user '+r.username)}catch(e){toast(srvMsg(e),'err');return}}else removeRec('users',r.id);route()}},'sm ghost'):null)}],text:r=>r.name+' '+r.username});
     else searchList(box,{rows:()=>DB.log,cols:[{l:'Time',v:r=>new Date(r.t).toLocaleString()},{l:'User',k:'u'},{l:'Activity',k:'a'}],text:r=>r.u+' '+r.a})}),box);
 };
 function userModal(rec,done){
   const d=rec?JSON.parse(JSON.stringify(rec)):{id:uid(),name:'',username:'',role:'user',perms:{dashboard:1,sales:2},active:true};
-  const fN=h('input',{class:'inp',value:d.name}),fU=h('input',{class:'inp',value:d.username,autocomplete:'off'}),fP=h('input',{class:'inp',type:'password',autocomplete:'new-password',placeholder:rec?t('Leave blank to keep current'):''}),fR=select([['user',t('User (custom access)')],['admin',t('Administrator (full access)')]],d.role),fA=h('input',{type:'checkbox'});fA.checked=d.active!==false;
+  const fN=h('input',{class:'inp',value:d.name}),fU=h('input',{class:'inp',value:d.username,autocomplete:'off'}),fP=h('input',{class:'inp',type:'password',autocomplete:'new-password',placeholder:rec?t('Leave blank to keep current'):''}),fR=select(ROLES.map(([k,l])=>[k,t(l)]),d.role||'user'),fA=h('input',{type:'checkbox'});fA.checked=d.active!==false;
   const sels={};const ptb=h('tbody');MODS.forEach(([m,l])=>{sels[m]=select(LEVELS.map(([v,x])=>[String(v),t(x)]),String(num(d.perms[m])));ptb.append(h('tr',null,h('td',null,t(l)),h('td',null,sels[m])))});
   const permBox=h('div',null,h('div',{class:'pa',style:{margin:'10px 0 6px'}},h('b',null,t('Access Permissions')),btn(t('All Full'),()=>Object.values(sels).forEach(s=>s.value='3'),'sm'),btn(t('All View'),()=>Object.values(sels).forEach(s=>s.value='1'),'sm'),btn(t('None'),()=>Object.values(sels).forEach(s=>s.value='0'),'sm')),h('div',{class:'tw',style:{maxHeight:'300px'}},h('table',{class:'tb perm'},ptb)));
-  const sync=()=>permBox.style.display=fR.value==='admin'?'none':'';fR.addEventListener('change',sync);sync();
+  const sync=()=>permBox.style.display=fR.value==='admin'?'none':'';fR.addEventListener('change',()=>{const tp=ROLE_TPL[fR.value];if(tp)MODS.forEach(([m])=>{if(sels[m])sels[m].value=String(tp[m]||0)});sync()});sync();
   const L=(l,e)=>h('label',{class:'fld'},h('span',null,t(l)),e);
   const m=modal(t(rec?'Edit User':'Add User'),h('div',null,h('div',{class:'fgrid'},L('Full Name',fN),L('Username',fU),L('Password',fP),L('Role',fR),h('label',{class:'fld chk'},fA,h('span',null,t('Active')))),permBox),[btn(t('Cancel'),()=>m.close(),'ghost'),btn(t('Save'),()=>{
     const u=fU.value.trim().toLowerCase();if(!fN.value.trim()||!u){toast(t('Name and username are required'),'err');return}if(DB.users.some(x=>x.id!==d.id&&x.username.toLowerCase()===u)){toast(t('Username already exists'),'err');return}if(!rec&&fP.value.length<4){toast(t('Password must be at least 4 characters'),'err');fP.focus();return}
@@ -2580,7 +2650,7 @@ SET.history=box=>{const B=auditBar(false,true);
     text:r=>[r.label,r.by,COLL_L[r.coll]].join(' '),top:B.el,click:r=>showHistEntry(r)});B.set(L.draw)};
 SET.trash=box=>{const B=auditBar(false,true);
   box.append(h('p',{class:'hint'},'🗑 '+t('Deleted entries are not lost — they are kept here with who deleted them and when. You can view or restore them.')));
-  const L=searchList(box,{rows:()=>DB.trash.filter(B.f),cols:[{l:'Deleted At',v:r=>new Date(r.at).toLocaleString()},{l:'By',k:'by'},{l:'Section',v:r=>t(COLL_L[r.coll]||r.coll)},{l:'Entry',k:'label'},
+  const L=searchList(box,{rows:()=>DB.trash.filter(B.f),cols:[{l:'Deleted At',v:r=>new Date(r.at).toLocaleString()},{l:'By',k:'by'},{l:'Section',v:r=>t(COLL_L[r.coll]||r.coll)},{l:'Entry',k:'label'},{l:'Reason',k:'reason'},
     {l:'Actions',f:r=>h('div',{class:'acts'},r.coll!=='bulk'?btn('👁',()=>showRecDetail(r.coll,r.rec,'🗑 '+r.label),'sm ghost',{title:t('View')}):null,can('settings',3)||ME.role==='admin'?btn('♻ '+t('Restore'),async()=>{if(await confirmBox(t('Restore this entry?')+' '+r.label,t('Restore'))){if(restoreTrash(r))L.draw()}},'sm'):null,
       ME.role==='admin'?btn('✖',async()=>{if(await confirmBox(t('Remove permanently from Deleted Data? This cannot be undone.'))){DB.trash=DB.trash.filter(x=>x.id!==r.id);logAct('Permanently removed deleted entry: '+r.label);save();L.draw()}},'sm ghost',{title:t('Remove permanently')}):null)}],
     text:r=>[r.label,r.by,COLL_L[r.coll]].join(' '),top:B.el,click:r=>r.coll!=='bulk'&&showRecDetail(r.coll,r.rec,'🗑 '+r.label)});B.set(L.draw)};
@@ -2596,7 +2666,7 @@ ROUTES.commission=v=>{
       {l:'Actions',f:r=>r.pending>0.004&&can('purchases',2)?btn(t('Settle'),()=>commAdjModal({partyId:r.pid,amount:r.pending},()=>route()),'sm'):''}],text:r=>r.name});
     if(k==='bills')searchList(box,{rows:()=>DB.vouchers.filter(x=>x.kind==='purchase'&&num(x.commission)).sort((a,b)=>ts(b)<ts(a)?-1:1),cols:[{l:'Date',k:'date',t:'date'},{l:'Voucher',k:'no'},{l:'Supplier',v:r=>partyName(r.partyId)},{l:'Qty',v:r=>sum(r.items,i=>i.qty),t:'qty'},{l:'Type',v:r=>t(r.commType==='pct'?'Percent':r.commType==='unit'?'Per unit':'Fixed')},{l:'Rate',k:'commRate',t:'num'},{l:'Commission',k:'commission',t:'money',tot:1},{l:'Settlement',f:r=>h('span',{class:'badge '+(r.commMode==='now'?'ok':'warn')},r.commMode==='now'?t('Adjusted now'):t('Later'))}],text:r=>r.no+' '+partyName(r.partyId),click:r=>previewVoucher(r)});
     if(k==='adj')searchList(box,{rows:()=>[...DB.commAdj].sort((a,b)=>ts(b)<ts(a)?-1:1),cols:[{l:'Date',k:'date',t:'date'},{l:'Supplier',v:r=>partyName(r.partyId)},{l:'How',v:r=>r.mode==='cash'?t('Received in cash / bank')+' — '+accName(r.acc):t('Adjusted with supplier balance')},{l:'Ref',k:'ref'},{l:'Amount',k:'amount',t:'money',tot:1},{l:'Note',k:'note',cls:'mut'},
-      {l:'Actions',f:r=>h('div',{class:'acts'},r.editCount?btn('🕘',()=>showRecHistory('commAdj',r.id),'sm ghost'):null,can('purchases',3)?btn('✏️',()=>commAdjModal(r,()=>route()),'sm ghost'):null,can('purchases',3)?btn('🗑',async()=>{if(await confirmBox(t('Delete this record?'))){removeRec('commAdj',r.id);route()}},'sm ghost'):null)}],text:r=>partyName(r.partyId)+' '+(r.note||'')+' '+(r.ref||'')});
+      {l:'Actions',f:r=>h('div',{class:'acts'},r.editCount?btn('🕘',()=>showRecHistory('commAdj',r.id),'sm ghost'):null,can('purchases',3)?btn('✏️',()=>commAdjModal(r,()=>route()),'sm ghost'):null,can('purchases',3)?btn('🗑',async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('commAdj',r.id);route()}},'sm ghost'):null)}],text:r=>partyName(r.partyId)+' '+(r.note||'')+' '+(r.ref||'')});
   }),box);
 };
 function commAdjModal(rec,done){
@@ -2651,14 +2721,23 @@ function transferModal(type,done,pre){
     if(o.from&&num(o.amount)>(bal()[o.from]||0)+0.001&&!(await confirmBox(t('This is more than the balance of')+' '+accName(o.from)+' ('+tk(bal()[o.from]||0)+'). '+t('Save anyway?'))))return;
     upsert('transfers',{id:uid(),type,...o,amount:num(o.amount),createdAt:new Date().toISOString(),createdBy:ME.username});logAct(title+' '+fmt(o.amount)+(o.from?' from '+accName(o.from):'')+(o.to?' to '+accName(o.to):''));toast(t('Saved successfully'));m.close();done&&done()},'pri',{'data-submit':1})]);
 }
-const KIND_FLOW={opening:'Opening',sale:'Sale',purchase:'Purchase',sret:'Sales Return',pret:'Purchase Return',payment:'Collection / Payment',expense:'Expense / Earning',loan:'Loan',loanpay:'Loan Installment',side:'Side Business',commission:'Commission',transfer:'Shift Funds',deposit:'Deposit',withdraw:'Withdrawal'};
+/* admin-only correction of a fund balance: kept with reason, who, and balance before & after */
+function adjustBalModal(accId,done){if(!isAdmin()){toast(t('Only an administrator can adjust a balance.'),'err');return}
+  const before=r2(accBalances()[accId]||0);const fA=numInp(''),fD=h('input',{type:'date',class:'inp',value:today()}),fR=h('textarea',{class:'inp',rows:2,placeholder:t('e.g. Bank charge not entered, counted vault cash')}),diff=h('b');
+  const upd=()=>{const d=r2(num(fA.value)-before);diff.textContent=(fA.value===''?'—':(d>0?'+':'')+fmt(d));diff.className=d<0?'neg':'pos'};fA.addEventListener('input',upd);upd();
+  const L=(l,e)=>h('label',{class:'fld'},h('span',null,t(l)),e);
+  const m=modal('⚖ '+t('Adjust Balance')+' — '+accName(accId),h('div',null,h('div',{class:'fgrid'},L('Date',fD),L('Balance now (software)',h('div',{class:'inp',style:{background:'transparent'}},tk(before))),L('Actual balance',fA),L('Difference',h('div',{class:'inp',style:{background:'transparent'}},diff)),h('label',{class:'fld span2'},h('span',null,t('Reason')+' *'),fR)),h('p',{class:'hint'},t('Only administrators can do this. The adjustment is saved with the reason, your name, and the balance before and after.'))),
+    [btn(t('Cancel'),()=>m.close(),'ghost'),btn(t('Save'),()=>{if(fA.value===''){toast(t('Enter the actual balance'),'err');fA.focus();return}const d=r2(num(fA.value)-before);if(!d){toast(t('No difference — nothing to adjust'),'err');return}if(fR.value.trim().length<3){toast(t('Write the reason'),'err');fR.focus();return}
+      upsert('transfers',{id:uid(),type:'adjust',date:fD.value||today(),acc:accId,amount:d,before,after:r2(num(fA.value)),reason:fR.value.trim(),note:fR.value.trim(),createdAt:new Date().toISOString(),createdBy:ME.username});
+      logAct('Balance adjustment '+accName(accId)+': '+fmt(before)+' → '+fmt(num(fA.value))+' ('+(d>0?'+':'')+fmt(d)+') — '+t('Reason')+': '+fR.value.trim());toast(t('Saved successfully'));m.close();done&&done()},'pri',{'data-submit':1})]);setTimeout(()=>fA.focus(),60)}
+const KIND_FLOW={adjust:'Balance Adjustment',opening:'Opening',sale:'Sale',purchase:'Purchase',sret:'Sales Return',pret:'Purchase Return',payment:'Collection / Payment',expense:'Expense / Earning',loan:'Loan',loanpay:'Loan Installment',side:'Side Business',commission:'Commission',transfer:'Shift Funds',deposit:'Deposit',withdraw:'Withdrawal'};
 ROUTES.accounts=v=>{
   if(!guard(v,'accounts'))return;const pg=h('div',{class:'page'});v.append(pg);const W=can('accounts',2);
   pg.append(pageHead('🏦 '+t('Fund Accounts'),W?btn('➕ '+t('Deposit'),()=>transferModal('deposit',()=>route()),'pri'):null,W?btn('➖ '+t('Withdraw'),()=>transferModal('withdraw',()=>route())):null,W?btn('🔁 '+t('Shift Funds'),()=>transferModal('transfer',()=>route())):null,btn('📒 '+t('Fund Statement'),()=>openReport('cashbook')),btn('🏛 '+t('DPS & Fixed Deposits'),()=>go('dps')),btn('🤝 '+t('Loans'),()=>go('loans'))));
   const ab=accBalances();const act=DB.accounts.filter(a=>a.active!==false);const tot=g=>sum(act.filter(a=>!g||accGroup(a)===g),a=>ab[a.id]||0);
   pg.append(h('div',{class:'kpis'},h('div',{class:'kpi c1'},h('small',null,t('Total Funds')),h('b',null,tk(tot()))),h('div',{class:'kpi c4'},h('small',null,'🏦 '+t('In Banks')),h('b',null,tk(tot('bank')))),h('div',{class:'kpi c2'},h('small',null,'💵 '+t('Cash in Hand / Vault')),h('b',null,tk(tot('cash')))),h('div',{class:'kpi c3'},h('small',null,'⭐ '+t('Default Fund')),h('b',{style:{fontSize:'15px'}},accName(defAcc())),h('em',null,tk(ab[defAcc()]||0)))));
   const card=a=>h('div',{class:'fund'+(a.id===defAcc()?' def':'')},h('div',{class:'fund-t',onclick:()=>openReport('cashbook',{account:a.id}),title:t('Fund Statement')},h('small',null,(accGroup(a)==='cash'?'💵 ':'🏦 ')+(a.bank||(accGroup(a)==='cash'?t('Cash'):t('Bank')))+(a.id===defAcc()?' • ⭐ '+t('Default'):'')),h('b',null,nm(a)),h('em',null,a.accNo||a.accTitle||''),h('div',{class:'fund-b '+((ab[a.id]||0)<0?'neg':'')},tk(ab[a.id]||0))),
-    W?h('div',{class:'fund-a'},btn('➕',()=>transferModal('deposit',()=>route(),a.id),'sm ghost',{title:t('Deposit')}),btn('➖',()=>transferModal('withdraw',()=>route(),a.id),'sm ghost',{title:t('Withdraw')}),btn('🔁',()=>transferModal('transfer',()=>route(),a.id),'sm ghost',{title:t('Shift Funds')}),a.id!==defAcc()?btn('⭐',()=>{setDefaultAcc(a.id);route()},'sm ghost',{title:t('Set as default fund account')}):null):null);
+    W?h('div',{class:'fund-a'},btn('➕',()=>transferModal('deposit',()=>route(),a.id),'sm ghost',{title:t('Deposit')}),btn('➖',()=>transferModal('withdraw',()=>route(),a.id),'sm ghost',{title:t('Withdraw')}),btn('🔁',()=>transferModal('transfer',()=>route(),a.id),'sm ghost',{title:t('Shift Funds')}),a.id!==defAcc()?btn('⭐',()=>{setDefaultAcc(a.id);route()},'sm ghost',{title:t('Set as default fund account')}):null,isAdmin()?btn('⚖',()=>adjustBalModal(a.id,()=>route()),'sm ghost',{title:t('Adjust Balance')}):null):null);
   const grp=(g,l)=>{const L=act.filter(a=>accGroup(a)===g);return h('div',{class:'card'},h('h3',null,t(l)+' ('+dg(L.length)+') — '+tk(tot(g))),L.length?h('div',{class:'funds'},L.map(card)):h('p',{class:'mut'},t('No accounts yet. Use Add New below.')))};
   pg.append(grp('bank','Bank Accounts'),grp('cash','Cash Accounts'));
   const box=h('div');pg.append(tabs([['acc','All Fund Accounts'],['mv','Fund Movements (all in & out)'],['tr','Deposits / Withdrawals / Shifts']],k=>{box.innerHTML='';
@@ -2666,7 +2745,7 @@ ROUTES.accounts=v=>{
     else if(k==='mv'){const cA=combo({items:()=>[{v:'',l:t('All Accounts')},...accItems()],value:'',allowEmpty:true,onSelect:()=>L.draw()});cA.el.style.width='240px';const dr=dateRange('thisMonth',()=>L.draw());
       const rows=()=>{const a=cA.get(),[f,tt]=dr.get();let bal={};const out=[];for(const x of moneyFlows()){bal[x.acc]=(bal[x.acc]||0)+x.inA-x.outA;if(a&&x.acc!==a)continue;if(x.date<f||x.date>tt)continue;out.push({...x,bal:bal[x.acc]})}return out.reverse()};
       const L=searchList(box,{rows,top:h('div',{class:'pa'},cA.el,dr.el),cols:[{l:'Date',k:'date',t:'date'},{l:'Account',v:r=>accName(r.acc)},{l:'Type',v:r=>t(KIND_FLOW[r.kind]||r.kind)},{l:'Details',k:'desc'},{l:'Ref',k:'ref'},{l:'Fund In',k:'inA',t:'money',tot:1,cls:'pos'},{l:'Fund Out',k:'outA',t:'money',tot:1,cls:'neg'},{l:'Balance',k:'bal',t:'money'}],text:r=>[accName(r.acc),r.desc,r.ref,t(KIND_FLOW[r.kind]||'')].join(' ')})}
-    else searchList(box,{rows:()=>[...DB.transfers].sort((a,b)=>ts(b)<ts(a)?-1:1),cols:[{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>t(r.type==='transfer'?'Shift Funds':r.type==='deposit'?'Deposit':'Withdrawal')},{l:'From',v:r=>accName(r.from)},{l:'To',v:r=>accName(r.to)},{l:'Amount',k:'amount',t:'money',tot:1},{l:'Note',k:'note'},{l:'By',k:'createdBy'},{l:'Actions',f:r=>can('accounts',3)?btn('🗑',async()=>{if(await confirmBox(t('Delete this record?'))){removeRec('transfers',r.id);route()}},'sm ghost'):''}],text:r=>[accName(r.from),accName(r.to),r.note].join(' ')})}),box);
+    else searchList(box,{rows:()=>[...DB.transfers].sort((a,b)=>ts(b)<ts(a)?-1:1),cols:[{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>t(r.type==='transfer'?'Shift Funds':r.type==='deposit'?'Deposit':r.type==='adjust'?'Balance Adjustment':'Withdrawal')},{l:'From',v:r=>accName(r.type==='adjust'?(r.amount<0?r.acc:''):r.from)},{l:'To',v:r=>accName(r.type==='adjust'?(r.amount>0?r.acc:''):r.to)},{l:'Amount',k:'amount',t:'money',tot:1},{l:'Before → After',v:r=>r.type==='adjust'?fmt(r.before)+' → '+fmt(r.after):''},{l:'Note',k:'note'},{l:'By',k:'createdBy'},{l:'Actions',f:r=>can('accounts',3)&&(r.type!=='adjust'||isAdmin())?btn('🗑',async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('transfers',r.id);route()}},'sm ghost'):''}],text:r=>[accName(r.from),accName(r.to),accName(r.acc),r.note].join(' ')})}),box);
 };
 
 /* ===== DPS & FIXED DEPOSITS ===== */
@@ -2697,7 +2776,7 @@ function dpsPayModal(d,done,kind){kind=kind||'pay';dpsHeads();
 function dpsDetail(d){const box=h('div');let mm;const draw=()=>{box.innerHTML='';const s=dpsStatus(d);
   box.append(h('div',{class:'kpis'},h('div',{class:'kpi c1'},h('small',null,t('Opening Balance')),h('b',null,tk(d.opening)),h('em',null,d.openingDate?fd(d.openingDate):'')),h('div',{class:'kpi c2'},h('small',null,t('Paid (this software)')),h('b',null,tk(s.paid))),h('div',{class:'kpi c3'},h('small',null,t('Encashed')),h('b',null,tk(s.encashed))),h('div',{class:'kpi c4'},h('small',null,t('Balance')),h('b',null,tk(s.balance)),h('em',null,d.maturityDate?t('Maturity')+': '+fd(d.maturityDate):''))),
     d.note?h('p',{class:'hint'},d.note):null,
-    tbl([{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>num(r.amount)>0?t('Installment'):t('Encashment')},{l:'Amount',v:r=>Math.abs(num(r.amount)),t:'money'},{l:'Fund',v:r=>accName(r.acc)},{l:'Note',k:'note'},{l:'Actions',f:r=>can('accounts',3)?btn('🗑',async()=>{if(await confirmBox(t('Delete this record?'))){removeRec('expenses',r.id);draw()}},'sm ghost'):''}],[...s.entries].sort((a,b)=>a.date<b.date?-1:1)))};draw();
+    tbl([{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>num(r.amount)>0?t('Installment'):t('Encashment')},{l:'Amount',v:r=>Math.abs(num(r.amount)),t:'money'},{l:'Fund',v:r=>accName(r.acc)},{l:'Note',k:'note'},{l:'Actions',f:r=>can('accounts',3)?btn('🗑',async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('expenses',r.id);draw()}},'sm ghost'):''}],[...s.entries].sort((a,b)=>a.date<b.date?-1:1)))};draw();
   mm=modal(dpsName(d),box,[d.status!=='closed'&&can('accounts',2)?btn('💵 '+t('Pay Installment'),()=>dpsPayModal(d,draw),'pri'):null,can('accounts',2)?btn('🏧 '+t('Encash / Withdraw'),()=>dpsPayModal(d,()=>{d=byId('dps',d.id)||d;draw()},'enc')):null].filter(Boolean),{wide:true})}
 ROUTES.dps=v=>{
   if(!guard(v,'accounts'))return;dpsHeads();const pg=h('div',{class:'page'});v.append(pg);
@@ -2806,7 +2885,7 @@ function exportTableXlsx(title,cols,rows,meta){const head=[[DB.settings.bizName]
   const blob=makeXlsx([{name:title,rows:body},{name:'Info',rows:[['Business',DB.settings.bizName],['Report',title],['Period / Filter',meta||''],['Exported by',ME?ME.name:''],['Exported at',new Date().toLocaleString()],['Software','FRB']]}]);
   const fn=String(title).replace(/[^\wঀ-৿-]+/g,'_').slice(0,40)+'_'+fileStamp()+'.xlsx';try{downloadBlob(blob,fn);logAct('Exported to Excel: '+title)}catch(e){toast(t('Download is not available here'),'err')}return fn}
 function openGoogleSheets(){try{window.open('https://sheets.new','_blank')}catch(e){}toast(t('Excel file downloaded. In Google Sheets choose File → Import → Upload and select that file.'))}
-function excelButtons(getTitle,getCols,getRows,getMeta){return[btn('⬇ '+t('Excel'),()=>exportTableXlsx(getTitle(),getCols(),getRows(),getMeta&&getMeta()),'',{title:t('Download as Excel (.xlsx)')}),btn('🟩 '+t('Google Sheets'),()=>{exportTableXlsx(getTitle(),getCols(),getRows(),getMeta&&getMeta());openGoogleSheets()},'',{title:t('Open in Google Sheets')})]}
+function excelButtons(getTitle,getCols,getRows,getMeta){return[btn('🖨 '+t('Print A4'),()=>printTable(getTitle(),getCols(),getRows(),getMeta&&getMeta()),'',{title:t('Print this list on A4 paper')}),btn('⬇ '+t('Excel'),()=>exportTableXlsx(getTitle(),getCols(),getRows(),getMeta&&getMeta()),'',{title:t('Download as Excel (.xlsx)')}),btn('🟩 '+t('Google Sheets'),()=>{exportTableXlsx(getTitle(),getCols(),getRows(),getMeta&&getMeta());openGoogleSheets()},'',{title:t('Open in Google Sheets')})]}
 
 /* ===== FULL EXCEL BACKUP ===== */
 function excelBackupSheets(){
@@ -2994,6 +3073,29 @@ async function srvChangePw(o,n){await rpc('app_change_pw',{p_token:SRV.token,p_o
 /* hook every local save */
 {const _s=save;save=function(){_s();srvDirty()}}
 
+
+/* ===== SERVER BACKUPS: list, make now, preview, restore (admin) ===== */
+const srvBackups=()=>rpc('app_backups',{p_token:SRV.token});
+const srvBackupNow=note=>rpc('app_backup',{p_token:SRV.token,p_note:note||'Manual backup'},90000);
+const srvBackupPreview=id=>rpc('app_backup_preview',{p_token:SRV.token,p_run:id});
+async function srvRestore(id){await rpc('app_restore',{p_token:SRV.token,p_run:id},120000);
+  APPLYING=true;try{for(const c of SYNC_COLLS)DB[c]=[];DB.salary={}}finally{APPLYING=false}
+  SRV.hashes={};SRV.lastSeq=0;srvSave();rawStore();await srvPull();renderApp()}
+function serverBackupCard(){
+  const box=h('div');const card=h('div',{class:'card'},h('h3',null,'🗄 '+t('Server Backups')),h('p',{class:'hint'},t('The server makes a full copy of all data every night (about 2 am) and keeps the last 60 copies. An administrator can restore any copy. A safety copy of the current data is always taken first.')),box);
+  if(!srvLive()){box.append(h('p',{class:'mut'},t('Sign in with internet to see server backups.')));return card}
+  const draw=async()=>{box.innerHTML='';box.append(h('p',{class:'mut'},'⟳ '+t('Loading…')));let L=[];try{L=await srvBackups()}catch(e){box.innerHTML='';box.append(h('p',{class:'neg'},srvMsg(e)));return}box.innerHTML='';
+    box.append(h('div',{class:'pa',style:{marginBottom:'8px'}},btn('➕ '+t('Make a backup now'),async()=>{const n='Manual backup by '+ME.username;try{await srvPush();await srvBackupNow(n||'Manual backup');logAct('Server backup made: '+(n||'Manual backup'));toast(t('Server backup made'));draw()}catch(e){toast(srvMsg(e),'err')}},'pri'),btn('📗 '+t('Download Excel copy'),()=>{try{const fn=downloadExcelBackup();toast(t('Saved')+': '+fn)}catch(e){toast(t('Download is not available here'),'err')}})));
+    box.append(tbl([{l:'Time',v:r=>new Date(r.at).toLocaleString()},{l:'By',v:r=>r.by==='system'?t('Automatic (nightly)'):r.by},{l:'Records',k:'docs',t:'num'},{l:'Note',v:r=>t(r.note||'')},
+      {l:'Actions',f:r=>h('div',{class:'acts'},btn('👁 '+t('Preview'),()=>backupPreview(r),'sm'),isAdmin()?btn('♻ '+t('Restore'),()=>backupRestore(r,draw),'sm danger'):null)}],L.slice(0,60),{empty:t('No server backups yet')}))};
+  draw();return card}
+async function backupPreview(r){let p;try{p=await srvBackupPreview(r.id)}catch(e){toast(srvMsg(e),'err');return}
+  const keys=[...new Set([...Object.keys(p.backup||{}),...Object.keys(p.now||{})])].filter(k=>!['log','history','trash'].includes(k)).sort();
+  modal('👁 '+t('Backup')+' — '+new Date(r.at).toLocaleString(),h('div',null,h('p',{class:'hint'},t('What this backup holds, compared with the data now.')),tbl([{l:'Section',v:k=>t(COLL_L[k]||({meta:'Settings',salary:'Salary Sheets'})[k]||k)},{l:'In backup',v:k=>num((p.backup||{})[k]),t:'num'},{l:'Now',v:k=>num((p.now||{})[k]),t:'num'},{l:'Difference',v:k=>num((p.backup||{})[k])-num((p.now||{})[k]),t:'num'}],keys)),[],{wide:true})}
+function backupRestore(r,done){if(!isAdmin())return;const rs=h('textarea',{class:'inp',rows:2,placeholder:t('Why are you restoring?')}),cf=h('input',{class:'inp',autocomplete:'off',placeholder:'restore'});
+  const m=modal('♻ '+t('Restore Server Backup'),h('div',null,h('p',null,t('All data on every computer and phone will go back to this backup')+': '+new Date(r.at).toLocaleString()+' ('+dg(r.docs)+' '+t('records')+').'),h('p',{class:'hint'},t('A safety copy of the current data is taken first, so this can be undone by restoring that copy.')),h('label',{class:'fld'},h('span',null,t('Reason')+' *'),rs),h('label',{class:'fld'},h('span',null,t('Type the word restore to confirm')+' *'),cf)),
+    [btn(t('Cancel'),()=>m.close(),'ghost'),btn('♻ '+t('Restore'),async()=>{if(rs.value.trim().length<3){toast(t('Write the reason'),'err');rs.focus();return}if(cf.value.trim().toLowerCase()!=='restore'){toast(t('Type the word restore to confirm'),'err');cf.focus();return}
+      m.close();toast('⟳ '+t('Restoring…'));try{await srvPush();await srvRestore(r.id);logAct('Restored server backup of '+new Date(r.at).toLocaleString()+' — '+t('Reason')+': '+rs.value.trim(),'restore');toast(t('Backup restored'));done&&done()}catch(e){toast(srvMsg(e),'err')}},'danger',{'data-submit':1})])}
 /* ===== REPORTS ===== */
 let PENDING=null;
 function openReport(k,f){PENDING=f||{};go('reports/'+k)}
@@ -3029,6 +3131,12 @@ const REPORTS=[
  {k:'suppBal',g:'Parties',l:'Supplier Balances (Payable List)',f:['asof','area','nonzero'],run:F=>balRows('supplier',F)},
  {k:'collections',g:'Parties',l:'Collection Report (Money Received)',f:['range','customer','account'],run:F=>payRows('receive',F)},
  {k:'supPayments',g:'Parties',l:'Supplier Payment Report',f:['range','supplier','account'],run:F=>payRows('pay',F)},
+ {k:'partyMonthly',g:'Parties',l:'Party Monthly Stats (Bills & Payments)',f:['month','ptype','area'],run:F=>{const m=F.month||today().slice(0,7);const[y,mo]=m.split('-').map(Number);const first=m+'-01',last=iso(new Date(y,mo,0));const inM=d=>d>=first&&d<=last;
+   const rows=DB.parties.filter(p=>p.id!=='p_walk'&&(!F.ptype||p.type===F.ptype||p.type==='both')&&(!F.area||matchQ(F.area,[p.address,p.area].join(' ')))).map(p=>{const sup=F.ptype?F.ptype==='supplier':p.type==='supplier';const bk=sup?'purchase':'sale',rk=sup?'pret':'sret',pk=sup?'pay':'receive';
+     const V=DB.vouchers.filter(v=>v.partyId===p.id&&inM(v.date));const B=V.filter(v=>v.kind===bk),Rt=V.filter(v=>v.kind===rk);const P=DB.payments.filter(y=>y.partyId===p.id&&y.type===pk&&inM(y.date));
+     return{name:nm(p),type:sup?t('Supplier'):t('Customer'),phone:p.phone||'',bills:B.length,value:sum(B,v=>v.total),ret:sum(Rt,v=>v.total),paid:r2(sum(B,v=>v.paid)+sum(P,y=>num(y.amount))),bal:partyBalance(p.id,last)}}).filter(r=>r.bills||r.value||r.ret||r.paid).sort((a,b)=>b.value-a.value||b.paid-a.paid);
+   return{cols:[{l:'Party',k:'name'},{l:'Type',k:'type'},{l:'Mobile',k:'phone'},{l:'Bills',k:'bills',t:'num',tot:1},{l:'Order Value',k:'value',t:'money',tot:1},{l:'Returns',k:'ret',t:'money',tot:1},{l:'Amount Paid',k:'paid',t:'money',tot:1},{l:'Balance at Month End',k:'bal',t:'bal'}],rows,sub:t('Parties')+': '+dg(rows.length)+' • '+t('Order Value')+': '+tk(sum(rows,r=>r.value))+' • '+t('Amount Paid')+': '+tk(sum(rows,r=>r.paid))+' • '+t('Returns')+': '+tk(sum(rows,r=>r.ret))}}},
+ {k:'contactSheet',g:'Parties',l:'Party Contact Sheet (no balances)',f:['ptype','area'],run:F=>({cols:[{l:'Code',k:'code'},{l:'Name',k:'name'},{l:'Name (Bangla)',k:'nameBn'},{l:'Type',v:r=>r.type==='supplier'?t('Supplier'):r.type==='both'?t('Both'):t('Customer')},{l:'Mobile',k:'phone'},{l:'Other Phone',k:'phone2'},{l:'Address',k:'address'},{l:'Area / Zone',k:'area'}],nototal:true,rows:DB.parties.filter(p=>p.id!=='p_walk'&&(!F.ptype||p.type===F.ptype||p.type==='both')&&(!F.area||matchQ(F.area,[p.address,p.area].join(' ')))).sort((a,b)=>a.name.localeCompare(b.name))})},
  {k:'partySummary',g:'Parties',l:'Party Period Summary (Opening, Bills, Paid, Closing)',f:['range','ptype'],run:F=>{const rows=DB.parties.filter(p=>!F.ptype||p.type===F.ptype||p.type==='both').map(p=>{let o=0,dr=0,cr=0;for(const e of partyEntries(p.id)){if(e.date<F.range[0])o+=e.dr-e.cr;else if(e.date<=F.range[1]){dr+=e.dr;cr+=e.cr}}return{n:nm(p),ph:p.phone,o,dr,cr,c:o+dr-cr}}).filter(r=>r.o||r.dr||r.cr);return{cols:[{l:'Party',k:'n'},{l:'Mobile',k:'ph'},{l:'Opening',k:'o',t:'bal'},{l:'Debit',k:'dr',t:'money',tot:1},{l:'Credit',k:'cr',t:'money',tot:1},{l:'Closing',k:'c',t:'bal'}],rows}}},
  /* INVENTORY */
  {k:'stock',g:'Inventory',l:'Stock Summary (Opening, In, Out, Closing)',f:['range','category','outlet'],run:F=>{const M=stockMoves();const cm=costMap(F.range[1]);const rows=DB.products.filter(p=>!F.category||p.catId===F.category).map(p=>{let o=0,i=0,out=0,pi=0,si=0;for(const x of M){if(x.pid!==p.id||(F.outlet&&x.outlet!==F.outlet))continue;if(x.date<F.range[0]){o+=x.inQ-x.outQ}else if(x.date<=F.range[1]){i+=x.inQ;out+=x.outQ}}const c=o+i-out;return{p:nm(p),cat:nm(catOf(p)),u:unitName(p.unit),o,i,out,c,val:c*(cm[p.id]||0)}}).filter(r=>r.o||r.i||r.out);
@@ -3120,12 +3228,21 @@ ROUTES.reports=(v,key)=>{
 };
 function xlsxReport({R,F,res}){exportTableXlsx(t(R.l),res.cols,res.nototal?res.rows.map(x=>({...x})):res.rows,(F.rangeLabel||(F.asof?t('As of')+' '+fd(F.asof):F.month||''))+(res.sub?' • '+res.sub:''))}
 function plain(c,r){if(c.k==='l'&&r.l!=null)return r.l;const v=cellVal(c,r);return v}
+function a4Head(title,per,sub){const S=DB.settings;const bn=isBn();const pr=bn?S.proprietorBn||S.proprietor:S.proprietor;
+  return`<div class="rp-h"><h1>${esc(bn?S.bizNameBn||S.bizName:S.bizName)}</h1>${pr?`<div class="rp-g">${esc(t('Proprietor'))}: ${esc(pr)}</div>`:''}<div>${esc(bn?S.addressBn||S.address:S.address)} ${S.phone?'• '+esc(S.phone):''}</div><h2>${esc(title)}</h2>${per?`<div>${esc(per)}</div>`:''}${sub?`<div>${esc(sub)}</div>`:''}</div>`}
+/* print any on-screen list as an A4 sheet */
+function printTable(title,cols,rows,meta){const S=DB.settings;cols=cols.filter(c=>!c.f);
+  const head=cols.map(c=>`<th class="${isNumCol(c)?'r':''}">${esc(t(c.l))}</th>`).join('');
+  const body=rows.map(r=>'<tr>'+cols.map(c=>{const v=plain(c,r);const s=v==null?'':isNumCol(c)||c.t==='date'?fmtT(c,v):v;return`<td class="${isNumCol(c)?'r':''}">${esc(s)}</td>`}).join('')+'</tr>').join('');
+  const foot=cols.some(c=>c.tot)?'<tfoot><tr>'+cols.map((c,i)=>`<td class="${isNumCol(c)?'r':''}">${c.tot?esc(fmtT(c,sum(rows,r=>cellVal(c,r)))):i===0?esc(t('Total')+' ('+rows.length+')'):''}</td>`).join('')+'</tr></tfoot>':'';
+  logAct('Printed '+title);
+  doPrint(`<div class="rp">${a4Head(title,meta||'',t('Printed on')+' '+new Date().toLocaleDateString())}<table><thead><tr>${head}</tr></thead><tbody>${body||`<tr><td colspan="${cols.length}">${esc(t('No records found'))}</td></tr>`}</tbody>${foot}</table><div class="rp-f"><span>${esc(t('Printed by'))}: ${esc(ME.name)} • ${esc(new Date().toLocaleString())}</span><span>Software by ${esc(S.developer)}</span></div></div>`,cols.length>8?'A4L':'A4')}
 function printReport({R,F,res}){const S=DB.settings;const cols=res.cols;
   const head=cols.map(c=>`<th class="${isNumCol(c)?'r':''}">${esc(t(c.l))}</th>`).join('');
   const body=res.rows.map(r=>'<tr>'+cols.map(c=>{const v=plain(c,r);const s=v==null?'':isNumCol(c)||c.t==='date'?fmtT(c,v):v;return`<td class="${isNumCol(c)?'r':''}" ${r.b?'style="font-weight:700"':''}>${esc(s)}</td>`}).join('')+'</tr>').join('');
   const foot=!res.nototal&&cols.some(c=>c.tot)?'<tfoot><tr>'+cols.map((c,i)=>`<td class="${isNumCol(c)?'r':''}">${c.tot?esc(fmtT(c,sum(res.rows,r=>cellVal(c,r)))):i===0?esc(t('Total')):''}</td>`).join('')+'</tr></tfoot>':'';
   const per=F.rangeLabel||(F.asof?t('As of')+' '+fd(F.asof):F.month||'');
-  doPrint(`<div class="rp"><div class="rp-h"><h1>${esc(isBn()?S.bizNameBn||S.bizName:S.bizName)}</h1><div>${esc(isBn()?S.addressBn||S.address:S.address)} ${S.phone?'• '+esc(S.phone):''}</div><h2>${esc(t(R.l))}</h2><div>${esc(per)}</div>${res.sub?`<div>${esc(res.sub)}</div>`:''}</div><table><thead><tr>${head}</tr></thead><tbody>${body||`<tr><td colspan="${cols.length}">${esc(t('No records found'))}</td></tr>`}</tbody>${foot}</table>${res.note?`<p style="font-size:10.5px">${esc(res.note)}</p>`:''}<div class="rp-f"><span>${esc(t('Printed by'))}: ${esc(ME.name)} • ${esc(new Date().toLocaleString())}</span><span>Software by ${esc(S.developer)}</span></div></div>`,cols.length>8?'A4L':'A4')}
+  doPrint(`<div class="rp">${a4Head(t(R.l),per,res.sub)}<table><thead><tr>${head}</tr></thead><tbody>${body||`<tr><td colspan="${cols.length}">${esc(t('No records found'))}</td></tr>`}</tbody>${foot}</table>${res.note?`<p style="font-size:10.5px">${esc(res.note)}</p>`:''}<div class="rp-f"><span>${esc(t('Printed by'))}: ${esc(ME.name)} • ${esc(new Date().toLocaleString())}</span><span>Software by ${esc(S.developer)}</span></div></div>`,cols.length>8?'A4L':'A4')}
 function csvReport({R,res}){const cols=res.cols;const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const lines=[cols.map(c=>q(t(c.l))).join(',')];res.rows.forEach(r=>lines.push(cols.map(c=>{const v=plain(c,r);return q(isNumCol(c)?r2(num(v)):c.t==='date'?v:v)}).join(',')));
   if(!res.nototal&&cols.some(c=>c.tot))lines.push(cols.map((c,i)=>c.tot?q(r2(sum(res.rows,r=>cellVal(c,r)))):i===0?q(t('Total')):'').join(','));
   try{const a=h('a',{href:URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'})),download:R.k+'-'+today()+'.csv'});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}catch(e){toast(t('Download is not available here'),'err')}}

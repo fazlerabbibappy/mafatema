@@ -122,3 +122,26 @@ async function srvChangePw(o,n){await rpc('app_change_pw',{p_token:SRV.token,p_o
 /* hook every local save */
 {const _s=save;save=function(){_s();srvDirty()}}
 
+
+/* ===== SERVER BACKUPS: list, make now, preview, restore (admin) ===== */
+const srvBackups=()=>rpc('app_backups',{p_token:SRV.token});
+const srvBackupNow=note=>rpc('app_backup',{p_token:SRV.token,p_note:note||'Manual backup'},90000);
+const srvBackupPreview=id=>rpc('app_backup_preview',{p_token:SRV.token,p_run:id});
+async function srvRestore(id){await rpc('app_restore',{p_token:SRV.token,p_run:id},120000);
+  APPLYING=true;try{for(const c of SYNC_COLLS)DB[c]=[];DB.salary={}}finally{APPLYING=false}
+  SRV.hashes={};SRV.lastSeq=0;srvSave();rawStore();await srvPull();renderApp()}
+function serverBackupCard(){
+  const box=h('div');const card=h('div',{class:'card'},h('h3',null,'🗄 '+t('Server Backups')),h('p',{class:'hint'},t('The server makes a full copy of all data every night (about 2 am) and keeps the last 60 copies. An administrator can restore any copy. A safety copy of the current data is always taken first.')),box);
+  if(!srvLive()){box.append(h('p',{class:'mut'},t('Sign in with internet to see server backups.')));return card}
+  const draw=async()=>{box.innerHTML='';box.append(h('p',{class:'mut'},'⟳ '+t('Loading…')));let L=[];try{L=await srvBackups()}catch(e){box.innerHTML='';box.append(h('p',{class:'neg'},srvMsg(e)));return}box.innerHTML='';
+    box.append(h('div',{class:'pa',style:{marginBottom:'8px'}},btn('➕ '+t('Make a backup now'),async()=>{const n='Manual backup by '+ME.username;try{await srvPush();await srvBackupNow(n||'Manual backup');logAct('Server backup made: '+(n||'Manual backup'));toast(t('Server backup made'));draw()}catch(e){toast(srvMsg(e),'err')}},'pri'),btn('📗 '+t('Download Excel copy'),()=>{try{const fn=downloadExcelBackup();toast(t('Saved')+': '+fn)}catch(e){toast(t('Download is not available here'),'err')}})));
+    box.append(tbl([{l:'Time',v:r=>new Date(r.at).toLocaleString()},{l:'By',v:r=>r.by==='system'?t('Automatic (nightly)'):r.by},{l:'Records',k:'docs',t:'num'},{l:'Note',v:r=>t(r.note||'')},
+      {l:'Actions',f:r=>h('div',{class:'acts'},btn('👁 '+t('Preview'),()=>backupPreview(r),'sm'),isAdmin()?btn('♻ '+t('Restore'),()=>backupRestore(r,draw),'sm danger'):null)}],L.slice(0,60),{empty:t('No server backups yet')}))};
+  draw();return card}
+async function backupPreview(r){let p;try{p=await srvBackupPreview(r.id)}catch(e){toast(srvMsg(e),'err');return}
+  const keys=[...new Set([...Object.keys(p.backup||{}),...Object.keys(p.now||{})])].filter(k=>!['log','history','trash'].includes(k)).sort();
+  modal('👁 '+t('Backup')+' — '+new Date(r.at).toLocaleString(),h('div',null,h('p',{class:'hint'},t('What this backup holds, compared with the data now.')),tbl([{l:'Section',v:k=>t(COLL_L[k]||({meta:'Settings',salary:'Salary Sheets'})[k]||k)},{l:'In backup',v:k=>num((p.backup||{})[k]),t:'num'},{l:'Now',v:k=>num((p.now||{})[k]),t:'num'},{l:'Difference',v:k=>num((p.backup||{})[k])-num((p.now||{})[k]),t:'num'}],keys)),[],{wide:true})}
+function backupRestore(r,done){if(!isAdmin())return;const rs=h('textarea',{class:'inp',rows:2,placeholder:t('Why are you restoring?')}),cf=h('input',{class:'inp',autocomplete:'off',placeholder:'restore'});
+  const m=modal('♻ '+t('Restore Server Backup'),h('div',null,h('p',null,t('All data on every computer and phone will go back to this backup')+': '+new Date(r.at).toLocaleString()+' ('+dg(r.docs)+' '+t('records')+').'),h('p',{class:'hint'},t('A safety copy of the current data is taken first, so this can be undone by restoring that copy.')),h('label',{class:'fld'},h('span',null,t('Reason')+' *'),rs),h('label',{class:'fld'},h('span',null,t('Type the word restore to confirm')+' *'),cf)),
+    [btn(t('Cancel'),()=>m.close(),'ghost'),btn('♻ '+t('Restore'),async()=>{if(rs.value.trim().length<3){toast(t('Write the reason'),'err');rs.focus();return}if(cf.value.trim().toLowerCase()!=='restore'){toast(t('Type the word restore to confirm'),'err');cf.focus();return}
+      m.close();toast('⟳ '+t('Restoring…'));try{await srvPush();await srvRestore(r.id);logAct('Restored server backup of '+new Date(r.at).toLocaleString()+' — '+t('Reason')+': '+rs.value.trim(),'restore');toast(t('Backup restored'));done&&done()}catch(e){toast(srvMsg(e),'err')}},'danger',{'data-submit':1})])}
