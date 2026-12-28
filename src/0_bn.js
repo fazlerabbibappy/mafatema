@@ -773,6 +773,31 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+BANKING|ব্যাংকিং
+Bank, DPS / FDR & loan|ব্যাংক, ডিপিএস / এফডিআর ও ঋণ
+Deposit to Bank|ব্যাংকে জমা
+Deposit to DPS / FDR|ডিপিএস / এফডিআর-এ জমা
+Withdraw from Bank|ব্যাংক থেকে উত্তোলন
+Encash DPS / FDR|ডিপিএস / এফডিআর নগদায়ন
+Pay Loan|ঋণ পরিশোধ
+Cash in hand / vault → bank account|হাতে নগদ / ভল্ট → ব্যাংক
+From a fund → DPS, FDR or fixed deposit (recorded as expense)|ফান্ড → ডিপিএস / এফডিআর (খরচ হিসেবে)
+Bank account → cash in hand / vault|ব্যাংক → হাতে নগদ / ভল্ট
+DPS / FDR money back into a fund|ডিপিএস / এফডিআর-এর টাকা ফান্ডে
+Loan installment from a fund|ফান্ড থেকে ঋণের কিস্তি
+From (cash)|থেকে (নগদ)
+To bank account|ব্যাংক অ্যাকাউন্টে
+From bank account|ব্যাংক অ্যাকাউন্ট থেকে
+To (cash)|নগদে
+Pay from fund|যে ফান্ড থেকে
+To DPS / FDR|ডিপিএস / এফডিআর-এ
+DPS / FDR|ডিপিএস / এফডিআর
+Loan|ঋণ
+Principal amount|আসল টাকা
+Profit / interest|মুনাফা / সুদ
+Choose both accounts|দুটি অ্যাকাউন্টই বেছে নিন
+Recent banking|সাম্প্রতিক ব্যাংকিং
+Note (optional)|নোট (ঐচ্ছিক)
 Name|নাম
 Both names|দুই নাম
 Alert below|এর নিচে সতর্কতা

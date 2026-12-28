@@ -89,7 +89,7 @@ function navDef(){return[
   ['dashboard','📊','Dashboard','dashboard'],
   {g:'Sales'},['voucher/sale','🧾','New Sale / Invoice','sales'],['vouchers/sale','📄','Sales List','sales'],['voucher/sret','↩','Sales Return','returns'],
   {g:'Purchase'},['voucher/purchase','📥','New Purchase','purchases'],['vouchers/purchase','📋','Purchase List','purchases'],['commission','💹','Purchase Commission','purchases'],['voucher/pret','↪','Purchase Return','returns'],['vouchers/ret','🔁','Returns List','returns'],
-  {g:'Money'},['payments','💳','Collection & Payment','payments'],['accounts','🏦','Fund Accounts','accounts'],['dps','🏛','DPS & Fixed Deposits','accounts'],['expenses','💸','Expenses','expenses'],['loans','🤝','Loans','loans'],
+  {g:'Money'},['payments','💳','Collection & Payment','payments'],['banking','🏦','BANKING','accounts'],['accounts','🏧','Fund Accounts','accounts'],['dps','🏛','DPS & Fixed Deposits','accounts'],['expenses','💸','Expenses','expenses'],['loans','🤝','Loans','loans'],
   {g:'Inventory'},['products','🧱','Products','products'],['stock','📦','Stock Status','inventory'],['opening-stock','🗃','Opening Stock','inventory'],['adjust','⚖','Stock Adjustment','inventory'],
   {g:'Parties'},['parties/customer','👥','Customers','parties'],['parties/supplier','🚚','Suppliers','parties'],['opening-bal','📒','Opening Balances','parties'],
   {g:'Staff'},['staff','🧑‍💼','Staff List','salary'],['salary','🗓','Salary Sheet','salary'],
