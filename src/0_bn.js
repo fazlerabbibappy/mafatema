@@ -773,6 +773,73 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Fund Accounts|ফান্ড অ্যাকাউন্ট
+DPS & Fixed Deposits|ডিপিএস ও স্থায়ী আমানত
+Deposit|জমা
+Withdraw|উত্তোলন
+Shift Funds|ফান্ড স্থানান্তর
+Fund Statement|ফান্ড স্টেটমেন্ট
+Total Funds|মোট ফান্ড
+In Banks|ব্যাংকে
+Cash in Hand / Vault|হাতে নগদ / ভল্ট
+Default Fund|ডিফল্ট ফান্ড
+Default fund account|ডিফল্ট ফান্ড অ্যাকাউন্ট
+Set as default fund account|ডিফল্ট ফান্ড হিসেবে সেট করুন
+Default|ডিফল্ট
+Bank Accounts|ব্যাংক অ্যাকাউন্ট
+Cash Accounts|নগদ অ্যাকাউন্ট
+All Fund Accounts|সব ফান্ড অ্যাকাউন্ট
+Fund Movements (all in & out)|ফান্ড লেনদেন (সব জমা ও খরচ)
+Deposits / Withdrawals / Shifts|জমা / উত্তোলন / স্থানান্তর
+Fund In|ফান্ডে জমা
+Fund Out|ফান্ড থেকে খরচ
+Fund Account|ফান্ড অ্যাকাউন্ট
+Account Type|অ্যাকাউন্টের ধরন
+Bank Account|ব্যাংক অ্যাকাউন্ট
+Cash Account (Cash in Hand / Vault)|নগদ অ্যাকাউন্ট (হাতে নগদ / ভল্ট)
+Bank Name|ব্যাংকের নাম
+Account Title / Holder|অ্যাকাউন্টের নাম / মালিক
+Branch / Address|শাখা / ঠিকানা
+Closed / Not in use|বন্ধ / ব্যবহার হয় না
+From Fund|যে ফান্ড থেকে
+To Fund|যে ফান্ডে
+Withdraw from|যেখান থেকে উত্তোলন
+Deposit into|যেখানে জমা
+Note / Purpose|নোট / উদ্দেশ্য
+Shift Funds (Transfer)|ফান্ড স্থানান্তর
+Deposit to Fund|ফান্ডে জমা
+Withdraw from Fund|ফান্ড থেকে উত্তোলন
+All Accounts|সব অ্যাকাউন্ট
+DPS / Monthly Savings|ডিপিএস / মাসিক সঞ্চয়
+Fixed Deposits|স্থায়ী আমানত
+Investments / Shares|বিনিয়োগ / শেয়ার
+Monthly Installments|মাসিক কিস্তি
+Due this month|এ মাসে বাকি
+Installment Payments|কিস্তি পরিশোধ
+Pay Installment|কিস্তি দিন
+Encash / Withdraw|নগদায়ন / উত্তোলন
+Paid (this software)|পরিশোধ (এই সফটওয়্যারে)
+Encashed|নগদায়ন
+Installment|কিস্তি
+Encashment|নগদায়ন
+Bank / Institution|ব্যাংক / প্রতিষ্ঠান
+Scheme / Account Name|স্কিম / অ্যাকাউন্টের নাম
+Scheme / Account|স্কিম / অ্যাকাউন্ট
+Monthly Installment|মাসিক কিস্তি
+Maturity Date|মেয়াদপূর্তির তারিখ
+Maturity|মেয়াদপূর্তি
+Amount at Maturity|মেয়াদ শেষে টাকা
+Balance deposited so far|এ পর্যন্ত জমা
+Balance as on|তারিখ অনুযায়ী ব্যালেন্স
+Running|চলমান
+Matured|মেয়াদপূর্ণ
+Closed / Encashed|বন্ধ / নগদায়ন
+Installment Amount|কিস্তির টাকা
+Amount Received|প্রাপ্ত টাকা
+Paid from Fund|যে ফান্ড থেকে পরিশোধ
+Received into Fund|যে ফান্ডে জমা
+Close this deposit|এই আমানত বন্ধ করুন
+Keep it running (partial withdrawal)|চালু রাখুন (আংশিক উত্তোলন)
 Admin|অ্যাডমিন
 No internet. This user can sign in offline only after signing in once on this computer with internet.|ইন্টারনেট নেই। ইন্টারনেট থাকা অবস্থায় এই কম্পিউটারে একবার সাইন ইন করার পরই অফলাইনে সাইন ইন করা যাবে।
 No internet — working offline. Data will sync when internet returns.|ইন্টারনেট নেই — অফলাইনে চলছে। ইন্টারনেট ফিরলে তথ্য সিঙ্ক হবে।

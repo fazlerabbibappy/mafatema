@@ -53,12 +53,12 @@ function shortN(n){n=Math.round(n);if(n>=1e7)return dg((n/1e7).toFixed(1))+(isBn
 /* ===== VOUCHER (Sale / Purchase / Returns) ===== */
 function prodItems(){const sm=stockMap();return DB.products.filter(p=>p.active!==false).map(p=>({v:p.id,l:nm(p),s:prodSub(p)+' • '+t('Stock')+': '+fq(sm[p.id]||0)+' '+unitName(p.unit),k:(p.code||'')+' '+p.name+' '+(p.nameBn||'')}))}
 function partyItemsFor(type){return()=>DB.parties.filter(p=>!type||p.type===type||p.type==='both').map(p=>({v:p.id,l:nm(p)+(p.phone?' — '+p.phone:''),s:[p.address,t('Bal')+': '+balTxt(partyBalance(p.id),true)].filter(Boolean).join(' • '),k:p.name+' '+(p.nameBn||'')}))}
-const accItems=()=>DB.accounts.map(a=>({v:a.id,l:nm(a),s:a.type==='bank'?t('Bank'):t('Cash')}));
+const accItems=()=>DB.accounts.filter(a=>a.active!==false).map(a=>({v:a.id,l:nm(a)+(a.id===DB.settings.defaultAcc?' ⭐':''),s:(a.type==='cash'?t('Cash'):t('Bank'))+(a.accNo?' • '+a.accNo:''),k:[a.bank,a.accNo,a.accTitle].join(' ')}));
 function quickParty(type,done){editModal(partyCfg(type),null,done)}
 ROUTES.voucher=(v,kind,mode,id)=>{
   const K=KIND[kind];if(!K)return;if(!guard(v,K.mod,mode==='edit'?3:2))return;
   const old=mode==='edit'?DB.vouchers.find(x=>x.id===id):null;
-  const d=old?JSON.parse(JSON.stringify(old)):{id:uid(),kind,no:nextNo(kind),date:today(),partyId:kind==='sale'?'p_walk':'',outletId:DB.outlets[0]?.id||'o_main',items:[],discount:0,carrying:0,labour:0,paid:0,acc:'a_cash',note:''};
+  const d=old?JSON.parse(JSON.stringify(old)):{id:uid(),kind,no:nextNo(kind),date:today(),partyId:kind==='sale'?'p_walk':'',outletId:DB.outlets[0]?.id||'o_main',items:[],discount:0,carrying:0,labour:0,paid:0,acc:defAcc(),note:''};
   const pg=h('div',{class:'page'});v.append(pg);
   pg.append(pageHead(t(old?'Edit':'New')+' '+t(K.l)+(old?' — '+old.no:''),old?btn('🕘 '+t('Edit History'),()=>showRecHistory('vouchers',old.id)):null,kind==='sale'?btn('👁 '+t('Sample Invoice'),()=>showSampleInvoice()):null,btn('📄 '+t('List'),()=>go('vouchers/'+K.list))));
   const fDate=h('input',{type:'date',class:'inp',value:d.date}),fNo=h('input',{class:'inp',value:d.no});
@@ -87,7 +87,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
     h('label',{class:'b',style:{color:'var(--pri)'}},'💹 '+t('Company Commission')),h('div'),h('label',null,t('Commission type')),fCT,h('label',null,t('Rate / %  / Amount')),fCR,h('label',null,t('Commission amount')),tComm,h('label',null,t('Settlement')),fCM);
   const commCalc=sub=>{if(!isP)return 0;const r=num(fCR.value);const q=sum(rows,x=>num(x.qtyEl?.value));return r2(fCT.value==='pct'?sub*r/100:fCT.value==='unit'?q*r:r)};
   [fCT,fCM].forEach(x=>x.addEventListener('change',()=>calc()));fCR.addEventListener('input',()=>calc());
-  const cAcc=combo({items:accItems,value:d.acc||'a_cash',allowEmpty:false});
+  const cAcc=combo({items:accItems,value:d.acc||defAcc(),allowEmpty:false});
   const tSub=h('div',{class:'val'}),tTot=h('div',{class:'big b'}),tPrev=h('div',{class:'val'}),tDue=h('div',{class:'val'}),tNet=h('div',{class:'val'});
   function renum(){rows.forEach((r,i)=>r.sn.textContent=dg(i+1))}
   function addRow(it={},focus){
@@ -230,7 +230,7 @@ ROUTES.payments=v=>{
     text:r=>[r.no,partyName(r.partyId),r.note,r.refNo,accName(r.acc),r.method].join(' '),top:h('div',{class:'pa'},dr.el,ty)});
 };
 function payForm(rec,type,done){
-  const d=rec?{...rec}:{id:uid(),type,date:today(),no:nextNo('pay'),partyId:'',amount:'',discount:'',acc:'a_cash',method:'Cash',refNo:'',note:''};
+  const d=rec?{...rec}:{id:uid(),type,date:today(),no:nextNo('pay'),partyId:'',amount:'',discount:'',acc:defAcc(),method:'Cash',refNo:'',note:''};
   const fType=select([['receive',t('Receive (from customer)')],['pay',t('Pay (to supplier)')]],d.type);
   const info=h('div',{class:'pinfo'});
   const cP=combo({items:partyItemsFor(''),value:d.partyId,allowEmpty:false,onSelect:()=>sh()});

@@ -317,6 +317,11 @@ body{font-family:"Inter","MFE Bangla","Hind Siliguri","Segoe UI","Nirmala UI","V
 .pos80 .inv{font-size:11px}.pos80 .inv-meta,.pos80 .inv-sum{flex-direction:column}.pos80 .inv-h img{display:none}
 .uwrap{position:relative}.ulist{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:50;max-height:240px;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .uopt{padding:9px 12px;cursor:pointer;display:flex;gap:6px;align-items:center;font-size:14px}.uopt span{opacity:.7}.uopt small{margin-left:auto;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--pri);color:#fff}.uopt:hover,.uopt.on{background:var(--hover,rgba(127,127,127,.15))}
+.funds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.fund{border:1px solid var(--bd);border-radius:12px;padding:12px;background:var(--card);display:flex;flex-direction:column;gap:6px;transition:box-shadow .15s}
+.fund:hover{box-shadow:0 6px 18px rgba(0,0,0,.12)}.fund.def{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri) inset}
+.fund-t{cursor:pointer;display:flex;flex-direction:column;gap:2px}.fund-t small{opacity:.7;font-size:12px}.fund-t b{font-size:15px}.fund-t em{font-style:normal;opacity:.6;font-size:12px}
+.fund-b{font-size:20px;font-weight:700;margin-top:4px}.fund-a{display:flex;gap:4px;border-top:1px dashed var(--bd);padding-top:6px}
 </style>
 </head>
 <body>
@@ -1101,6 +1106,73 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Fund Accounts|ফান্ড অ্যাকাউন্ট
+DPS & Fixed Deposits|ডিপিএস ও স্থায়ী আমানত
+Deposit|জমা
+Withdraw|উত্তোলন
+Shift Funds|ফান্ড স্থানান্তর
+Fund Statement|ফান্ড স্টেটমেন্ট
+Total Funds|মোট ফান্ড
+In Banks|ব্যাংকে
+Cash in Hand / Vault|হাতে নগদ / ভল্ট
+Default Fund|ডিফল্ট ফান্ড
+Default fund account|ডিফল্ট ফান্ড অ্যাকাউন্ট
+Set as default fund account|ডিফল্ট ফান্ড হিসেবে সেট করুন
+Default|ডিফল্ট
+Bank Accounts|ব্যাংক অ্যাকাউন্ট
+Cash Accounts|নগদ অ্যাকাউন্ট
+All Fund Accounts|সব ফান্ড অ্যাকাউন্ট
+Fund Movements (all in & out)|ফান্ড লেনদেন (সব জমা ও খরচ)
+Deposits / Withdrawals / Shifts|জমা / উত্তোলন / স্থানান্তর
+Fund In|ফান্ডে জমা
+Fund Out|ফান্ড থেকে খরচ
+Fund Account|ফান্ড অ্যাকাউন্ট
+Account Type|অ্যাকাউন্টের ধরন
+Bank Account|ব্যাংক অ্যাকাউন্ট
+Cash Account (Cash in Hand / Vault)|নগদ অ্যাকাউন্ট (হাতে নগদ / ভল্ট)
+Bank Name|ব্যাংকের নাম
+Account Title / Holder|অ্যাকাউন্টের নাম / মালিক
+Branch / Address|শাখা / ঠিকানা
+Closed / Not in use|বন্ধ / ব্যবহার হয় না
+From Fund|যে ফান্ড থেকে
+To Fund|যে ফান্ডে
+Withdraw from|যেখান থেকে উত্তোলন
+Deposit into|যেখানে জমা
+Note / Purpose|নোট / উদ্দেশ্য
+Shift Funds (Transfer)|ফান্ড স্থানান্তর
+Deposit to Fund|ফান্ডে জমা
+Withdraw from Fund|ফান্ড থেকে উত্তোলন
+All Accounts|সব অ্যাকাউন্ট
+DPS / Monthly Savings|ডিপিএস / মাসিক সঞ্চয়
+Fixed Deposits|স্থায়ী আমানত
+Investments / Shares|বিনিয়োগ / শেয়ার
+Monthly Installments|মাসিক কিস্তি
+Due this month|এ মাসে বাকি
+Installment Payments|কিস্তি পরিশোধ
+Pay Installment|কিস্তি দিন
+Encash / Withdraw|নগদায়ন / উত্তোলন
+Paid (this software)|পরিশোধ (এই সফটওয়্যারে)
+Encashed|নগদায়ন
+Installment|কিস্তি
+Encashment|নগদায়ন
+Bank / Institution|ব্যাংক / প্রতিষ্ঠান
+Scheme / Account Name|স্কিম / অ্যাকাউন্টের নাম
+Scheme / Account|স্কিম / অ্যাকাউন্ট
+Monthly Installment|মাসিক কিস্তি
+Maturity Date|মেয়াদপূর্তির তারিখ
+Maturity|মেয়াদপূর্তি
+Amount at Maturity|মেয়াদ শেষে টাকা
+Balance deposited so far|এ পর্যন্ত জমা
+Balance as on|তারিখ অনুযায়ী ব্যালেন্স
+Running|চলমান
+Matured|মেয়াদপূর্ণ
+Closed / Encashed|বন্ধ / নগদায়ন
+Installment Amount|কিস্তির টাকা
+Amount Received|প্রাপ্ত টাকা
+Paid from Fund|যে ফান্ড থেকে পরিশোধ
+Received into Fund|যে ফান্ডে জমা
+Close this deposit|এই আমানত বন্ধ করুন
+Keep it running (partial withdrawal)|চালু রাখুন (আংশিক উত্তোলন)
 Admin|অ্যাডমিন
 No internet. This user can sign in offline only after signing in once on this computer with internet.|ইন্টারনেট নেই। ইন্টারনেট থাকা অবস্থায় এই কম্পিউটারে একবার সাইন ইন করার পরই অফলাইনে সাইন ইন করা যাবে।
 No internet — working offline. Data will sync when internet returns.|ইন্টারনেট নেই — অফলাইনে চলছে। ইন্টারনেট ফিরলে তথ্য সিঙ্ক হবে।
@@ -1380,7 +1452,7 @@ const sum=(a,f)=>a.reduce((s,x)=>s+num(f?f(x):x),0);
 const KEY='mfe_dms_db_v1';
 let DB=null,ME=null,MEM={};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return MEM[k]??null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){MEM[k]=v;return false}}};
-const COLLS=['commAdj','history','trash','users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','sideBiz','sideItems','sideTxns','log'];
+const COLLS=['commAdj','history','trash','users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','dps','sideBiz','sideItems','sideTxns','log'];
 function hash(s){let a=0xdeadbeef^31,b=0x41c6ce57^31;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(b>>>0).toString(16).padStart(8,'0')+(a>>>0).toString(16).padStart(8,'0')}
 const pwHash=(u,p)=>hash('mfe|'+u.toLowerCase()+'|'+p);
 function seed(){
@@ -1416,7 +1488,7 @@ function seed(){
   outlets:[{id:'o_main',name:'Main Outlet',nameBn:'প্রধান আউটলেট',address:'',phone:''}],
   heads:[['Shop Rent','দোকান ভাড়া'],['Electricity Bill','বিদ্যুৎ বিল'],['Labour / Loading-Unloading','লেবার / লোড-আনলোড'],['Transport / Carrying','পরিবহন / গাড়ি ভাড়া'],['Mobile & Internet','মোবাইল ও ইন্টারনেট'],['Entertainment / Tea','আপ্যায়ন / চা-নাস্তা'],['Office Supplies','অফিস সামগ্রী'],['Repair & Maintenance','মেরামত ও রক্ষণাবেক্ষণ'],['Bank Charges','ব্যাংক চার্জ'],['Donation','দান-সদকা'],['Commission / Other Income','কমিশন / অন্যান্য আয়'],['Miscellaneous','বিবিধ']].map(([n,b],i)=>({id:'h'+i,name:n,nameBn:b,scope:'outlet'})),
   sideBiz:[{id:'sb_stock',name:'Stock Business',nameBn:'স্টক ব্যবসা',acc:'a_aibl',note:''}],
-  sideItems:[],sideTxns:[],expenses:[],vouchers:[],payments:[],adjustments:[],transfers:[],staff:[],loans:[],loanPays:[],log:[],salary:{}};
+  sideItems:[],sideTxns:[],expenses:[],vouchers:[],payments:[],adjustments:[],transfers:[],staff:[],loans:[],loanPays:[],dps:[],log:[],salary:{}};
   S.heads.push({id:'h_salary',name:'Staff Salary',nameBn:'কর্মচারীর বেতন',scope:'outlet',sys:true});
   S.heads.push({id:'h_sb1',name:'Commission / Charges',nameBn:'কমিশন / চার্জ',scope:'sb_stock'});
   S.heads.push({id:'h_sb2',name:'Other Expense',nameBn:'অন্যান্য খরচ',scope:'sb_stock'});
@@ -1437,7 +1509,7 @@ const byId=(c,id)=>DB[c].find(x=>x.id===id);
 const isBn=()=>DB&&DB.settings.lang==='bn';
 function nm(r){if(!r)return'';return isBn()&&r.nameBn?r.nameBn:(r.name||'')}
 /* ===== AUDIT: edit history + deleted data ===== */
-const TRACK=new Set(['users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','sideBiz','sideItems','sideTxns','commAdj']);
+const TRACK=new Set(['users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','dps','sideBiz','sideItems','sideTxns','commAdj']);
 const snap=(r,keepPw)=>{const o=JSON.parse(JSON.stringify(r??{}));if(!keepPw)delete o.pw;return o};
 function pushHist(coll,rid,before,after,label){DB.history.unshift({id:uid(),coll,rid,at:new Date().toISOString(),by:ME?ME.username:'-',before:snap(before),after:snap(after),label:label||''});if(DB.history.length>4000)DB.history.length=4000}
 function pushTrash(coll,rec,label){DB.trash.unshift({id:uid(),coll,rec:snap(rec,true),at:new Date().toISOString(),by:ME?ME.username:'-',label:label||''});if(DB.trash.length>3000)DB.trash.length=3000}
@@ -1717,7 +1789,7 @@ function navDef(){return[
   ['dashboard','📊','Dashboard','dashboard'],
   {g:'Sales'},['voucher/sale','🧾','New Sale / Invoice','sales'],['vouchers/sale','📄','Sales List','sales'],['voucher/sret','↩','Sales Return','returns'],
   {g:'Purchase'},['voucher/purchase','📥','New Purchase','purchases'],['vouchers/purchase','📋','Purchase List','purchases'],['commission','💹','Purchase Commission','purchases'],['voucher/pret','↪','Purchase Return','returns'],['vouchers/ret','🔁','Returns List','returns'],
-  {g:'Money'},['payments','💳','Collection & Payment','payments'],['accounts','🏦','Accounts & Funds','accounts'],['expenses','💸','Expenses','expenses'],['loans','🤝','Loans','loans'],
+  {g:'Money'},['payments','💳','Collection & Payment','payments'],['accounts','🏦','Fund Accounts','accounts'],['dps','🏛','DPS & Fixed Deposits','accounts'],['expenses','💸','Expenses','expenses'],['loans','🤝','Loans','loans'],
   {g:'Inventory'},['products','🧱','Products','products'],['stock','📦','Stock Status','inventory'],['opening-stock','🗃','Opening Stock','inventory'],['adjust','⚖','Stock Adjustment','inventory'],
   {g:'Parties'},['parties/customer','👥','Customers','parties'],['parties/supplier','🚚','Suppliers','parties'],['opening-bal','📒','Opening Balances','parties'],
   {g:'Staff'},['staff','🧑‍💼','Staff List','salary'],['salary','🗓','Salary Sheet','salary'],
@@ -1832,13 +1904,14 @@ function renderLogin(){
 }
 
 /* ===== AUDIT HELPERS ===== */
-const COLL_L={vouchers:'Invoices / Vouchers',payments:'Collection & Payment',expenses:'Expenses',products:'Products',parties:'Parties',adjustments:'Stock Adjustment',transfers:'Fund Transfer',loans:'Loans',loanPays:'Loan Payments',sideTxns:'Side Business Transactions',sideItems:'Side Business Items',sideBiz:'Side Business',staff:'Staff',users:'Users',accounts:'Accounts',heads:'Expense Heads',categories:'Categories',brands:'Brands',sizes:'Sizes',units:'Units',outlets:'Outlets',salary:'Salary Sheet',commAdj:'Commission Adjustment',settings:'Settings',bulk:'Bulk Clear'};
+const COLL_L={vouchers:'Invoices / Vouchers',payments:'Collection & Payment',expenses:'Expenses',products:'Products',parties:'Parties',adjustments:'Stock Adjustment',transfers:'Fund Transfer',loans:'Loans',loanPays:'Loan Payments',dps:'DPS & Fixed Deposits',sideTxns:'Side Business Transactions',sideItems:'Side Business Items',sideBiz:'Side Business',staff:'Staff',users:'Users',accounts:'Accounts',heads:'Expense Heads',categories:'Categories',brands:'Brands',sizes:'Sizes',units:'Units',outlets:'Outlets',salary:'Salary Sheet',commAdj:'Commission Adjustment',settings:'Settings',bulk:'Bulk Clear'};
 function recLabel(c,r){if(!r)return'';try{switch(c){
   case'vouchers':return t((KIND[r.kind]||{}).l||'')+' '+r.no+' — '+vParty(r)+' — ৳'+fmt(r.total);
   case'payments':return(r.type==='receive'?t('Received'):t('Paid'))+' '+(r.no||'')+' — '+partyName(r.partyId)+' — ৳'+fmt(r.amount);
   case'expenses':return nm(byId('heads',r.headId))+' — ৳'+fmt(r.amount)+' ('+fd(r.date)+')';
   case'adjustments':return pname(r.pid)+' '+fq(r.qty)+' ('+fd(r.date)+')';
   case'transfers':return t(r.type==='transfer'?'Transfer':r.type==='deposit'?'Deposit':'Withdrawal')+' — ৳'+fmt(r.amount)+' ('+fd(r.date)+')';
+  case'dps':return(r.bank||'')+' — '+(r.name||'')+' — ৳'+fmt(r.opening);
   case'loanPays':return((byId('loans',r.loanId)||{}).name||'')+' — ৳'+fmt(num(r.principal)+num(r.profit))+' ('+fd(r.date)+')';
   case'sideTxns':return t(SIDE_T[r.type]||'')+' — '+(nm(byId('sideItems',r.itemId))||'')+' ৳'+fmt(r.itemId?num(r.qty)*num(r.rate):r.amount)+' ('+fd(r.date)+')';
   case'commAdj':return t('Commission')+' — '+partyName(r.partyId)+' ৳'+fmt(r.amount)+' ('+fd(r.date)+')';
@@ -1957,12 +2030,12 @@ function shortN(n){n=Math.round(n);if(n>=1e7)return dg((n/1e7).toFixed(1))+(isBn
 /* ===== VOUCHER (Sale / Purchase / Returns) ===== */
 function prodItems(){const sm=stockMap();return DB.products.filter(p=>p.active!==false).map(p=>({v:p.id,l:nm(p),s:prodSub(p)+' • '+t('Stock')+': '+fq(sm[p.id]||0)+' '+unitName(p.unit),k:(p.code||'')+' '+p.name+' '+(p.nameBn||'')}))}
 function partyItemsFor(type){return()=>DB.parties.filter(p=>!type||p.type===type||p.type==='both').map(p=>({v:p.id,l:nm(p)+(p.phone?' — '+p.phone:''),s:[p.address,t('Bal')+': '+balTxt(partyBalance(p.id),true)].filter(Boolean).join(' • '),k:p.name+' '+(p.nameBn||'')}))}
-const accItems=()=>DB.accounts.map(a=>({v:a.id,l:nm(a),s:a.type==='bank'?t('Bank'):t('Cash')}));
+const accItems=()=>DB.accounts.filter(a=>a.active!==false).map(a=>({v:a.id,l:nm(a)+(a.id===DB.settings.defaultAcc?' ⭐':''),s:(a.type==='cash'?t('Cash'):t('Bank'))+(a.accNo?' • '+a.accNo:''),k:[a.bank,a.accNo,a.accTitle].join(' ')}));
 function quickParty(type,done){editModal(partyCfg(type),null,done)}
 ROUTES.voucher=(v,kind,mode,id)=>{
   const K=KIND[kind];if(!K)return;if(!guard(v,K.mod,mode==='edit'?3:2))return;
   const old=mode==='edit'?DB.vouchers.find(x=>x.id===id):null;
-  const d=old?JSON.parse(JSON.stringify(old)):{id:uid(),kind,no:nextNo(kind),date:today(),partyId:kind==='sale'?'p_walk':'',outletId:DB.outlets[0]?.id||'o_main',items:[],discount:0,carrying:0,labour:0,paid:0,acc:'a_cash',note:''};
+  const d=old?JSON.parse(JSON.stringify(old)):{id:uid(),kind,no:nextNo(kind),date:today(),partyId:kind==='sale'?'p_walk':'',outletId:DB.outlets[0]?.id||'o_main',items:[],discount:0,carrying:0,labour:0,paid:0,acc:defAcc(),note:''};
   const pg=h('div',{class:'page'});v.append(pg);
   pg.append(pageHead(t(old?'Edit':'New')+' '+t(K.l)+(old?' — '+old.no:''),old?btn('🕘 '+t('Edit History'),()=>showRecHistory('vouchers',old.id)):null,kind==='sale'?btn('👁 '+t('Sample Invoice'),()=>showSampleInvoice()):null,btn('📄 '+t('List'),()=>go('vouchers/'+K.list))));
   const fDate=h('input',{type:'date',class:'inp',value:d.date}),fNo=h('input',{class:'inp',value:d.no});
@@ -1991,7 +2064,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
     h('label',{class:'b',style:{color:'var(--pri)'}},'💹 '+t('Company Commission')),h('div'),h('label',null,t('Commission type')),fCT,h('label',null,t('Rate / %  / Amount')),fCR,h('label',null,t('Commission amount')),tComm,h('label',null,t('Settlement')),fCM);
   const commCalc=sub=>{if(!isP)return 0;const r=num(fCR.value);const q=sum(rows,x=>num(x.qtyEl?.value));return r2(fCT.value==='pct'?sub*r/100:fCT.value==='unit'?q*r:r)};
   [fCT,fCM].forEach(x=>x.addEventListener('change',()=>calc()));fCR.addEventListener('input',()=>calc());
-  const cAcc=combo({items:accItems,value:d.acc||'a_cash',allowEmpty:false});
+  const cAcc=combo({items:accItems,value:d.acc||defAcc(),allowEmpty:false});
   const tSub=h('div',{class:'val'}),tTot=h('div',{class:'big b'}),tPrev=h('div',{class:'val'}),tDue=h('div',{class:'val'}),tNet=h('div',{class:'val'});
   function renum(){rows.forEach((r,i)=>r.sn.textContent=dg(i+1))}
   function addRow(it={},focus){
@@ -2134,7 +2207,7 @@ ROUTES.payments=v=>{
     text:r=>[r.no,partyName(r.partyId),r.note,r.refNo,accName(r.acc),r.method].join(' '),top:h('div',{class:'pa'},dr.el,ty)});
 };
 function payForm(rec,type,done){
-  const d=rec?{...rec}:{id:uid(),type,date:today(),no:nextNo('pay'),partyId:'',amount:'',discount:'',acc:'a_cash',method:'Cash',refNo:'',note:''};
+  const d=rec?{...rec}:{id:uid(),type,date:today(),no:nextNo('pay'),partyId:'',amount:'',discount:'',acc:defAcc(),method:'Cash',refNo:'',note:''};
   const fType=select([['receive',t('Receive (from customer)')],['pay',t('Pay (to supplier)')]],d.type);
   const info=h('div',{class:'pinfo'});
   const cP=combo({items:partyItemsFor(''),value:d.partyId,allowEmpty:false,onSelect:()=>sh()});
@@ -2276,8 +2349,8 @@ function headCfg(){return{coll:'heads',title:'Expense Head',mod:'expenses',field
   cols:[{l:'Head',v:r=>nm(r)},{l:'Used for',v:r=>scopeName(r.scope)},{l:'Entries',v:r=>DB.expenses.filter(e=>e.headId===r.id).length,t:'num'},{l:'Total (all time)',v:r=>sum(DB.expenses.filter(e=>e.headId===r.id),e=>e.amount),t:'money'}],
   inUse:r=>DB.expenses.some(e=>e.headId===r.id)?t('This head has entries and cannot be deleted.'):null}}
 function expenseModal(rec,done,scopeDef){
-  const d=rec?{...rec}:{id:uid(),date:today(),scope:scopeDef||'outlet',headId:'',amount:'',acc:scopeDef&&scopeDef!=='outlet'?(byId('sideBiz',scopeDef)||{}).acc||'a_cash':'a_cash',note:'',outletId:'o_main'};
-  if(d.src){toast(t('This entry comes from the salary sheet. Edit it there.'),'err');return}
+  const d=rec?{...rec}:{id:uid(),date:today(),scope:scopeDef||'outlet',headId:'',amount:'',acc:scopeDef&&scopeDef!=='outlet'?(byId('sideBiz',scopeDef)||{}).acc||defAcc():defAcc(),note:'',outletId:'o_main'};
+  if(d.src){toast(d.src==='dps'?t('This entry comes from DPS & Fixed Deposits. Edit or delete it there.'):t('This entry comes from the salary sheet. Edit it there.'),'err');return}
   const fScope=select(scopeOpts(),d.scope);const cHead=combo({items:()=>DB.heads.filter(x=>x.scope===fScope.value&&!x.sys).map(x=>({v:x.id,l:nm(x)})),value:d.headId,allowEmpty:false});
   fScope.addEventListener('change',()=>cHead.set(''));
   const fDate=h('input',{type:'date',class:'inp',value:d.date}),fAmt=numInp(d.amount),cAcc=combo({items:accItems,value:d.acc,allowEmpty:false}),fNote=h('input',{class:'inp',value:d.note||''});
@@ -2315,10 +2388,10 @@ ROUTES.salary=v=>{
   const mi=h('input',{type:'month',class:'inp',style:{width:'auto'},value:today().slice(0,7)});const body=h('div');
   pg.append(pageHead(t('Salary Sheet'),h('span',{class:'mut'},t('Month')),mi,btn('🖨 '+t('Print'),()=>openReport('salary',{month:mi.value})),btn('🧑‍💼 '+t('Staff List'),()=>go('staff'))));pg.append(body);
   mi.addEventListener('change',draw);draw();
-  function draw(){body.innerHTML='';const M=mi.value;const sh=DB.salary[M]||{payDate:today(),acc:'a_cash',rows:{}};
+  function draw(){body.innerHTML='';const M=mi.value;const sh=DB.salary[M]||{payDate:today(),acc:defAcc(),rows:{}};
     const staff=DB.staff.filter(s=>s.active!==false||sh.rows[s.id]);
     if(!staff.length){body.append(h('div',{class:'card empty'},t('No staff added yet.'),' ',btn('+ '+t('Add Staff'),()=>go('staff'),'pri sm')));return}
-    const pd=h('input',{type:'date',class:'inp',style:{width:'auto'},value:sh.payDate||today()}),cA=combo({items:accItems,value:sh.acc||'a_cash',allowEmpty:false});cA.el.style.width='220px';
+    const pd=h('input',{type:'date',class:'inp',style:{width:'auto'},value:sh.payDate||today()}),cA=combo({items:accItems,value:sh.acc||defAcc(),allowEmpty:false});cA.el.style.width='220px';
     const cols=['basic','allowance','overtime','bonus','deduction','advance'];const ins=[];const tb=h('tbody');const tf=h('tr');
     const tot=()=>{tf.innerHTML='';const T={};ins.forEach(x=>{cols.concat(['paid']).forEach(c=>T[c]=(T[c]||0)+num(x.i[c].value));T.net=(T.net||0)+x.net;});tf.append(h('td',{colspan:2},t('Total')),...cols.map(c=>h('td',{class:'r'},fmt(T[c]))),h('td',{class:'r'},fmt(T.net)),h('td',{class:'r'},fmt(T.paid)),h('td',{class:'r'},fmt((T.net||0)-(T.paid||0))))};
     staff.forEach(s=>{const r=sh.rows[s.id]||{basic:s.salary,allowance:s.allowance||0,overtime:0,bonus:0,deduction:0,advance:0,paid:0};const i={};cols.concat(['paid']).forEach(c=>i[c]=numInp(r[c]));const netTd=h('td',{class:'r b'}),dueTd=h('td',{class:'r'});
@@ -2339,8 +2412,8 @@ ROUTES.salary=v=>{
 ROUTES.loans=v=>{
   if(!guard(v,'loans'))return;const pg=h('div',{class:'page'});v.append(pg);
   pg.append(pageHead(t('Loan Management'),btn('📑 '+t('Loan Report'),()=>openReport('loans'))));
-  const cfg={coll:'loans',title:'Loan',mod:'loans',wide:true,fields:[{k:'kind',l:'Loan Type',type:'select',opts:[['taken',t('Loan Taken (we borrowed)')],['given',t('Loan Given (we lent)')]]},{k:'name',l:'Lender / Borrower',req:1,ph:'e.g. Al-Arafah Islami Bank'},{k:'loanNo',l:'Loan / Account No'},{k:'date',l:'Start Date',type:'date',req:1},{k:'principal',l:'Principal Amount',type:'number',req:1},{k:'rate',l:'Profit / Interest Rate % (yearly)',type:'number'},{k:'term',l:'Term (months)',type:'number'},{k:'installment',l:'Monthly Installment',type:'number'},{k:'acc',l:'Received into / Paid from Account',type:'combo',items:accItems,req:1},{k:'note',l:'Note',span:1}],
-    defaults:()=>({kind:'taken',date:today(),acc:'a_aibl'}),
+  const cfg={coll:'loans',title:'Loan',mod:'loans',wide:true,fields:[{k:'kind',l:'Loan Type',type:'select',opts:[['taken',t('Loan Taken (we borrowed)')],['given',t('Loan Given (we lent)')]]},{k:'name',l:'Lender / Borrower',req:1,ph:'e.g. Al-Arafah Islami Bank'},{k:'loanNo',l:'Loan / Account No'},{k:'date',l:'Start Date',type:'date',req:1},{k:'principal',l:'Principal Amount',type:'number',req:1},{k:'rate',l:'Profit / Interest Rate % (yearly)',type:'number'},{k:'term',l:'Term (months)',type:'number'},{k:'installment',l:'Monthly Installment',type:'number'},{k:'acc',l:'Received into / Paid from Account',type:'combo',items:accItems,help:'Leave empty for an old loan that is already running'},{k:'note',l:'Note',span:1}],
+    defaults:()=>({kind:'taken',date:today(),acc:defAcc()}),
     cols:[{l:'Type',v:r=>r.kind==='taken'?t('Taken'):t('Given'),cls:r=>r.kind==='taken'?'neg':'pos'},{l:'Lender / Borrower',k:'name'},{l:'Start',k:'date',t:'date'},{l:'Principal',k:'principal',t:'money',tot:1},{l:'Principal Paid',v:r=>loanStatus(r).paidPrincipal,t:'money',tot:1},{l:'Profit Paid',v:r=>loanStatus(r).paidProfit,t:'money',tot:1},{l:'Outstanding',v:r=>loanStatus(r).outstanding,t:'money',tot:1,cls:'b'},{l:'Installment',k:'installment',t:'money'}],
     extra:r=>[btn('💵',()=>loanPayModal(r,()=>L.draw()),'sm ghost',{title:t('Add Installment / Payment')}),btn('📜',()=>openReport('loanStmt',{loan:r.id}),'sm ghost',{title:t('Statement')})],
     inUse:r=>DB.loanPays.some(p=>p.loanId===r.id)?t('Delete its payments first.'):null,click:r=>loanDetail(r,()=>L.draw())};
@@ -2355,23 +2428,7 @@ function loanDetail(l,done){const st=loanStatus(l);const box=h('div');const draw
   tbl([{l:'Date',k:'date',t:'date'},{l:'Principal',k:'principal',t:'money',tot:1},{l:'Profit',k:'profit',t:'money',tot:1},{l:'Account',v:r=>accName(r.acc)},{l:'Note',k:'note'},{l:'Actions',f:r=>h('div',{class:'acts'},can('loans',3)?btn('✏️',()=>loanPayModal(l,()=>{draw();done&&done()},r),'sm ghost'):null,can('loans',3)?btn('🗑',async()=>{if(await confirmBox(t('Delete this record?'))){removeRec('loanPays',r.id);draw();done&&done()}},'sm ghost'):null)}],[...s.pays].sort((a,b)=>a.date<b.date?-1:1)))};draw();
   modal(l.name+' — '+(l.kind==='taken'?t('Loan Taken'):t('Loan Given')),box,[btn('+ '+t('Add Payment'),()=>loanPayModal(l,()=>{draw();done&&done()}),'pri')],{wide:true})}
 
-/* ===== ACCOUNTS & FUNDS ===== */
-function accCfg(){return{coll:'accounts',title:'Account',mod:'accounts',fields:[{k:'name',l:'Account Name',req:1},{k:'nameBn',l:'Name (Bangla)'},{k:'type',l:'Type',type:'select',opts:[['cash',t('Cash')],['bank',t('Bank')],['mobile',t('Mobile Banking')]]},{k:'accNo',l:'Account No'},{k:'branch',l:'Branch'},{k:'opening',l:'Opening Balance',type:'number'},{k:'openingDate',l:'Opening Date',type:'date'},{k:'note',l:'Note'}],defaults:{type:'bank'},
-  cols:[{l:'Account',v:r=>nm(r)},{l:'Type',v:r=>t(r.type==='bank'?'Bank':r.type==='mobile'?'Mobile Banking':'Cash')},{l:'Account No',k:'accNo'},{l:'Opening',k:'opening',t:'money'},{l:'Current Balance',v:r=>accBalances()[r.id]||0,t:'money',tot:1,cls:'b'}],
-  inUse:r=>moneyFlows().some(f=>f.acc===r.id&&f.kind!=='opening')?t('This account has transactions and cannot be deleted.'):null}}
-function transferModal(type,done){
-  const F=buildForm([{k:'date',l:'Date',type:'date',req:1},...(type!=='deposit'?[{k:'from',l:'From Account',type:'combo',items:accItems,req:1}]:[]),...(type!=='withdraw'?[{k:'to',l:'To Account',type:'combo',items:accItems,req:1}]:[]),{k:'amount',l:'Amount',type:'number',req:1},{k:'note',l:'Note',span:1}],{date:today()});
-  const title=type==='transfer'?'Fund Transfer':type==='deposit'?'Capital / Fund Deposit':'Owner Withdrawal';
-  const m=modal(t(title),h('div',null,F.el,h('p',{class:'hint'},type==='transfer'?t('Move money between Outlet cash and bank (e.g. deposit sales cash to Al-Arafah Islami Bank).'):type==='deposit'?t('Money added by the proprietor or from outside the business.'):t('Money taken out by the proprietor for personal use.'))),[btn(t('Cancel'),()=>m.close(),'ghost'),btn(t('Save'),()=>{const o=F.get();if(!o)return;if(type==='transfer'&&o.from===o.to){toast(t('Choose two different accounts'),'err');return}if(!num(o.amount)){toast(t('Enter amount'),'err');return}upsert('transfers',{id:uid(),type,...o,createdAt:new Date().toISOString(),createdBy:ME.username});logAct(title+' '+fmt(o.amount));toast(t('Saved successfully'));m.close();done&&done()},'pri',{'data-submit':1})]);
-}
-ROUTES.accounts=v=>{
-  if(!guard(v,'accounts'))return;const pg=h('div',{class:'page'});v.append(pg);
-  pg.append(pageHead(t('Accounts & Funds'),can('accounts',2)?btn('🔁 '+t('Transfer'),()=>transferModal('transfer',()=>route()),'pri'):null,can('accounts',2)?btn('➕ '+t('Deposit / Capital'),()=>transferModal('deposit',()=>route())):null,can('accounts',2)?btn('➖ '+t('Owner Withdrawal'),()=>transferModal('withdraw',()=>route())):null,btn('📒 '+t('Cash / Bank Book'),()=>openReport('cashbook'))));
-  const ab=accBalances();
-  pg.append(h('div',{class:'kpis'},DB.accounts.map(a=>h('div',{class:'kpi '+(a.type==='bank'?'c4':'c1'),style:{cursor:'pointer'},onclick:()=>openReport('cashbook',{account:a.id})},h('small',null,(a.type==='bank'?'🏦 ':'💵 ')+nm(a)),h('b',{class:(ab[a.id]||0)<0?'neg':''},tk(ab[a.id]||0)),h('em',null,a.accNo||t('Click for ledger'))))));
-  const box=h('div');pg.append(tabs([['acc','Accounts'],['tr','Transfers / Deposits / Withdrawals']],k=>{box.innerHTML='';if(k==='acc')crudList(box,accCfg());else searchList(box,{rows:()=>[...DB.transfers].sort((a,b)=>ts(b)<ts(a)?-1:1),cols:[{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>t(r.type==='transfer'?'Transfer':r.type==='deposit'?'Deposit':'Withdrawal')},{l:'From',v:r=>accName(r.from)},{l:'To',v:r=>accName(r.to)},{l:'Amount',k:'amount',t:'money',tot:1},{l:'Note',k:'note'},{l:'Actions',f:r=>can('accounts',3)?btn('🗑',async()=>{if(await confirmBox(t('Delete this record?'))){removeRec('transfers',r.id);route()}},'sm ghost'):''}],text:r=>[accName(r.from),accName(r.to),r.note].join(' ')})}),box);
-};
-
+/* Accounts & Funds: see 10_funds.js */
 /* ===== SIDE BUSINESS ===== */
 ROUTES.side=(v,id)=>{
   if(!guard(v,'side'))return;const b=byId('sideBiz',id);if(!b){v.append(h('div',{class:'page'},t('Not found')));return}
@@ -2543,7 +2600,7 @@ ROUTES.commission=v=>{
   }),box);
 };
 function commAdjModal(rec,done){
-  const d=rec&&rec.id?{...rec}:{id:uid(),date:today(),partyId:'',amount:'',mode:'adjust',acc:'a_cash',ref:'',note:'',...(rec||{})};
+  const d=rec&&rec.id?{...rec}:{id:uid(),date:today(),partyId:'',amount:'',mode:'adjust',acc:defAcc(),ref:'',note:'',...(rec||{})};
   const info=h('div',{class:'pinfo'});const cP=combo({items:partyItemsFor('supplier'),value:d.partyId,allowEmpty:false,onSelect:()=>sh()});
   const sh=()=>{info.textContent=cP.get()?t('Pending commission')+': '+tk(commPendingOf(cP.get())+(rec&&rec.id&&rec.partyId===cP.get()?num(rec.amount):0))+' • '+t('Current balance')+': '+balTxt(partyBalance(cP.get())):''};
   const fD=h('input',{type:'date',class:'inp',value:d.date}),fA=numInp(d.amount),fM=select([['adjust',t('Adjust with supplier balance (reduce payable)')],['cash',t('Received in cash / bank')]],d.mode),cA=combo({items:accItems,value:d.acc,allowEmpty:false}),fR=h('input',{class:'inp',value:d.ref||'',placeholder:t('e.g. company credit note no')}),fN=h('input',{class:'inp',value:d.note||''});
@@ -2570,6 +2627,87 @@ SET.receipt=box=>{
       btn(t('Reset to default'),async()=>{if(await confirmBox(t('Reset money receipt design to default?'))){DB.settings.receipt=seed().settings.receipt;save();route()}},'ghost'),btn('🖨 '+t('Test Print'),()=>{draw();doPrint(receiptHTML(sampleReceipt(ty)),receiptPaper())}),
       btn('💾 '+t('Save'),()=>{draw();if(JSON.stringify(snap(R))!==JSON.stringify(R0))pushHist('settings','receipt',R0,R,t('Money Receipt Design'));save();logAct('Updated money receipt design');toast(t('Settings saved'))},'pri',{'data-submit':1}))),
     h('div',{style:{position:'sticky',top:'70px'}},h('div',{class:'pa',style:{marginBottom:'8px'}},h('h3',{style:{margin:0}},t('Live Preview')),tsel),prev)));draw();
+};
+/* ===== FUNDS: 1) Fund Accounts (bank + cash)  2) DPS & Fixed Deposits  3) Loans (see LOANS) ===== */
+function defAcc(){const id=DB.settings.defaultAcc;const a=id&&byId('accounts',id);if(a&&a.active!==false)return id;const f=DB.accounts.find(x=>x.active!==false)||DB.accounts[0];return f?f.id:'a_cash'}
+const accGroup=a=>a&&a.type==='cash'?'cash':'bank';
+function setDefaultAcc(id){DB.settings.defaultAcc=id;save();logAct('Default fund account set to '+accName(id));toast('⭐ '+t('Default fund account')+': '+accName(id))}
+function accCfg(){return{coll:'accounts',title:'Fund Account',mod:'accounts',wide:true,fields:[
+    {k:'type',l:'Account Type',type:'select',opts:[['bank',t('Bank Account')],['cash',t('Cash Account (Cash in Hand / Vault)')]]},
+    {k:'name',l:'Account Name',req:1,ph:'e.g. Al-Arafah Islami Bank 5915 / Cash in Hand / Vault'},{k:'nameBn',l:'Name (Bangla)'},
+    {k:'bank',l:'Bank Name',ph:'e.g. Al-Arafah Islami Bank'},{k:'accNo',l:'Account No'},{k:'accTitle',l:'Account Title / Holder'},{k:'branch',l:'Branch / Address'},
+    {type:'section',l:'Opening Balance'},{k:'opening',l:'Opening Balance',type:'number'},{k:'openingDate',l:'Opening Date',type:'date'},
+    {k:'active',l:'Status',type:'select',opts:[['true',t('Active')],['false',t('Closed / Not in use')]]},{k:'note',l:'Note',span:1}],
+  defaults:{type:'bank',active:'true'},
+  beforeSave:o=>{o.active=String(o.active)!=='false'},
+  cols:[{l:'Account',v:r=>nm(r)+(DB.settings.defaultAcc===r.id?' ⭐':'')},{l:'Type',v:r=>accGroup(r)==='cash'?t('Cash'):t('Bank')},{l:'Bank Name',k:'bank'},{l:'Account No',k:'accNo'},{l:'Opening',k:'opening',t:'money'},{l:'Current Balance',v:r=>accBalances()[r.id]||0,t:'money',tot:1,cls:'b'},{l:'Status',v:r=>r.active===false?t('Closed'):t('Active')}],
+  extra:r=>[DB.settings.defaultAcc!==r.id&&r.active!==false?btn('⭐',()=>{setDefaultAcc(r.id);route()},'sm ghost',{title:t('Set as default fund account')}):null,btn('📒',()=>openReport('cashbook',{account:r.id}),'sm ghost',{title:t('Fund Statement')})],
+  inUse:r=>moneyFlows().some(f=>f.acc===r.id&&f.kind!=='opening')?t('This account has transactions and cannot be deleted.'):null}}
+function transferModal(type,done,pre){
+  const F=buildForm([{k:'date',l:'Date',type:'date',req:1},...(type!=='deposit'?[{k:'from',l:type==='transfer'?'From Fund':'Withdraw from',type:'combo',items:accItems,req:1}]:[]),...(type!=='withdraw'?[{k:'to',l:type==='transfer'?'To Fund':'Deposit into',type:'combo',items:accItems,req:1}]:[]),{k:'amount',l:'Amount',type:'number',req:1},{k:'note',l:'Note / Purpose',span:1}],{date:today(),from:type==='withdraw'?(pre||defAcc()):pre?'':defAcc(),to:type==='deposit'?(pre||defAcc()):pre||'',...(type==='transfer'&&pre?{from:pre,to:''}:{})});
+  const title=type==='transfer'?'Shift Funds (Transfer)':type==='deposit'?'Deposit to Fund':'Withdraw from Fund';
+  const bal=()=>accBalances();
+  const m=modal(t(title),h('div',null,F.el,h('p',{class:'hint'},type==='transfer'?t('Move money from one fund to another — e.g. cash in hand to bank, or bank to vault. Total funds do not change.'):type==='deposit'?t('Money coming in from outside the business — e.g. proprietor capital.'):t('Money taken out of the business — e.g. proprietor personal use.'))),[btn(t('Cancel'),()=>m.close(),'ghost'),btn(t('Save'),async()=>{const o=F.get();if(!o)return;if(type==='transfer'&&o.from===o.to){toast(t('Choose two different accounts'),'err');return}if(!num(o.amount)||num(o.amount)<0){toast(t('Enter amount'),'err');return}
+    if(o.from&&num(o.amount)>(bal()[o.from]||0)+0.001&&!(await confirmBox(t('This is more than the balance of')+' '+accName(o.from)+' ('+tk(bal()[o.from]||0)+'). '+t('Save anyway?'))))return;
+    upsert('transfers',{id:uid(),type,...o,amount:num(o.amount),createdAt:new Date().toISOString(),createdBy:ME.username});logAct(title+' '+fmt(o.amount)+(o.from?' from '+accName(o.from):'')+(o.to?' to '+accName(o.to):''));toast(t('Saved successfully'));m.close();done&&done()},'pri',{'data-submit':1})]);
+}
+const KIND_FLOW={opening:'Opening',sale:'Sale',purchase:'Purchase',sret:'Sales Return',pret:'Purchase Return',payment:'Collection / Payment',expense:'Expense / Earning',loan:'Loan',loanpay:'Loan Installment',side:'Side Business',commission:'Commission',transfer:'Shift Funds',deposit:'Deposit',withdraw:'Withdrawal'};
+ROUTES.accounts=v=>{
+  if(!guard(v,'accounts'))return;const pg=h('div',{class:'page'});v.append(pg);const W=can('accounts',2);
+  pg.append(pageHead('🏦 '+t('Fund Accounts'),W?btn('➕ '+t('Deposit'),()=>transferModal('deposit',()=>route()),'pri'):null,W?btn('➖ '+t('Withdraw'),()=>transferModal('withdraw',()=>route())):null,W?btn('🔁 '+t('Shift Funds'),()=>transferModal('transfer',()=>route())):null,btn('📒 '+t('Fund Statement'),()=>openReport('cashbook')),btn('🏛 '+t('DPS & Fixed Deposits'),()=>go('dps')),btn('🤝 '+t('Loans'),()=>go('loans'))));
+  const ab=accBalances();const act=DB.accounts.filter(a=>a.active!==false);const tot=g=>sum(act.filter(a=>!g||accGroup(a)===g),a=>ab[a.id]||0);
+  pg.append(h('div',{class:'kpis'},h('div',{class:'kpi c1'},h('small',null,t('Total Funds')),h('b',null,tk(tot()))),h('div',{class:'kpi c4'},h('small',null,'🏦 '+t('In Banks')),h('b',null,tk(tot('bank')))),h('div',{class:'kpi c2'},h('small',null,'💵 '+t('Cash in Hand / Vault')),h('b',null,tk(tot('cash')))),h('div',{class:'kpi c3'},h('small',null,'⭐ '+t('Default Fund')),h('b',{style:{fontSize:'15px'}},accName(defAcc())),h('em',null,tk(ab[defAcc()]||0)))));
+  const card=a=>h('div',{class:'fund'+(a.id===defAcc()?' def':'')},h('div',{class:'fund-t',onclick:()=>openReport('cashbook',{account:a.id}),title:t('Fund Statement')},h('small',null,(accGroup(a)==='cash'?'💵 ':'🏦 ')+(a.bank||(accGroup(a)==='cash'?t('Cash'):t('Bank')))+(a.id===defAcc()?' • ⭐ '+t('Default'):'')),h('b',null,nm(a)),h('em',null,a.accNo||a.accTitle||''),h('div',{class:'fund-b '+((ab[a.id]||0)<0?'neg':'')},tk(ab[a.id]||0))),
+    W?h('div',{class:'fund-a'},btn('➕',()=>transferModal('deposit',()=>route(),a.id),'sm ghost',{title:t('Deposit')}),btn('➖',()=>transferModal('withdraw',()=>route(),a.id),'sm ghost',{title:t('Withdraw')}),btn('🔁',()=>transferModal('transfer',()=>route(),a.id),'sm ghost',{title:t('Shift Funds')}),a.id!==defAcc()?btn('⭐',()=>{setDefaultAcc(a.id);route()},'sm ghost',{title:t('Set as default fund account')}):null):null);
+  const grp=(g,l)=>{const L=act.filter(a=>accGroup(a)===g);return h('div',{class:'card'},h('h3',null,t(l)+' ('+dg(L.length)+') — '+tk(tot(g))),L.length?h('div',{class:'funds'},L.map(card)):h('p',{class:'mut'},t('No accounts yet. Use Add New below.')))};
+  pg.append(grp('bank','Bank Accounts'),grp('cash','Cash Accounts'));
+  const box=h('div');pg.append(tabs([['acc','All Fund Accounts'],['mv','Fund Movements (all in & out)'],['tr','Deposits / Withdrawals / Shifts']],k=>{box.innerHTML='';
+    if(k==='acc')crudList(box,accCfg());
+    else if(k==='mv'){const cA=combo({items:()=>[{v:'',l:t('All Accounts')},...accItems()],value:'',allowEmpty:true,onSelect:()=>L.draw()});cA.el.style.width='240px';const dr=dateRange('thisMonth',()=>L.draw());
+      const rows=()=>{const a=cA.get(),[f,tt]=dr.get();let bal={};const out=[];for(const x of moneyFlows()){bal[x.acc]=(bal[x.acc]||0)+x.inA-x.outA;if(a&&x.acc!==a)continue;if(x.date<f||x.date>tt)continue;out.push({...x,bal:bal[x.acc]})}return out.reverse()};
+      const L=searchList(box,{rows,top:h('div',{class:'pa'},cA.el,dr.el),cols:[{l:'Date',k:'date',t:'date'},{l:'Account',v:r=>accName(r.acc)},{l:'Type',v:r=>t(KIND_FLOW[r.kind]||r.kind)},{l:'Details',k:'desc'},{l:'Ref',k:'ref'},{l:'Fund In',k:'inA',t:'money',tot:1,cls:'pos'},{l:'Fund Out',k:'outA',t:'money',tot:1,cls:'neg'},{l:'Balance',k:'bal',t:'money'}],text:r=>[accName(r.acc),r.desc,r.ref,t(KIND_FLOW[r.kind]||'')].join(' ')})}
+    else searchList(box,{rows:()=>[...DB.transfers].sort((a,b)=>ts(b)<ts(a)?-1:1),cols:[{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>t(r.type==='transfer'?'Shift Funds':r.type==='deposit'?'Deposit':'Withdrawal')},{l:'From',v:r=>accName(r.from)},{l:'To',v:r=>accName(r.to)},{l:'Amount',k:'amount',t:'money',tot:1},{l:'Note',k:'note'},{l:'By',k:'createdBy'},{l:'Actions',f:r=>can('accounts',3)?btn('🗑',async()=>{if(await confirmBox(t('Delete this record?'))){removeRec('transfers',r.id);route()}},'sm ghost'):''}],text:r=>[accName(r.from),accName(r.to),r.note].join(' ')})}),box);
+};
+
+/* ===== DPS & FIXED DEPOSITS ===== */
+const DPS_T={dps:'DPS / Monthly Savings',fdr:'Fixed Deposit (FDR / TDR / MTDR)',inv:'Investment / Share / Other'};
+function dpsStatus(d,upto){const E=DB.expenses.filter(e=>e.dpsId===d.id&&(!upto||e.date<=upto));const paid=sum(E.filter(e=>num(e.amount)>0),e=>e.amount),out=-sum(E.filter(e=>num(e.amount)<0),e=>e.amount);
+  const M=today().slice(0,7);const paidThisMonth=sum(E.filter(e=>num(e.amount)>0&&String(e.date).slice(0,7)===M),e=>e.amount);
+  return{paid:r2(paid),encashed:r2(out),balance:r2(num(d.opening)+paid-out),entries:E,paidThisMonth,dueThisMonth:d.status!=='closed'&&d.type==='dps'&&num(d.installment)>0?Math.max(0,r2(num(d.installment)-paidThisMonth)):0}}
+function dpsHeads(){let ch=false;if(!byId('heads','h_dps')){DB.heads.push({id:'h_dps',name:'DPS / Deposit Installment',nameBn:'ডিপিএস / সঞ্চয় কিস্তি',scope:'outlet',sys:true});ch=true}
+  if(!byId('heads','h_dps_enc')){DB.heads.push({id:'h_dps_enc',name:'DPS / FDR Encashment',nameBn:'ডিপিএস / এফডিআর নগদায়ন',scope:'outlet',sys:true});ch=true}if(ch)save()}
+function dpsName(d){return d?(d.bank?d.bank+' — ':'')+(d.name||d.accNo||''):''}
+function dpsCfg(){return{coll:'dps',title:'DPS / Deposit',mod:'accounts',wide:true,fields:[
+    {k:'type',l:'Type',type:'select',opts:Object.entries(DPS_T).map(([k,l])=>[k,t(l)])},{k:'bank',l:'Bank / Institution',req:1,ph:'e.g. Rupali Bank'},{k:'name',l:'Scheme / Account Name',req:1,ph:'e.g. Millennium A/C 5900'},{k:'accNo',l:'Account No'},{k:'holder',l:'Account Holder'},
+    {k:'installment',l:'Monthly Installment',type:'number'},{k:'payDay',l:'Installment Day of Month',type:'number'},{k:'startDate',l:'Start Date',type:'date'},{k:'maturityDate',l:'Maturity Date',type:'date'},{k:'rate',l:'Profit Rate % (yearly)',type:'number'},{k:'maturityValue',l:'Amount at Maturity',type:'number'},
+    {type:'section',l:'Opening Balance'},{k:'opening',l:'Balance deposited so far',type:'number'},{k:'openingDate',l:'Balance as on',type:'date'},
+    {k:'status',l:'Status',type:'select',opts:[['active',t('Running')],['matured',t('Matured')],['closed',t('Closed / Encashed')]]},{k:'note',l:'Note',span:1}],
+  defaults:()=>({type:'dps',status:'active',openingDate:today()}),
+  cols:[{l:'Type',v:r=>t(r.type==='fdr'?'Fixed':r.type==='inv'?'Investment':'DPS')},{l:'Bank / Institution',k:'bank'},{l:'Scheme / Account',v:r=>r.name+(r.accNo&&r.accNo!==r.name?' • '+r.accNo:'')},{l:'Installment',k:'installment',t:'money'},{l:'Maturity',k:'maturityDate',t:'date'},{l:'Paid (this software)',v:r=>dpsStatus(r).paid,t:'money',tot:1},{l:'Balance',v:r=>dpsStatus(r).balance,t:'money',tot:1,cls:'b'},{l:'Due this month',v:r=>dpsStatus(r).dueThisMonth,t:'money',tot:1,cls:r=>dpsStatus(r).dueThisMonth?'neg':''},{l:'Status',v:r=>t(r.status==='closed'?'Closed':r.status==='matured'?'Matured':'Running')}],
+  extra:r=>[r.status!=='closed'&&can('accounts',2)?btn('💵',()=>dpsPayModal(r,()=>route()),'sm ghost',{title:t('Pay Installment')}):null,btn('📜',()=>dpsDetail(r),'sm ghost',{title:t('Statement')})],
+  inUse:r=>DB.expenses.some(e=>e.dpsId===r.id)?t('This deposit has payments. Delete its payments first, or mark it Closed.'):null,click:r=>dpsDetail(r)}}
+function dpsPayModal(d,done,kind){kind=kind||'pay';dpsHeads();
+  const F=buildForm([{k:'date',l:'Date',type:'date',req:1},{k:'amount',l:kind==='pay'?'Installment Amount':'Amount Received',type:'number',req:1},{k:'acc',l:kind==='pay'?'Paid from Fund':'Received into Fund',type:'combo',items:accItems,req:1},{k:'note',l:'Note',span:1},...(kind==='enc'?[{k:'close',l:'After this',type:'select',opts:[['closed',t('Close this deposit')],['keep',t('Keep it running (partial withdrawal)')]]}]:[])],{date:today(),amount:kind==='pay'?(num(d.installment)||''):dpsStatus(d).balance,acc:defAcc(),close:'closed'});
+  const m=modal((kind==='pay'?t('Pay Installment'):t('Encash / Withdraw'))+' — '+dpsName(d),h('div',null,h('p',{class:'hint'},t('Balance')+': '+tk(dpsStatus(d).balance)+(kind==='pay'?' • '+t('This payment is recorded as an expense (DPS / Deposit Installment) and taken out of the chosen fund.'):' • '+t('This is recorded as an earning (DPS / FDR Encashment) and added to the chosen fund.'))),F.el),
+    [btn(t('Cancel'),()=>m.close(),'ghost'),btn(t('Save'),()=>{const o=F.get();if(!o)return;const a=num(o.amount);if(!(a>0)){toast(t('Enter amount'),'err');return}
+      upsert('expenses',{id:uid(),date:o.date,scope:'outlet',outletId:'o_main',headId:kind==='pay'?'h_dps':'h_dps_enc',amount:kind==='pay'?a:-a,acc:o.acc,note:(kind==='pay'?'DPS installment — ':'Encashment — ')+dpsName(d)+(o.note?' — '+o.note:''),dpsId:d.id,src:'dps',createdAt:new Date().toISOString(),createdBy:ME.username});
+      if(kind==='enc'&&o.close==='closed')upsert('dps',{...d,status:'closed',closedOn:o.date});
+      logAct((kind==='pay'?'DPS installment ':'DPS encashment ')+dpsName(d)+' '+fmt(a));toast(t('Saved successfully'));m.close();done&&done()},'pri',{'data-submit':1})]);
+}
+function dpsDetail(d){const box=h('div');let mm;const draw=()=>{box.innerHTML='';const s=dpsStatus(d);
+  box.append(h('div',{class:'kpis'},h('div',{class:'kpi c1'},h('small',null,t('Opening Balance')),h('b',null,tk(d.opening)),h('em',null,d.openingDate?fd(d.openingDate):'')),h('div',{class:'kpi c2'},h('small',null,t('Paid (this software)')),h('b',null,tk(s.paid))),h('div',{class:'kpi c3'},h('small',null,t('Encashed')),h('b',null,tk(s.encashed))),h('div',{class:'kpi c4'},h('small',null,t('Balance')),h('b',null,tk(s.balance)),h('em',null,d.maturityDate?t('Maturity')+': '+fd(d.maturityDate):''))),
+    d.note?h('p',{class:'hint'},d.note):null,
+    tbl([{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>num(r.amount)>0?t('Installment'):t('Encashment')},{l:'Amount',v:r=>Math.abs(num(r.amount)),t:'money'},{l:'Fund',v:r=>accName(r.acc)},{l:'Note',k:'note'},{l:'Actions',f:r=>can('accounts',3)?btn('🗑',async()=>{if(await confirmBox(t('Delete this record?'))){removeRec('expenses',r.id);draw()}},'sm ghost'):''}],[...s.entries].sort((a,b)=>a.date<b.date?-1:1)))};draw();
+  mm=modal(dpsName(d),box,[d.status!=='closed'&&can('accounts',2)?btn('💵 '+t('Pay Installment'),()=>dpsPayModal(d,draw),'pri'):null,can('accounts',2)?btn('🏧 '+t('Encash / Withdraw'),()=>dpsPayModal(d,()=>{d=byId('dps',d.id)||d;draw()},'enc')):null].filter(Boolean),{wide:true})}
+ROUTES.dps=v=>{
+  if(!guard(v,'accounts'))return;dpsHeads();const pg=h('div',{class:'page'});v.append(pg);
+  pg.append(pageHead('🏛 '+t('DPS & Fixed Deposits'),btn('🏦 '+t('Fund Accounts'),()=>go('accounts')),btn('🤝 '+t('Loans'),()=>go('loans'))));
+  const run=DB.dps.filter(d=>d.status!=='closed');const S=k=>sum(run.filter(d=>d.type===k),d=>dpsStatus(d).balance);
+  pg.append(h('div',{class:'kpis'},h('div',{class:'kpi c1'},h('small',null,t('DPS / Monthly Savings')),h('b',null,tk(S('dps')))),h('div',{class:'kpi c4'},h('small',null,t('Fixed Deposits')),h('b',null,tk(S('fdr')))),h('div',{class:'kpi c2'},h('small',null,t('Investments / Shares')),h('b',null,tk(S('inv')))),
+    h('div',{class:'kpi c3'},h('small',null,t('Monthly Installments')),h('b',null,tk(sum(run.filter(d=>d.type==='dps'),d=>d.installment))),h('em',null,t('Due this month')+': '+tk(sum(run,d=>dpsStatus(d).dueThisMonth))))));
+  const box=h('div');pg.append(tabs([['dps','DPS / Monthly Savings'],['fdr','Fixed Deposits'],['inv','Investments / Shares'],['all','All'],['pay','Installment Payments']],k=>{box.innerHTML='';
+    if(k==='pay')searchList(box,{rows:()=>DB.expenses.filter(e=>e.dpsId).sort((a,b)=>ts(b)<ts(a)?-1:1),cols:[{l:'Date',k:'date',t:'date'},{l:'Deposit',v:r=>dpsName(byId('dps',r.dpsId))},{l:'Type',v:r=>num(r.amount)>0?t('Installment'):t('Encashment')},{l:'Amount',v:r=>num(r.amount),t:'money',tot:1},{l:'Fund',v:r=>accName(r.acc)},{l:'By',k:'createdBy'}],text:r=>dpsName(byId('dps',r.dpsId))+' '+accName(r.acc)});
+    else crudList(box,{...dpsCfg(),filter:d=>k==='all'||d.type===k,defaults:()=>({type:k==='all'?'dps':k,status:'active',openingDate:today()})})}),box);
 };
 /* ===== STANDARD PRODUCT CATALOG (Bangladesh construction materials) ===== */
 const CATALOG={
@@ -2688,7 +2826,8 @@ function excelBackupSheets(){
     S('Returns',vh,vRows(['sret','pret']).map(vr)),S('Return Items',['Date','No','Type','Party','Code','Product','Unit','Qty','Rate','Amount'],items(['sret','pret'])),
     S('Payments',['Date','Receipt No','Type','Party','Amount','Discount','Account','Method','Ref','Note','By'],DB.payments.map(y=>[y.date,y.no,y.type==='receive'?'Received':'Paid',P(y.partyId),num(y.amount),num(y.discount),A(y.acc),y.method||'',y.refNo||'',y.note||'',y.createdBy||''])),
     S('Expenses',['Date','Business','Head','Amount','Account','Note','By'],DB.expenses.map(e=>[e.date,scopeName(e.scope),nm(byId('heads',e.headId)),num(e.amount),A(e.acc),e.note||'',e.createdBy||''])),
-    S('Accounts',['Account','Type','Account No','Opening','Current Balance'],DB.accounts.map(a=>[a.name,a.type,a.accNo||'',num(a.opening),r2(ab[a.id]||0)])),
+    S('Fund Accounts',['Account','Type','Bank','Account No','Account Title','Opening','Opening Date','Current Balance','Status','Default'],DB.accounts.map(a=>[a.name,a.type==='cash'?'Cash':'Bank',a.bank||'',a.accNo||'',a.accTitle||'',num(a.opening),a.openingDate||'',r2(ab[a.id]||0),a.active===false?'Closed':'Active',DB.settings.defaultAcc===a.id?'Yes':''])),
+    S('DPS & Deposits',['Type','Bank / Institution','Scheme / Account','Account No','Installment','Start','Maturity','Rate %','Opening Balance','Balance As On','Paid (software)','Encashed','Balance','Status','Note'],(DB.dps||[]).map(d=>{const s=dpsStatus(d);return[d.type,d.bank||'',d.name||'',d.accNo||'',num(d.installment),d.startDate||'',d.maturityDate||'',num(d.rate),num(d.opening),d.openingDate||'',s.paid,s.encashed,s.balance,d.status||'',d.note||'']})),
     S('Cash Bank Book',['Date','Account','Ref','Description','In','Out'],moneyFlows().map(f=>[f.date===EARLY?'':f.date,A(f.acc),f.ref,f.desc,f.inA,f.outA])),
     S('Transfers',['Date','Type','From','To','Amount','Note'],DB.transfers.map(x=>[x.date,x.type,A(x.from),A(x.to),num(x.amount),x.note||''])),
     S('Loans',['Type','Lender / Borrower','Loan No','Start','Principal','Rate %','Installment','Principal Paid','Profit Paid','Outstanding','Account'],DB.loans.map(l=>{const s=loanStatus(l);return[l.kind,l.name,l.loanNo||'',l.date,num(l.principal),num(l.rate),num(l.installment),s.paidPrincipal,s.paidProfit,s.outstanding,A(l.acc)]})),

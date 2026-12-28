@@ -19,7 +19,7 @@ const sum=(a,f)=>a.reduce((s,x)=>s+num(f?f(x):x),0);
 const KEY='mfe_dms_db_v1';
 let DB=null,ME=null,MEM={};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return MEM[k]??null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){MEM[k]=v;return false}}};
-const COLLS=['commAdj','history','trash','users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','sideBiz','sideItems','sideTxns','log'];
+const COLLS=['commAdj','history','trash','users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','dps','sideBiz','sideItems','sideTxns','log'];
 function hash(s){let a=0xdeadbeef^31,b=0x41c6ce57^31;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(b>>>0).toString(16).padStart(8,'0')+(a>>>0).toString(16).padStart(8,'0')}
 const pwHash=(u,p)=>hash('mfe|'+u.toLowerCase()+'|'+p);
 function seed(){
@@ -55,7 +55,7 @@ function seed(){
   outlets:[{id:'o_main',name:'Main Outlet',nameBn:'প্রধান আউটলেট',address:'',phone:''}],
   heads:[['Shop Rent','দোকান ভাড়া'],['Electricity Bill','বিদ্যুৎ বিল'],['Labour / Loading-Unloading','লেবার / লোড-আনলোড'],['Transport / Carrying','পরিবহন / গাড়ি ভাড়া'],['Mobile & Internet','মোবাইল ও ইন্টারনেট'],['Entertainment / Tea','আপ্যায়ন / চা-নাস্তা'],['Office Supplies','অফিস সামগ্রী'],['Repair & Maintenance','মেরামত ও রক্ষণাবেক্ষণ'],['Bank Charges','ব্যাংক চার্জ'],['Donation','দান-সদকা'],['Commission / Other Income','কমিশন / অন্যান্য আয়'],['Miscellaneous','বিবিধ']].map(([n,b],i)=>({id:'h'+i,name:n,nameBn:b,scope:'outlet'})),
   sideBiz:[{id:'sb_stock',name:'Stock Business',nameBn:'স্টক ব্যবসা',acc:'a_aibl',note:''}],
-  sideItems:[],sideTxns:[],expenses:[],vouchers:[],payments:[],adjustments:[],transfers:[],staff:[],loans:[],loanPays:[],log:[],salary:{}};
+  sideItems:[],sideTxns:[],expenses:[],vouchers:[],payments:[],adjustments:[],transfers:[],staff:[],loans:[],loanPays:[],dps:[],log:[],salary:{}};
   S.heads.push({id:'h_salary',name:'Staff Salary',nameBn:'কর্মচারীর বেতন',scope:'outlet',sys:true});
   S.heads.push({id:'h_sb1',name:'Commission / Charges',nameBn:'কমিশন / চার্জ',scope:'sb_stock'});
   S.heads.push({id:'h_sb2',name:'Other Expense',nameBn:'অন্যান্য খরচ',scope:'sb_stock'});
@@ -76,7 +76,7 @@ const byId=(c,id)=>DB[c].find(x=>x.id===id);
 const isBn=()=>DB&&DB.settings.lang==='bn';
 function nm(r){if(!r)return'';return isBn()&&r.nameBn?r.nameBn:(r.name||'')}
 /* ===== AUDIT: edit history + deleted data ===== */
-const TRACK=new Set(['users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','sideBiz','sideItems','sideTxns','commAdj']);
+const TRACK=new Set(['users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','dps','sideBiz','sideItems','sideTxns','commAdj']);
 const snap=(r,keepPw)=>{const o=JSON.parse(JSON.stringify(r??{}));if(!keepPw)delete o.pw;return o};
 function pushHist(coll,rid,before,after,label){DB.history.unshift({id:uid(),coll,rid,at:new Date().toISOString(),by:ME?ME.username:'-',before:snap(before),after:snap(after),label:label||''});if(DB.history.length>4000)DB.history.length=4000}
 function pushTrash(coll,rec,label){DB.trash.unshift({id:uid(),coll,rec:snap(rec,true),at:new Date().toISOString(),by:ME?ME.username:'-',label:label||''});if(DB.trash.length>3000)DB.trash.length=3000}

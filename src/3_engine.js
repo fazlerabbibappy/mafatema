@@ -88,7 +88,7 @@ function navDef(){return[
   ['dashboard','📊','Dashboard','dashboard'],
   {g:'Sales'},['voucher/sale','🧾','New Sale / Invoice','sales'],['vouchers/sale','📄','Sales List','sales'],['voucher/sret','↩','Sales Return','returns'],
   {g:'Purchase'},['voucher/purchase','📥','New Purchase','purchases'],['vouchers/purchase','📋','Purchase List','purchases'],['commission','💹','Purchase Commission','purchases'],['voucher/pret','↪','Purchase Return','returns'],['vouchers/ret','🔁','Returns List','returns'],
-  {g:'Money'},['payments','💳','Collection & Payment','payments'],['accounts','🏦','Accounts & Funds','accounts'],['expenses','💸','Expenses','expenses'],['loans','🤝','Loans','loans'],
+  {g:'Money'},['payments','💳','Collection & Payment','payments'],['accounts','🏦','Fund Accounts','accounts'],['dps','🏛','DPS & Fixed Deposits','accounts'],['expenses','💸','Expenses','expenses'],['loans','🤝','Loans','loans'],
   {g:'Inventory'},['products','🧱','Products','products'],['stock','📦','Stock Status','inventory'],['opening-stock','🗃','Opening Stock','inventory'],['adjust','⚖','Stock Adjustment','inventory'],
   {g:'Parties'},['parties/customer','👥','Customers','parties'],['parties/supplier','🚚','Suppliers','parties'],['opening-bal','📒','Opening Balances','parties'],
   {g:'Staff'},['staff','🧑‍💼','Staff List','salary'],['salary','🗓','Salary Sheet','salary'],
@@ -203,13 +203,14 @@ function renderLogin(){
 }
 
 /* ===== AUDIT HELPERS ===== */
-const COLL_L={vouchers:'Invoices / Vouchers',payments:'Collection & Payment',expenses:'Expenses',products:'Products',parties:'Parties',adjustments:'Stock Adjustment',transfers:'Fund Transfer',loans:'Loans',loanPays:'Loan Payments',sideTxns:'Side Business Transactions',sideItems:'Side Business Items',sideBiz:'Side Business',staff:'Staff',users:'Users',accounts:'Accounts',heads:'Expense Heads',categories:'Categories',brands:'Brands',sizes:'Sizes',units:'Units',outlets:'Outlets',salary:'Salary Sheet',commAdj:'Commission Adjustment',settings:'Settings',bulk:'Bulk Clear'};
+const COLL_L={vouchers:'Invoices / Vouchers',payments:'Collection & Payment',expenses:'Expenses',products:'Products',parties:'Parties',adjustments:'Stock Adjustment',transfers:'Fund Transfer',loans:'Loans',loanPays:'Loan Payments',dps:'DPS & Fixed Deposits',sideTxns:'Side Business Transactions',sideItems:'Side Business Items',sideBiz:'Side Business',staff:'Staff',users:'Users',accounts:'Accounts',heads:'Expense Heads',categories:'Categories',brands:'Brands',sizes:'Sizes',units:'Units',outlets:'Outlets',salary:'Salary Sheet',commAdj:'Commission Adjustment',settings:'Settings',bulk:'Bulk Clear'};
 function recLabel(c,r){if(!r)return'';try{switch(c){
   case'vouchers':return t((KIND[r.kind]||{}).l||'')+' '+r.no+' — '+vParty(r)+' — ৳'+fmt(r.total);
   case'payments':return(r.type==='receive'?t('Received'):t('Paid'))+' '+(r.no||'')+' — '+partyName(r.partyId)+' — ৳'+fmt(r.amount);
   case'expenses':return nm(byId('heads',r.headId))+' — ৳'+fmt(r.amount)+' ('+fd(r.date)+')';
   case'adjustments':return pname(r.pid)+' '+fq(r.qty)+' ('+fd(r.date)+')';
   case'transfers':return t(r.type==='transfer'?'Transfer':r.type==='deposit'?'Deposit':'Withdrawal')+' — ৳'+fmt(r.amount)+' ('+fd(r.date)+')';
+  case'dps':return(r.bank||'')+' — '+(r.name||'')+' — ৳'+fmt(r.opening);
   case'loanPays':return((byId('loans',r.loanId)||{}).name||'')+' — ৳'+fmt(num(r.principal)+num(r.profit))+' ('+fd(r.date)+')';
   case'sideTxns':return t(SIDE_T[r.type]||'')+' — '+(nm(byId('sideItems',r.itemId))||'')+' ৳'+fmt(r.itemId?num(r.qty)*num(r.rate):r.amount)+' ('+fd(r.date)+')';
   case'commAdj':return t('Commission')+' — '+partyName(r.partyId)+' ৳'+fmt(r.amount)+' ('+fd(r.date)+')';

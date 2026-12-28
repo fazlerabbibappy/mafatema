@@ -44,7 +44,7 @@ async def main():
     await pg.fill('input[type=password]','bappy1234'); await pg.keyboard.press('Enter'); await W(2500)
     check('admin login', await E("ME&&ME.username"), 'fazlerabbibappy')
     check('catalog loaded >=400 products', await E("DB.products.length>=400"), True)
-    check('10 users + admin', await E("DB.users.length"), 11)
+    check('10 users + 2 admins', await E("DB.users.length"), 12)
     check('default logo set', await E("DB.settings.invoice.logo===DEFAULT_LOGO"), True)
 
     A="BSRM Xtreme B500CWR 10mm"; B="Shah Cement PCC 50 kg Bag"
@@ -167,12 +167,12 @@ async def main():
     check('loan outstanding given', await E("loanStatus(DB.loans.find(l=>l.kind==='given')).outstanding"), 80000)
     # ---------- TRANSFERS ----------
     async def tr_(btn_text, fields):
-        await go('accounts'); await pg.click(f'#view button:has-text("{btn_text}")'); await W(150)
+        await go('accounts'); await pg.click(f'#view .ph button:has-text("{btn_text}")'); await W(150)
         for k,v in fields: await setf(k,v)
         await save_modal()
-    await tr_('Transfer',[('From Account','Main Outlet'),('To Account','Al-Arafah'),('Amount',50000)])
-    await tr_('Owner Withdrawal',[('From Account','Main Outlet'),('Amount',10000)])
-    await tr_('Deposit / Capital',[('To Account','Main Outlet'),('Amount',30000)])
+    await tr_('Shift Funds',[('From Fund','Main Outlet'),('To Fund','Al-Arafah'),('Amount',50000)])
+    await tr_('Withdraw',[('Withdraw from','Main Outlet'),('Amount',10000)])
+    await tr_('Deposit',[('Deposit into','Main Outlet'),('Amount',30000)])
     # ---------- SIDE BUSINESS ----------
     await go('side/sb_stock'); await pg.click('#view .tab:has-text("Items")'); await W(150)
     await pg.click('#view button:has-text("Add New")'); await W(150)
