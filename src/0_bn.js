@@ -773,6 +773,33 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Start a stock lot first|প্রথমে একটি স্টক লট খুলুন
+Which stock lot?|কোন স্টক লট?
+Party (Buyer / Supplier)|পার্টি (ক্রেতা / সরবরাহকারী)
+Purchase into lot|লটে ক্রয়
+Sale from lot|লট থেকে বিক্রি
+Receive Payment|টাকা গ্রহণ
+From buyer, for this lot|ক্রেতার কাছ থেকে, এই লটের
+Pay Supplier|সরবরাহকারীকে পরিশোধ
+To supplier, for this lot|সরবরাহকারীকে, এই লটের
+Rent, unloading, transport|ভাড়া, আনলোড, পরিবহন
+Buyer returned goods|ক্রেতা মাল ফেরত দিয়েছে
+Goods sent back to supplier|সরবরাহকারীকে মাল ফেরত
+Add Party|পার্টি যোগ
+Buyer, supplier or both|ক্রেতা, সরবরাহকারী বা উভয়
+Buyers list & ledger|ক্রেতার তালিকা ও খতিয়ান
+Suppliers list & ledger|সরবরাহকারীর তালিকা ও খতিয়ান
+Start a new lot|নতুন লট শুরু
+Buyers and suppliers in this lot. Green: they owe you. Red: you owe them.|এই লটের ক্রেতা ও সরবরাহকারী। সবুজ: তারা আপনার কাছে দেনা। লাল: আপনি তাদের কাছে দেনা।
+Sold to|বিক্রি
+Bought from|ক্রয়
+Balance (this lot)|ব্যালেন্স (এই লট)
+No party in this lot yet|এই লটে এখনও কোনো পার্টি নেই
+No payments in this lot yet|এই লটে এখনও কোনো লেনদেন নেই
+Main business (no lot)|মূল ব্যবসা (লট নয়)
+Stock Lot|স্টক লট
+Lot|লট
+Both|উভয়
 Stock Business|স্টক ব্যবসা
 New Stock Business|নতুন স্টক ব্যবসা
 Fund Trace|ফান্ড ট্রেস

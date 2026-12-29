@@ -239,12 +239,13 @@ ROUTES.payments=v=>{
   pg.append(pageHead(t('Collection & Payment'),can('payments',2)?btn('💰 '+t('Receive from Customer'),()=>payForm(null,'receive',()=>L.draw()),'pri'):null,can('payments',2)?btn('📤 '+t('Pay to Supplier'),()=>payForm(null,'pay',()=>L.draw())):null));
   const dr=dateRange('thisMonth',()=>L.draw());const ty=select([['',t('All')],['receive',t('Received')],['pay',t('Paid')]],'');ty.addEventListener('change',()=>L.draw());
   const L=searchList(pg,{rows:()=>DB.payments.filter(p=>inR(p.date,dr.get())&&(!ty.value||p.type===ty.value)).sort((a,b)=>ts(b)<ts(a)?-1:1),
-    cols:[{l:'Date',k:'date',t:'date'},{l:'No',k:'no'},{l:'Type',v:r=>r.type==='receive'?t('Received'):t('Paid'),cls:r=>r.type==='receive'?'pos':'neg'},{l:'Party',v:r=>partyName(r.partyId)},{l:'Account',v:r=>accName(r.acc)},{l:'Method',v:r=>t(r.method||'')},{l:'Received',v:r=>r.type==='receive'?r.amount:0,t:'money',tot:1},{l:'Paid',v:r=>r.type==='pay'?r.amount:0,t:'money',tot:1},{l:'Discount',k:'discount',t:'money',tot:1},{l:'Note',k:'note',cls:'mut'},
+    cols:[{l:'Date',k:'date',t:'date'},{l:'No',k:'no'},{l:'Type',v:r=>r.type==='receive'?t('Received'):t('Paid'),cls:r=>r.type==='receive'?'pos':'neg'},{l:'Party',v:r=>partyName(r.partyId)},{l:'Account',v:r=>accName(r.acc)+(r.lotId?' • 📦 '+nm(byId('outlets',r.lotId)||{name:''}):'')},{l:'Method',v:r=>t(r.method||'')},{l:'Received',v:r=>r.type==='receive'?r.amount:0,t:'money',tot:1},{l:'Paid',v:r=>r.type==='pay'?r.amount:0,t:'money',tot:1},{l:'Discount',k:'discount',t:'money',tot:1},{l:'Note',k:'note',cls:'mut'},
       {l:'Actions',f:r=>h('div',{class:'acts'},btn('🖨',()=>previewReceipt(r),'sm ghost',{title:t('Print Receipt')}),can('payments',3)?btn('✏️',()=>payForm(r,r.type,()=>L.draw()),'sm ghost'):null,can('payments',3)?btn('🗑',async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('payments',r.id);L.draw()}},'sm ghost'):null)}],
     text:r=>[r.no,partyName(r.partyId),r.note,r.refNo,accName(r.acc),r.method].join(' '),top:h('div',{class:'pa'},dr.el,ty)});
 };
-function payForm(rec,type,done){
-  const d=rec?{...rec}:{id:uid(),type,date:today(),no:nextNo('pay'),partyId:'',amount:'',discount:'',acc:defAcc(),method:'Cash',refNo:'',note:''};
+function payForm(rec,type,done,opt){opt=opt||{};
+  const d=rec?{...rec}:{id:uid(),type,date:today(),no:nextNo('pay'),partyId:opt.party||'',amount:'',discount:'',acc:opt.acc||defAcc(),method:'Cash',refNo:'',note:'',lotId:opt.lot||''};
+  const LOTS=typeof lots==='function'?lots().filter(o=>lotOpen(o)||o.id===d.lotId):[];const fLot=LOTS.length?select([['',t('Main business (no lot)')],...LOTS.map(o=>[o.id,'📦 '+nm(o)])],d.lotId||''):null;
   const fType=select([['receive',t('Receive (from customer)')],['pay',t('Pay (to supplier)')]],d.type);
   const info=h('div',{class:'pinfo'});
   const cP=combo({items:partyItemsFor(''),value:d.partyId,allowEmpty:false,onSelect:()=>sh()});
@@ -256,10 +257,10 @@ function payForm(rec,type,done){
     balBox.append(k('Old Balance',balTxt(b),b>0?'c3':'c2'),k(fType.value==='receive'?'This Receipt (−)':'This Payment (+)',tk(a),'c1'),k('New Balance',balTxt(nb),'c4'))};
   const fDate=h('input',{type:'date',class:'inp',value:d.date}),fNo=h('input',{class:'inp',value:d.no}),fAmt=numInp(d.amount),fDisc=numInp(d.discount),cA=combo({items:accItems,value:d.acc,allowEmpty:false}),fM=select(METHODS.map(m=>[m,t(m)]),d.method),fRef=h('input',{class:'inp',value:d.refNo||''}),fNote=h('input',{class:'inp',value:d.note||''});
   const L=(l,e,s)=>h('label',{class:'fld'+(s?' span2':'')},h('span',null,t(l)),e);
-  const body=h('div',null,h('div',{class:'fgrid'},L('Type',fType),L('Date',fDate),L('Receipt No',fNo),L('Party',cP.el),h('div',{class:'fld span2'},info,balBox),L('Amount',fAmt),L('Discount / Adjustment',fDisc),L('Account',cA.el),L('Method',fM),L('Cheque / Txn Ref',fRef),L('Note',fNote,1)));
+  const body=h('div',null,h('div',{class:'fgrid'},L('Type',fType),L('Date',fDate),L('Receipt No',fNo),L('Party',cP.el),h('div',{class:'fld span2'},info,balBox),L('Amount',fAmt),L('Discount / Adjustment',fDisc),L('Account',cA.el),fLot?L('Stock Lot',fLot):null,L('Method',fM),L('Cheque / Txn Ref',fRef),L('Note',fNote,1)));
   [fAmt,fDisc].forEach(x=>x.addEventListener('input',sh));fType.addEventListener('change',sh);sh();
   const save=print=>{if(!cP.get()){toast(t('Please select a party'),'err');return}if(!num(fAmt.value)&&!num(fDisc.value)){toast(t('Enter amount'),'err');fAmt.focus();return}
-    const bb=partyBalance(cP.get(),null,d.id);const out={...d,type:fType.value,date:fDate.value||today(),no:fNo.value.trim()||nextNo('pay'),partyId:cP.get(),amount:num(fAmt.value),discount:num(fDisc.value),acc:cA.get(),method:fM.value,refNo:fRef.value.trim(),note:fNote.value.trim(),createdAt:d.createdAt||new Date().toISOString(),createdBy:d.createdBy||ME.username};
+    const bb=partyBalance(cP.get(),null,d.id);const out={...d,type:fType.value,date:fDate.value||today(),no:fNo.value.trim()||nextNo('pay'),partyId:cP.get(),amount:num(fAmt.value),discount:num(fDisc.value),acc:cA.get(),method:fM.value,refNo:fRef.value.trim(),note:fNote.value.trim(),lotId:fLot?fLot.value:(d.lotId||''),createdAt:d.createdAt||new Date().toISOString(),createdBy:d.createdBy||ME.username};
     upsert('payments',out);logAct((rec?'Edited':'Recorded')+' payment '+out.no+' '+fmt(out.amount));toast(t('Saved successfully'));m.close();done&&done();const rp={...out,balBefore:bb};if(print)printReceipt(rp);else if(DB.settings.autoPrintPopup!==false)setTimeout(()=>previewReceipt(rp,{afterSave:true}),120)};
   const m=modal(t(d.type==='receive'?'Receive from Customer':'Pay to Supplier'),body,[btn(t('Cancel'),()=>m.close(),'ghost'),btn('🖨 '+t('Save & Print'),()=>save(true)),btn('💾 '+t('Save'),()=>save(false),'pri',{'data-submit':1})],{wide:true});
   setTimeout(()=>cP.el.focus(),60);
