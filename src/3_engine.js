@@ -207,9 +207,14 @@ function renderLogin(){
   p.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();submit()}});
   /* username: type to search existing users, pick with click or arrow keys + Enter */
   const ulist=h('div',{class:'ulist',style:{display:'none'}});let uitems=[],uidx=0;
-  const allUsers=()=>(DB.users||[]).filter(x=>x.active!==false&&x.username).sort((a,b)=>(b.role==='admin')-(a.role==='admin')||a.username.localeCompare(b.username,undefined,{numeric:true}));
+  let SRVN=[];try{SRVN=JSON.parse(localStorage.getItem('mfe_login_names')||'[]')}catch(e){}
+  if(typeof rpc==='function'&&typeof SERVER_ON!=='undefined'&&SERVER_ON&&typeof SRV!=='undefined'&&SRV.url)rpc('app_login_names',{},12000).then(r=>{if(Array.isArray(r)){SRVN=r;try{localStorage.setItem('mfe_login_names',JSON.stringify(r))}catch(e){}if(document.activeElement===u)drawU()}}).catch(()=>{});
+  const allUsers=()=>{const M={};(DB.users||[]).filter(x=>x.active!==false&&x.username).forEach(x=>M[x.username.toLowerCase()]=x);
+    SRVN.forEach(x=>{const k=String(x.u||'').toLowerCase();if(k&&!M[k])M[k]={username:x.u,name:x.n,role:x.r}});
+    return Object.values(M)}
+  const allUsers0=()=>allUsers().sort((a,b)=>(b.role==='admin')-(a.role==='admin')||a.username.localeCompare(b.username,undefined,{numeric:true}));
   const pickU=x=>{u.value=x.username;ulist.style.display='none';p.focus()};
-  const drawU=()=>{const q=u.value.trim().toLowerCase();uitems=allUsers().filter(x=>!q||x.username.toLowerCase().includes(q)||String(x.name||'').toLowerCase().includes(q));
+  const drawU=()=>{const q=u.value.trim().toLowerCase();uitems=allUsers0().filter(x=>!q||x.username.toLowerCase().includes(q)||String(x.name||'').toLowerCase().includes(q));
     if(uidx>=uitems.length)uidx=0;ulist.innerHTML='';
     if(!uitems.length||(uitems.length===1&&uitems[0].username.toLowerCase()===q)){ulist.style.display='none';return}
     uitems.forEach((x,i)=>ulist.append(h('div',{class:'uopt'+(i===uidx?' on':''),onmousedown:e=>{e.preventDefault();pickU(x)}},h('b',null,x.username),x.name&&x.name!==x.username?h('span',null,' — '+x.name):null,x.role==='admin'?h('small',null,t('Admin')):null)));
