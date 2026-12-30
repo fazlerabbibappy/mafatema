@@ -773,6 +773,7 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Only admin can change opening balances|শুধু অ্যাডমিন প্রারম্ভিক ব্যালেন্স পরিবর্তন করতে পারবেন
 Clear Activity Log|কার্যকলাপের লগ মুছুন
 Activity Log cleared|কার্যকলাপের লগ মুছে ফেলা হয়েছে
 Clear the whole Activity Log on every device? Your sales, purchases, payments and all other data stay exactly as they are. New activity will still be recorded.|সব ডিভাইসে পুরো কার্যকলাপের লগ মুছবেন? আপনার বিক্রি, ক্রয়, লেনদেন ও অন্যান্য সব তথ্য একই থাকবে। নতুন কার্যকলাপ রেকর্ড হতে থাকবে।

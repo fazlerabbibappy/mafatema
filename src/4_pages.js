@@ -308,6 +308,7 @@ function productModal(rec,done){
   drawAttrs();
   const I=(k,ph)=>h('input',{class:'inp',value:d[k]||'',placeholder:ph||''});
   const fCode=I('code'),fName=I('name',t('Leave blank to auto-name from brand + category + size')),fNameBn=I('nameBn'),fBuy=numInp(d.purchasePrice),fSell=numInp(d.salePrice),fRe=numInp(d.reorder),fOq=numInp(d.openingQty),fOr=numInp(d.openingRate),fOd=h('input',{type:'date',class:'inp',value:d.openingDate||''}),fAct=h('input',{type:'checkbox'});fAct.checked=d.active!==false;
+  if(!isAdmin()){[fOq,fOr,fOd].forEach(x=>{x.disabled=true;x.title=t('Only admin can change opening balances')})}
   const quick=(coll,label,cmb,extra)=>btn('+',()=>editModal({coll,title:label,fields:[{k:'name',l:'Name',req:1},{k:'nameBn',l:'Name (Bangla)'}],defaults:extra?extra():{}},null,r=>{cmb.set(r.id)}),'sm',{tabindex:-1,title:t('Add new')});
   const L=(l,e,x)=>h('label',{class:'fld'},h('span',null,t(l)),x?h('div',{style:{display:'flex',gap:'4px'}},e,x):e);
   const body=h('div',{class:'fgrid c3'},L('Category *',cCat.el,quick('categories','Category',cCat)),L('Brand / Company',cBrand.el,quick('brands','Brand',cBrand)),L('Size',cSize.el,quick('sizes','Size',cSize,()=>({catId:cCat.get()}))),L('Unit',cUnit),L('Product Code',fCode),L('Reorder Level',fRe),
@@ -315,7 +316,7 @@ function productModal(rec,done){
     L('Purchase Price',fBuy),L('Sale Price',fSell),h('label',{class:'fld chk'},fAct,h('span',null,t('Active'))),
     h('div',{class:'fld',style:{gridColumn:'1/-1',color:'var(--pri)',fontWeight:600}},t('Opening Stock')),L('Opening Qty',fOq),L('Opening Rate (cost)',fOr),L('Opening Date',fOd));
   const save=()=>{if(!cCat.get()){toast(t('Category')+' — '+t('is required'),'err');cCat.el.focus();return}const attrs={};for(const k in attrIn)if(attrIn[k].isConnected&&attrIn[k].value.trim())attrs[k]=attrIn[k].value.trim();
-    const out={...d,code:fCode.value.trim(),catId:cCat.get(),brandId:cBrand.get(),sizeId:cSize.get(),unit:cUnit.value,attrs,nameBn:fNameBn.value.trim(),purchasePrice:num(fBuy.value),salePrice:num(fSell.value),reorder:num(fRe.value),openingQty:num(fOq.value),openingRate:num(fOr.value),openingDate:fOd.value,active:fAct.checked};
+    const out={...d,code:fCode.value.trim(),catId:cCat.get(),brandId:cBrand.get(),sizeId:cSize.get(),unit:cUnit.value,attrs,nameBn:fNameBn.value.trim(),purchasePrice:num(fBuy.value),salePrice:num(fSell.value),reorder:num(fRe.value),...(isAdmin()?{openingQty:num(fOq.value),openingRate:num(fOr.value),openingDate:fOd.value}:{openingQty:d.openingQty||0,openingRate:d.openingRate||0,openingDate:d.openingDate||''}),active:fAct.checked};
     out.name=fName.value.trim()||autoName(out);if(!out.nameBn){out.nameBn=toBnName(out.name);if(out.catId==='c_rod'&&!out.nameBn.includes('রড'))out.nameBn+=' রড';if(out.nameBn===out.name)out.nameBn=''}if(DB.products.some(p=>p.id!==out.id&&p.name.toLowerCase()===out.name.toLowerCase())){toast(t('A product with this name already exists'),'err');return}
     upsert('products',out);logAct((rec?'Updated':'Added')+' product '+out.name);toast(t('Saved successfully'));m.close();done&&done(out)};
   const m=modal((rec?t('Edit'):t('Add'))+' — '+t('Product'),body,[btn(t('Cancel'),()=>m.close(),'ghost'),btn(t('Save'),save,'pri',{'data-submit':1})],{wide:true});
@@ -340,7 +341,7 @@ ROUTES.stock=v=>{
     text:r=>[r.p.name,r.p.nameBn,r.p.code,nm(catOf(r.p))].join(' '),top:h('div',{class:'pa'},h('span',{class:'mut'},t('As of')),asof,cC.el,fl),click:r=>openReport('productHistory',{product:r.p.id})});
 };
 ROUTES['opening-stock']=v=>{
-  if(!guard(v,'inventory',2))return;const pg=h('div',{class:'page'});v.append(pg);
+  if(!guard(v,'inventory',2)||!adminOnly(v))return;const pg=h('div',{class:'page'});v.append(pg);
   const od=h('input',{type:'date',class:'inp',style:{width:'auto'},value:(DB.products.find(p=>p.openingDate)||{}).openingDate||''});
   pg.append(pageHead(t('Opening Stock'),h('span',{class:'mut'},t('Opening date (for all)')),od,btn('💾 '+t('Save All'),saveAll,'pri',{'data-submit':1})));
   pg.append(h('p',{class:'hint'},t('Enter the stock you had when you started using this software. Press Enter to move down the list.')));
@@ -373,7 +374,7 @@ ROUTES.parties=(v,type)=>{
   crudList(pg,cfg);
 };
 ROUTES['opening-bal']=v=>{
-  if(!guard(v,'parties',2))return;const pg=h('div',{class:'page'});v.append(pg);const body=h('div');
+  if(!guard(v,'parties',2)||!adminOnly(v))return;const pg=h('div',{class:'page'});v.append(pg);const body=h('div');
   pg.append(pageHead(t('Opening Balances'),btn('💾 '+t('Save All'),()=>saveAll(),'pri',{'data-submit':1})));
   pg.append(h('p',{class:'hint'},t('Enter previous dues of customers (receivable) and suppliers (payable) as on your start date.')));
   let ins=[];const od=h('input',{type:'date',class:'inp',style:{width:'auto'},value:(DB.parties.find(p=>p.openingDate)||{}).openingDate||''});

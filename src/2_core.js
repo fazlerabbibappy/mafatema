@@ -195,7 +195,7 @@ document.addEventListener('keydown',e=>{
 function buildForm(fields,data,cls=''){
   const grid=h('div',{class:'fgrid '+cls});const ctl={};
   fields.forEach(f=>{
-    if(f.type==='section'){grid.append(h('div',{class:'fld span2',style:{marginTop:'6px',color:'var(--pri)',fontWeight:'600',borderBottom:'1px solid var(--bd)',paddingBottom:'3px'}},t(f.l)));return}
+    if(f.type==='section'){grid.append(h('div',{class:'fld span2',style:{marginTop:'6px',color:'var(--pri)',fontWeight:'600',borderBottom:'1px solid var(--bd)',paddingBottom:'3px'}},t(f.l),/opening/i.test(f.l)&&!isAdmin()?h('small',{class:'mut',style:{fontWeight:400,marginLeft:'8px'}},'🔒 '+t('Only admin can change opening balances')):null));return}
     let el,get;const v=data[f.k]??f.def??'';
     if(f.type==='combo'){const c=combo({items:f.items,value:v,allowEmpty:!f.req,onSelect:f.onSelect,onAdd:f.onAdd,addLabel:f.addLabel});el=c.el;get=()=>c.get();ctl[f.k]={el,get,c}}
     else if(f.type==='select'){el=select(typeof f.opts==='function'?f.opts():f.opts,v);if(f.onChange)el.addEventListener('change',()=>f.onChange(el.value));get=()=>el.value}
@@ -204,6 +204,7 @@ function buildForm(fields,data,cls=''){
     else if(f.type==='number'){el=numInp(v);get=()=>num(el.value)}
     else if(f.type==='color'){el=h('input',{type:'color',class:'inp',value:v||'#0f766e',style:{height:'36px',padding:'2px'}});get=()=>el.value}
     else{el=h('input',{class:'inp',type:f.type||'text',value:v,placeholder:f.ph||'',autocomplete:'off'});get=()=>el.value.trim()}
+    if(/^opening/.test(f.k||'')&&!isAdmin()){const orig=data[f.k];el.disabled=true;el.title=t('Only admin can change opening balances');get=()=>orig===undefined?(f.type==='number'?0:''):orig;if(ctl[f.k])ctl[f.k].get=get}
     if(!ctl[f.k])ctl[f.k]={el,get};
     grid.append(h('label',{class:'fld'+(f.span?' span2':'')+(f.type==='check'?' chk':'')},f.type==='check'?el:null,h('span',null,t(f.l)+(f.req?' *':'')),f.type==='check'?null:el,f.help?h('small',null,t(f.help)):null));
   });
@@ -286,4 +287,5 @@ const ROLE_TPL={
   moderator:{dashboard:1,sales:3,purchases:3,returns:3,payments:3,products:3,inventory:3,parties:3,expenses:3,salary:2,loans:2,accounts:2,side:2,reports:1,settings:1,users:0},
   ceo:{dashboard:1,sales:1,purchases:1,returns:1,payments:1,products:1,inventory:1,parties:1,expenses:1,salary:1,loans:1,accounts:1,side:1,reports:1,settings:1,users:1},
   salesrep:{dashboard:1,sales:2,purchases:0,returns:2,payments:2,products:1,inventory:1,parties:2,expenses:0,salary:0,loans:0,accounts:0,side:0,reports:1,settings:0,users:0}};
+function adminOnly(v){if(isAdmin())return true;v.append(h('div',{class:'page'},h('div',{class:'card empty'},'🔒 '+t('Only admin can change opening balances'))));return false}
 function guard(v,mod,l=1){if(can(mod,l))return true;v.append(h('div',{class:'page'},h('div',{class:'card empty'},'🔒 '+t('You do not have access to this section.'))));return false}
