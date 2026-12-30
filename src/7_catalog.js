@@ -70,3 +70,24 @@ function kgMigrate(){const T=DB.units.find(u=>/^ton$/i.test(u.name)),K=DB.units.
 
 /* selling without stock is allowed (with an alert) */
 function negStockMigrate(){if(DB.settings.negStockV1)return;DB.settings.allowNegative=true;DB.settings.alertNegative=true;if(DB.settings.alertLow===undefined)DB.settings.alertLow=true;DB.settings.negStockV1=true;save()}
+
+/* ===== ONE-TIME CLEAN-UP ON EACH DEVICE: the old automatic standard product list =====
+   Every device used to build that list itself, each with its own record ids, so deleting it on one
+   computer could not remove another device's copy. This removes, on this device, the old standard items
+   that were never used anywhere. Items used in a bill, adjustment or with opening stock / prices are kept
+   (only hidden from the pick lists), so no information is lost. Removed items stay recoverable on the server. */
+function stdCatalogNames(){const keep=DB;let names=new Set();
+  try{DB={...keep,settings:{...keep.settings},products:[],categories:JSON.parse(JSON.stringify(keep.categories||[])),brands:[],sizes:[],units:JSON.parse(JSON.stringify(keep.units||[]))};loadCatalog();names=new Set(DB.products.map(p=>String(p.name).toLowerCase().trim()))}catch(e){}finally{DB=keep}return names}
+function oldCatalogCleanup(force){const KEYC='mfe_oldcat_v1';try{if(!force&&localStorage.getItem(KEYC))return null}catch(e){}
+  const std=stdCatalogNames();if(!std.size)return null;
+  const used=new Set();(DB.vouchers||[]).forEach(v=>(v.items||[]).forEach(i=>used.add(i.pid)));(DB.adjustments||[]).forEach(a=>{used.add(a.pid);(a.items||[]).forEach(i=>used.add(i.pid))});
+  (DB.transfers||[]).forEach(x=>(x.items||[]).forEach(i=>used.add(i.pid)));
+  const old=DB.products.filter(p=>!String(p.id).startsWith('pr_')&&std.has(String(p.name).toLowerCase().trim()));
+  const keepIt=p=>used.has(p.id)||num(p.openingQty)||num(p.salePrice)||num(p.purchasePrice);
+  const rm=old.filter(p=>!keepIt(p)),hide=old.filter(p=>keepIt(p)&&p.active!==false);
+  const ids=new Set(rm.map(p=>p.id));for(const p of rm){try{pushTrash('products',p,recLabel('products',p))}catch(e){}}if(ids.size)DB.products=DB.products.filter(p=>!ids.has(p.id));
+  for(const p of hide)upsert('products',{...p,active:false});
+  if(rm.length||hide.length){logAct('Old standard product list cleaned: '+rm.length+' removed, '+hide.length+' used ones hidden');save()}
+  try{localStorage.setItem(KEYC,new Date().toISOString())}catch(e){}
+  if(rm.length||hide.length)setTimeout(()=>{try{renderApp();toast(t('Old product list removed from this device')+': '+dg(rm.length)+(hide.length?' • '+t('kept (used in bills), hidden')+': '+dg(hide.length):''))}catch(e){}},400);
+  return{removed:rm.length,hidden:hide.length,keptNames:hide.map(p=>p.name)}}

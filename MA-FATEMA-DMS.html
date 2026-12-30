@@ -1180,6 +1180,8 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Old product list removed from this device|পুরনো পণ্য তালিকা এই ডিভাইস থেকে সরানো হয়েছে
+kept (used in bills), hidden|রাখা হয়েছে (বিলে ব্যবহৃত), লুকানো
 New supplier added|নতুন সরবরাহকারী যোগ হয়েছে
 New customer added|নতুন ক্রেতা যোগ হয়েছে
 New expense head added|নতুন খরচের খাত যোগ হয়েছে
@@ -3194,6 +3196,27 @@ function kgMigrate(){const T=DB.units.find(u=>/^ton$/i.test(u.name)),K=DB.units.
 
 /* selling without stock is allowed (with an alert) */
 function negStockMigrate(){if(DB.settings.negStockV1)return;DB.settings.allowNegative=true;DB.settings.alertNegative=true;if(DB.settings.alertLow===undefined)DB.settings.alertLow=true;DB.settings.negStockV1=true;save()}
+
+/* ===== ONE-TIME CLEAN-UP ON EACH DEVICE: the old automatic standard product list =====
+   Every device used to build that list itself, each with its own record ids, so deleting it on one
+   computer could not remove another device's copy. This removes, on this device, the old standard items
+   that were never used anywhere. Items used in a bill, adjustment or with opening stock / prices are kept
+   (only hidden from the pick lists), so no information is lost. Removed items stay recoverable on the server. */
+function stdCatalogNames(){const keep=DB;let names=new Set();
+  try{DB={...keep,settings:{...keep.settings},products:[],categories:JSON.parse(JSON.stringify(keep.categories||[])),brands:[],sizes:[],units:JSON.parse(JSON.stringify(keep.units||[]))};loadCatalog();names=new Set(DB.products.map(p=>String(p.name).toLowerCase().trim()))}catch(e){}finally{DB=keep}return names}
+function oldCatalogCleanup(force){const KEYC='mfe_oldcat_v1';try{if(!force&&localStorage.getItem(KEYC))return null}catch(e){}
+  const std=stdCatalogNames();if(!std.size)return null;
+  const used=new Set();(DB.vouchers||[]).forEach(v=>(v.items||[]).forEach(i=>used.add(i.pid)));(DB.adjustments||[]).forEach(a=>{used.add(a.pid);(a.items||[]).forEach(i=>used.add(i.pid))});
+  (DB.transfers||[]).forEach(x=>(x.items||[]).forEach(i=>used.add(i.pid)));
+  const old=DB.products.filter(p=>!String(p.id).startsWith('pr_')&&std.has(String(p.name).toLowerCase().trim()));
+  const keepIt=p=>used.has(p.id)||num(p.openingQty)||num(p.salePrice)||num(p.purchasePrice);
+  const rm=old.filter(p=>!keepIt(p)),hide=old.filter(p=>keepIt(p)&&p.active!==false);
+  const ids=new Set(rm.map(p=>p.id));for(const p of rm){try{pushTrash('products',p,recLabel('products',p))}catch(e){}}if(ids.size)DB.products=DB.products.filter(p=>!ids.has(p.id));
+  for(const p of hide)upsert('products',{...p,active:false});
+  if(rm.length||hide.length){logAct('Old standard product list cleaned: '+rm.length+' removed, '+hide.length+' used ones hidden');save()}
+  try{localStorage.setItem(KEYC,new Date().toISOString())}catch(e){}
+  if(rm.length||hide.length)setTimeout(()=>{try{renderApp();toast(t('Old product list removed from this device')+': '+dg(rm.length)+(hide.length?' • '+t('kept (used in bills), hidden')+': '+dg(hide.length):''))}catch(e){}},400);
+  return{removed:rm.length,hidden:hide.length,keptNames:hide.map(p=>p.name)}}
 /* ===== LOGO GALLERY (Settings → Invoice → Logo) ===== */
 const LOGO_SVGS=[
  {id:'lg_seal',name:'Green seal — towers',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#064e3b"/></linearGradient><path id="t" d="M30 100a70 70 0 1 1 140 0"/><path id="b" d="M28 104a72 72 0 0 0 144 0"/></defs><circle cx="100" cy="100" r="96" fill="url(#g)"/><circle cx="100" cy="100" r="84" fill="none" stroke="#fbbf24" stroke-width="3"/><circle cx="100" cy="100" r="58" fill="#ecfdf5"/><g fill="#0f766e"><rect x="68" y="78" width="14" height="52" rx="2"/><rect x="86" y="62" width="14" height="68" rx="2"/><rect x="104" y="70" width="14" height="60" rx="2"/><rect x="122" y="86" width="12" height="44" rx="2"/></g><rect x="62" y="130" width="78" height="6" rx="3" fill="#fbbf24"/><text font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#fff" letter-spacing="3"><textPath href="#t" startOffset="50%" text-anchor="middle">MA-FATEMA</textPath></text><text font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#fbbf24" letter-spacing="3"><textPath href="#b" startOffset="50%" text-anchor="middle">ENTERPRISE</textPath></text></svg>`},
@@ -3542,6 +3565,7 @@ async function srvPull(){
     if(Date.now()-LAST_USERS>120000)await srvRefreshUsers();
     SRV.lastSync=new Date().toISOString();srvSave();if(!PUSHING&&CSTATE!=='signin')setCState('ok');
     if(changed&&typeof kgMigrate==='function')kgMigrate();
+    if(typeof oldCatalogCleanup==='function'){const oc=oldCatalogCleanup();if(oc&&(oc.removed||oc.hidden)){changed=true;srvDirty()}}
     if(changed)afterRemote(t('Updated with changes from another computer'));
     return changed}
   catch(e){if(e.session)srvSessionLost();else setCState(e.offline?'offline':'error',srvMsg(e));return false}
@@ -3764,7 +3788,7 @@ function csvReport({R,res}){const cols=res.cols;const q=s=>'"'+String(s??'').rep
 /* ===== BOOT ===== */
 loadDB();catalogMigrate();kgMigrate();negStockMigrate();usersMigrate();bappyUserMigrate();bnNamesMigrate();logoMigrate();srvLoad();
 try{const id=sessionStorage.getItem('mfe_user');if(id){const u=byId('users',id);if(u&&u.active!==false)ME=u}}catch(e){}
-renderApp();srvBoot();try{applyAppIcon()}catch(e){}
+if(typeof SERVER_ON==='undefined'||!SERVER_ON){try{oldCatalogCleanup()}catch(e){}}renderApp();srvBoot();try{applyAppIcon()}catch(e){}
 
 </script>
 </body></html>

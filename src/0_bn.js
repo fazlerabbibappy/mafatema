@@ -773,6 +773,8 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Old product list removed from this device|পুরনো পণ্য তালিকা এই ডিভাইস থেকে সরানো হয়েছে
+kept (used in bills), hidden|রাখা হয়েছে (বিলে ব্যবহৃত), লুকানো
 New supplier added|নতুন সরবরাহকারী যোগ হয়েছে
 New customer added|নতুন ক্রেতা যোগ হয়েছে
 New expense head added|নতুন খরচের খাত যোগ হয়েছে
