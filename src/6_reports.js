@@ -152,5 +152,5 @@ function csvReport({R,res}){const cols=res.cols;const q=s=>'"'+String(s??'').rep
 /* ===== BOOT ===== */
 loadDB();catalogMigrate();kgMigrate();negStockMigrate();usersMigrate();bappyUserMigrate();bnNamesMigrate();logoMigrate();srvLoad();
 try{const id=sessionStorage.getItem('mfe_user');if(id){const u=byId('users',id);if(u&&u.active!==false)ME=u}}catch(e){}
-if(typeof SERVER_ON==='undefined'||!SERVER_ON){try{oldCatalogCleanup()}catch(e){}}renderApp();srvBoot();try{applyAppIcon()}catch(e){}
+if(typeof SERVER_ON==='undefined'||!SERVER_ON){try{oldCatalogCleanup()}catch(e){}}try{applyDecisions()}catch(e){}renderApp();srvBoot();try{applyAppIcon()}catch(e){}try{checkUpdate()}catch(e){}
 

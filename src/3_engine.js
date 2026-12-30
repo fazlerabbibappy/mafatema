@@ -272,7 +272,7 @@ function restoreTrash(x){
   if(!Array.isArray(DB[x.coll])){toast(t('Cannot restore this item'),'err');return false}
   if(DB[x.coll].some(y=>y.id===x.rec.id)){toast(t('This record already exists'),'err');return false}
   if(x.coll==='vouchers'&&DB.vouchers.some(v=>v.kind===x.rec.kind&&v.no===x.rec.no))toast(t('Note: another entry now uses the same number')+' ('+x.rec.no+')','err');
-  DB[x.coll].push(x.rec);DB.trash=DB.trash.filter(y=>y.id!==x.id);save();logAct('Restored '+(COLL_L[x.coll]||x.coll)+': '+x.label);toast(t('Restored successfully'));return true}
+  DB[x.coll].push(x.rec);if(typeof decideUndo==='function')decideUndo(x.coll,x.rec);DB.trash=DB.trash.filter(y=>y.id!==x.id);save();logAct('Restored '+(COLL_L[x.coll]||x.coll)+': '+x.label);toast(t('Restored successfully'));return true}
 
 /* ===== PURCHASE COMMISSION ===== */
 function commStatus(range){const m={};const g=id=>m[id]=m[id]||{pid:id,now:0,later:0,adjusted:0,cash:0};

@@ -405,6 +405,7 @@ h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:cent
 <style id="pageStyle"></style>
 <style id="fontStyle"></style>
 <script>
+const APP_VER=1798610196;
 /* ===== BANGLA LANGUAGE PACK (English|বাংলা per line) ===== */
 const BN={};
 `A party with this name already exists|এই নামে একটি পার্টি আগে থেকেই আছে
@@ -1180,6 +1181,10 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Clear Activity Log|কার্যকলাপের লগ মুছুন
+Activity Log cleared|কার্যকলাপের লগ মুছে ফেলা হয়েছে
+Clear the whole Activity Log on every device? Your sales, purchases, payments and all other data stay exactly as they are. New activity will still be recorded.|সব ডিভাইসে পুরো কার্যকলাপের লগ মুছবেন? আপনার বিক্রি, ক্রয়, লেনদেন ও অন্যান্য সব তথ্য একই থাকবে। নতুন কার্যকলাপ রেকর্ড হতে থাকবে।
+A new version is ready. It will load when you finish this entry.|নতুন সংস্করণ প্রস্তুত। এই এন্ট্রি শেষ করলে লোড হবে।
 Old product list removed from this device|পুরনো পণ্য তালিকা এই ডিভাইস থেকে সরানো হয়েছে
 kept (used in bills), hidden|রাখা হয়েছে (বিলে ব্যবহৃত), লুকানো
 New supplier added|নতুন সরবরাহকারী যোগ হয়েছে
@@ -1730,7 +1735,7 @@ const sum=(a,f)=>a.reduce((s,x)=>s+num(f?f(x):x),0);
 const KEY='mfe_dms_db_v1';
 let DB=null,ME=null,MEM={};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return MEM[k]??null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){MEM[k]=v;return false}}};
-const COLLS=['commAdj','history','trash','users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','dps','sideBiz','sideItems','sideTxns','log'];
+const COLLS=['commAdj','history','trash','users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','dps','sideBiz','sideItems','sideTxns','decisions','log'];
 function hash(s){let a=0xdeadbeef^31,b=0x41c6ce57^31;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(b>>>0).toString(16).padStart(8,'0')+(a>>>0).toString(16).padStart(8,'0')}
 const pwHash=(u,p)=>hash('mfe|'+u.toLowerCase()+'|'+p);
 function seed(){
@@ -1791,9 +1796,9 @@ function pushHist(coll,rid,before,after,label){DB.history.unshift({id:uid(),coll
 function pushTrash(coll,rec,label){DB.trash.unshift({id:uid(),coll,rec:snap(rec,true),at:new Date().toISOString(),by:ME?ME.username:'-',label:label||'',reason:DEL_REASON||''});if(DB.trash.length>3000)DB.trash.length=3000}
 function upsert(c,rec){const i=DB[c].findIndex(x=>x.id===rec.id);
   if(i>=0){const old=DB[c][i];if(TRACK.has(c)&&old!==rec){const a=snap(old),b=snap(rec);['editCount','editedBy','editedAt','updatedAt','updatedBy'].forEach(k=>{delete a[k];delete b[k]});if(JSON.stringify(a)!==JSON.stringify(b)){rec.editCount=(old.editCount||0)+1;rec.editedBy=ME?ME.username:'';rec.editedAt=new Date().toISOString();pushHist(c,rec.id,old,rec,recLabel(c,rec))}}DB[c][i]=rec}
-  else{if(TRACK.has(c)&&!rec.createdAt){rec.createdAt=new Date().toISOString();rec.createdBy=rec.createdBy||(ME?ME.username:'')}DB[c].push(rec)}save()}
+  else{if(typeof decideUndo==='function')decideUndo(c,rec);if(TRACK.has(c)&&!rec.createdAt){rec.createdAt=new Date().toISOString();rec.createdBy=rec.createdBy||(ME?ME.username:'')}DB[c].push(rec)}save()}
 let DEL_REASON='';
-function removeRec(c,id){const old=DB[c].find(x=>x.id===id);if(old&&TRACK.has(c))pushTrash(c,old,recLabel(c,old));DB[c]=DB[c].filter(x=>x.id!==id);if(old)logAct('Deleted '+(typeof COLL_L!=='undefined'&&COLL_L[c]||c)+': '+recLabel(c,old)+(DEL_REASON?' — '+t('Reason')+': '+DEL_REASON:''),'delete');else save()}
+function removeRec(c,id){const old=DB[c].find(x=>x.id===id);if(old&&typeof decideOnDelete==='function')decideOnDelete(c,old);if(old&&TRACK.has(c))pushTrash(c,old,recLabel(c,old));DB[c]=DB[c].filter(x=>x.id!==id);if(old)logAct('Deleted '+(typeof COLL_L!=='undefined'&&COLL_L[c]||c)+': '+recLabel(c,old)+(DEL_REASON?' — '+t('Reason')+': '+DEL_REASON:''),'delete');else save()}
 function logType(a){a=String(a);if(/^(Created|Added|Recorded)/i.test(a))return'create';if(/^(Edited|Updated|Changed|Saved)/i.test(a))return'edit';if(/^(Deleted|Cleared|Permanently|Factory)/i.test(a))return'delete';if(/^Restored/i.test(a))return'restore';if(/^Logged/i.test(a))return'login';if(/^Print/i.test(a))return'print';return'other'}
 function logAct(a,type){DB.log.unshift({id:uid(),t:new Date().toISOString(),u:ME?ME.username:'-',a,type:type||logType(a)});if(DB.log.length>6000)DB.log.length=6000;save()}
 
@@ -2272,7 +2277,7 @@ function restoreTrash(x){
   if(!Array.isArray(DB[x.coll])){toast(t('Cannot restore this item'),'err');return false}
   if(DB[x.coll].some(y=>y.id===x.rec.id)){toast(t('This record already exists'),'err');return false}
   if(x.coll==='vouchers'&&DB.vouchers.some(v=>v.kind===x.rec.kind&&v.no===x.rec.no))toast(t('Note: another entry now uses the same number')+' ('+x.rec.no+')','err');
-  DB[x.coll].push(x.rec);DB.trash=DB.trash.filter(y=>y.id!==x.id);save();logAct('Restored '+(COLL_L[x.coll]||x.coll)+': '+x.label);toast(t('Restored successfully'));return true}
+  DB[x.coll].push(x.rec);if(typeof decideUndo==='function')decideUndo(x.coll,x.rec);DB.trash=DB.trash.filter(y=>y.id!==x.id);save();logAct('Restored '+(COLL_L[x.coll]||x.coll)+': '+x.label);toast(t('Restored successfully'));return true}
 
 /* ===== PURCHASE COMMISSION ===== */
 function commStatus(range){const m={};const g=id=>m[id]=m[id]||{pid:id,now:0,later:0,adjusted:0,cash:0};
@@ -2931,7 +2936,7 @@ function auditBar(withType,withColl){const dr=dateRange('last30',()=>draw&&draw(
   return{el:h('div',{class:'pa'},dr.el,us,ty,co),f:x=>inR((x.t||x.at||'').slice(0,10),dr.get())&&(!us.value||(x.u||x.by)===us.value)&&(!ty||!ty.value||(x.type||logType(x.a))===ty.value)&&(!co||!co.value||x.coll===co.value),set:d=>draw=d,label:dr.label}}
 SET.log=box=>{const B=auditBar(true,false);const typeB={create:'ok',edit:'warn',delete:'bad',restore:'ok'};
   box.append(h('p',{class:'hint'},'🛡 '+t('Every login, entry, edit, delete, restore and print is recorded here with user and time. It cannot be edited.')));
-  const L=searchList(box,{rows:()=>DB.log.filter(B.f),cols:[{l:'Time',v:r=>new Date(r.t).toLocaleString()},{l:'User',k:'u'},{l:'Type',f:r=>{const ty=r.type||logType(r.a);return h('span',{class:'badge '+(typeB[ty]||'')},t((LOGT.find(x=>x[0]===ty)||[0,ty])[1]))}},{l:'Activity',k:'a'}],text:r=>r.u+' '+r.a,top:h('div',{class:'pa'},B.el,btn('🖨 '+t('Print'),()=>{const rows=DB.log.filter(B.f);printReport({R:{l:'Activity Log'},F:{rangeLabel:B.label()},res:{cols:[{l:'Time',v:r=>new Date(r.t).toLocaleString()},{l:'User',k:'u'},{l:'Type',v:r=>r.type||logType(r.a)},{l:'Activity',k:'a'}],rows,nototal:1}})}))});B.set(L.draw)};
+  const L=searchList(box,{rows:()=>DB.log.filter(B.f),cols:[{l:'Time',v:r=>new Date(r.t).toLocaleString()},{l:'User',k:'u'},{l:'Type',f:r=>{const ty=r.type||logType(r.a);return h('span',{class:'badge '+(typeB[ty]||'')},t((LOGT.find(x=>x[0]===ty)||[0,ty])[1]))}},{l:'Activity',k:'a'}],text:r=>r.u+' '+r.a,top:h('div',{class:'pa'},B.el,isAdmin()?btn('🧹 '+t('Clear Activity Log'),()=>clearActivityLog(()=>L.draw()),'sm act a-del'):null,btn('🖨 '+t('Print'),()=>{const rows=DB.log.filter(B.f);printReport({R:{l:'Activity Log'},F:{rangeLabel:B.label()},res:{cols:[{l:'Time',v:r=>new Date(r.t).toLocaleString()},{l:'User',k:'u'},{l:'Type',v:r=>r.type||logType(r.a)},{l:'Activity',k:'a'}],rows,nototal:1}})}))});B.set(L.draw)};
 SET.history=box=>{const B=auditBar(false,true);
   box.append(h('p',{class:'hint'},'✏ '+t('Every time a saved entry is edited, the old and new values are kept here. Click a row to see exactly what changed.')));
   const L=searchList(box,{rows:()=>DB.history.filter(B.f),cols:[{l:'Edited At',v:r=>new Date(r.at).toLocaleString()},{l:'By',k:'by'},{l:'Section',v:r=>t(COLL_L[r.coll]||r.coll)},{l:'Entry',k:'label'},{l:'Changed Fields',v:r=>diffRows(r.before,r.after).map(d=>d.k).join(', '),cls:'mut'},
@@ -3480,6 +3485,54 @@ function secureDanger(title,warning,action){
     m.close();await new Promise(r=>setTimeout(r,700));
     if(await confirmBox(t('Excel backup downloaded')+': '+fn+'. '+t('Check that the file is saved, then continue.')+' '+warning,t('Yes, continue'))){action();}else toast(t('Cancelled — nothing was deleted.'))};
   const m=modal('🔐 '+title,box,[btn(t('Cancel'),()=>m.close(),'ghost'),btn('⬇ '+t('Download Excel Backup & Continue'),go2,'danger',{'data-submit':1})]);setTimeout(()=>pw.focus(),60)}
+/* ===== YOUR DECISIONS HOLD ON EVERY DEVICE =====
+   When a product, category, brand, size, unit or expense head is deleted, the decision is saved and synced.
+   Every device then also removes its own copy with the same name, even if that copy has a different record id
+   (for example one built by an older version). Copies used in bills are kept and only hidden, so nothing is lost.
+   Adding the same name again later, or restoring it from Deleted Data, cancels the decision. */
+const DECIDE=new Set(['products','categories','brands','sizes','units','heads']);
+const decNorm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+function decideOnDelete(c,old){if(!DECIDE.has(c)||!old||!old.name||APPLYING_DEC)return;const n=decNorm(old.name);
+  if((DB[c]||[]).some(r=>r&&r.id!==old.id&&decNorm(r.name)===n))return; /* another item with this name is kept on purpose */
+  if((DB.decisions||[]).some(d=>d.coll===c&&d.name===n))return;
+  DB.decisions.push({id:uid(),coll:c,name:n,label:old.name,code:old.code||'',at:new Date().toISOString(),by:ME?ME.username:'',reason:DEL_REASON||''})}
+function decideUndo(c,rec){if(!DECIDE.has(c)||!rec||!rec.name||!DB.decisions||!DB.decisions.length)return;const n=decNorm(rec.name);
+  const before=DB.decisions.length;DB.decisions=DB.decisions.filter(d=>!(d.coll===c&&d.name===n));return DB.decisions.length!==before}
+let APPLYING_DEC=false;
+function decInUse(c,r){
+  if(c==='products'){const id=r.id;return DB.vouchers.some(v=>(v.items||[]).some(i=>i.pid===id))||DB.adjustments.some(a=>a.pid===id||(a.items||[]).some(i=>i.pid===id))||(DB.transfers||[]).some(x=>(x.items||[]).some(i=>i.pid===id))||!!num(r.openingQty)}
+  if(c==='categories')return DB.products.some(p=>p.catId===r.id);
+  if(c==='brands')return DB.products.some(p=>p.brandId===r.id);
+  if(c==='sizes')return DB.products.some(p=>p.sizeId===r.id);
+  if(c==='units')return DB.products.some(p=>p.unit===r.id);
+  if(c==='heads')return DB.expenses.some(e=>e.headId===r.id)||!!r.sys;
+  return true}
+/* Activity Log cleared (30-12-2026 11:52, at the owner's request) — entries before the latest clear are dropped on every device; new activity is kept */
+const LOG_CLEARED_AT='2026-12-30T05:52:00.000Z';
+function logCutoff(){let c=LOG_CLEARED_AT;for(const d of DB.decisions||[])if(d.clearLog&&d.at>c)c=d.at;return c}
+function applyLogClear(){const c=logCutoff();const b=(DB.log||[]).length;DB.log=(DB.log||[]).filter(l=>l&&(l.t||'')>c);return b-DB.log.length}
+async function clearActivityLog(done){if(!isAdmin()){toast(t('Only admin can do this'),'err');return}
+  if(!await deleteBox(t('Clear the whole Activity Log on every device? Your sales, purchases, payments and all other data stay exactly as they are. New activity will still be recorded.')))return;
+  upsert('decisions',{id:'logclear',coll:'log',name:'',clearLog:true,at:new Date().toISOString(),by:ME.username,reason:DEL_REASON||''});applyLogClear();save();logAct('Cleared the activity log');toast(t('Activity Log cleared'));done&&done()}
+function applyDecisions(){const D=(DB.decisions||[]).filter(d=>!d.clearLog);let n=0;const lg=applyLogClear();if(!D.length){if(lg)save();return 0}APPLYING_DEC=true;
+  try{for(const d of D){const L=DB[d.coll];if(!Array.isArray(L))continue;
+    const hit=L.filter(r=>r&&decNorm(r.name)===d.name&&!(r.createdAt&&r.createdAt>d.at));
+    for(const r of hit){if(decInUse(d.coll,r)){if(d.coll==='products'&&r.active!==false){upsert('products',{...r,active:false});n++}continue}
+      try{pushTrash(d.coll,r,recLabel(d.coll,r))}catch(e){}DB[d.coll]=DB[d.coll].filter(x=>x!==r);n++}}}
+  finally{APPLYING_DEC=false}
+  if(n){save();logAct('Applied your earlier delete decisions on this device: '+n+' item(s)')}return n}
+
+/* ===== EVERY DEVICE RUNS THE LATEST VERSION =====
+   The app checks for a newer version when it opens, every few minutes and when you come back to it,
+   and reloads by itself (after you finish any entry you are typing). */
+let UPD_WAIT=false;
+async function checkUpdate(){if(!/^https?:/.test(location.protocol)||typeof APP_VER==='undefined')return;
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+    if(num(j.v)>APP_VER){if(ME&&typeof busyUI==='function'&&busyUI()){if(!UPD_WAIT){UPD_WAIT=true;toast('⬆ '+t('A new version is ready. It will load when you finish this entry.'))}return}
+      try{sessionStorage.setItem('mfe_upd',String(j.v))}catch(e){}location.reload()}}catch(e){}}
+setInterval(checkUpdate,5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+addEventListener('hashchange',()=>{if(UPD_WAIT){UPD_WAIT=false;setTimeout(checkUpdate,300)}});
 /* ===== SUPABASE SERVER (A.HAKIM style): server login + one row per record + server backups =====
    Data is kept in this browser too (works offline) and synced with Supabase within seconds. */
 const SRV_KEY='mfe_srv_v1';
@@ -3565,6 +3618,7 @@ async function srvPull(){
     if(Date.now()-LAST_USERS>120000)await srvRefreshUsers();
     SRV.lastSync=new Date().toISOString();srvSave();if(!PUSHING&&CSTATE!=='signin')setCState('ok');
     if(changed&&typeof kgMigrate==='function')kgMigrate();
+    if(typeof applyDecisions==='function'&&applyDecisions()){changed=true;srvDirty()}
     if(typeof oldCatalogCleanup==='function'){const oc=oldCatalogCleanup();if(oc&&(oc.removed||oc.hidden)){changed=true;srvDirty()}}
     if(changed)afterRemote(t('Updated with changes from another computer'));
     return changed}
@@ -3788,7 +3842,7 @@ function csvReport({R,res}){const cols=res.cols;const q=s=>'"'+String(s??'').rep
 /* ===== BOOT ===== */
 loadDB();catalogMigrate();kgMigrate();negStockMigrate();usersMigrate();bappyUserMigrate();bnNamesMigrate();logoMigrate();srvLoad();
 try{const id=sessionStorage.getItem('mfe_user');if(id){const u=byId('users',id);if(u&&u.active!==false)ME=u}}catch(e){}
-if(typeof SERVER_ON==='undefined'||!SERVER_ON){try{oldCatalogCleanup()}catch(e){}}renderApp();srvBoot();try{applyAppIcon()}catch(e){}
+if(typeof SERVER_ON==='undefined'||!SERVER_ON){try{oldCatalogCleanup()}catch(e){}}try{applyDecisions()}catch(e){}renderApp();srvBoot();try{applyAppIcon()}catch(e){}try{checkUpdate()}catch(e){}
 
 </script>
 </body></html>

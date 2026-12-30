@@ -19,7 +19,7 @@ const sum=(a,f)=>a.reduce((s,x)=>s+num(f?f(x):x),0);
 const KEY='mfe_dms_db_v1';
 let DB=null,ME=null,MEM={};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return MEM[k]??null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){MEM[k]=v;return false}}};
-const COLLS=['commAdj','history','trash','users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','dps','sideBiz','sideItems','sideTxns','log'];
+const COLLS=['commAdj','history','trash','users','categories','brands','sizes','units','products','parties','accounts','outlets','heads','expenses','vouchers','payments','adjustments','transfers','staff','loans','loanPays','dps','sideBiz','sideItems','sideTxns','decisions','log'];
 function hash(s){let a=0xdeadbeef^31,b=0x41c6ce57^31;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(b>>>0).toString(16).padStart(8,'0')+(a>>>0).toString(16).padStart(8,'0')}
 const pwHash=(u,p)=>hash('mfe|'+u.toLowerCase()+'|'+p);
 function seed(){
@@ -80,9 +80,9 @@ function pushHist(coll,rid,before,after,label){DB.history.unshift({id:uid(),coll
 function pushTrash(coll,rec,label){DB.trash.unshift({id:uid(),coll,rec:snap(rec,true),at:new Date().toISOString(),by:ME?ME.username:'-',label:label||'',reason:DEL_REASON||''});if(DB.trash.length>3000)DB.trash.length=3000}
 function upsert(c,rec){const i=DB[c].findIndex(x=>x.id===rec.id);
   if(i>=0){const old=DB[c][i];if(TRACK.has(c)&&old!==rec){const a=snap(old),b=snap(rec);['editCount','editedBy','editedAt','updatedAt','updatedBy'].forEach(k=>{delete a[k];delete b[k]});if(JSON.stringify(a)!==JSON.stringify(b)){rec.editCount=(old.editCount||0)+1;rec.editedBy=ME?ME.username:'';rec.editedAt=new Date().toISOString();pushHist(c,rec.id,old,rec,recLabel(c,rec))}}DB[c][i]=rec}
-  else{if(TRACK.has(c)&&!rec.createdAt){rec.createdAt=new Date().toISOString();rec.createdBy=rec.createdBy||(ME?ME.username:'')}DB[c].push(rec)}save()}
+  else{if(typeof decideUndo==='function')decideUndo(c,rec);if(TRACK.has(c)&&!rec.createdAt){rec.createdAt=new Date().toISOString();rec.createdBy=rec.createdBy||(ME?ME.username:'')}DB[c].push(rec)}save()}
 let DEL_REASON='';
-function removeRec(c,id){const old=DB[c].find(x=>x.id===id);if(old&&TRACK.has(c))pushTrash(c,old,recLabel(c,old));DB[c]=DB[c].filter(x=>x.id!==id);if(old)logAct('Deleted '+(typeof COLL_L!=='undefined'&&COLL_L[c]||c)+': '+recLabel(c,old)+(DEL_REASON?' — '+t('Reason')+': '+DEL_REASON:''),'delete');else save()}
+function removeRec(c,id){const old=DB[c].find(x=>x.id===id);if(old&&typeof decideOnDelete==='function')decideOnDelete(c,old);if(old&&TRACK.has(c))pushTrash(c,old,recLabel(c,old));DB[c]=DB[c].filter(x=>x.id!==id);if(old)logAct('Deleted '+(typeof COLL_L!=='undefined'&&COLL_L[c]||c)+': '+recLabel(c,old)+(DEL_REASON?' — '+t('Reason')+': '+DEL_REASON:''),'delete');else save()}
 function logType(a){a=String(a);if(/^(Created|Added|Recorded)/i.test(a))return'create';if(/^(Edited|Updated|Changed|Saved)/i.test(a))return'edit';if(/^(Deleted|Cleared|Permanently|Factory)/i.test(a))return'delete';if(/^Restored/i.test(a))return'restore';if(/^Logged/i.test(a))return'login';if(/^Print/i.test(a))return'print';return'other'}
 function logAct(a,type){DB.log.unshift({id:uid(),t:new Date().toISOString(),u:ME?ME.username:'-',a,type:type||logType(a)});if(DB.log.length>6000)DB.log.length=6000;save()}
 

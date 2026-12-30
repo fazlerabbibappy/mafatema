@@ -83,6 +83,7 @@ async function srvPull(){
     if(Date.now()-LAST_USERS>120000)await srvRefreshUsers();
     SRV.lastSync=new Date().toISOString();srvSave();if(!PUSHING&&CSTATE!=='signin')setCState('ok');
     if(changed&&typeof kgMigrate==='function')kgMigrate();
+    if(typeof applyDecisions==='function'&&applyDecisions()){changed=true;srvDirty()}
     if(typeof oldCatalogCleanup==='function'){const oc=oldCatalogCleanup();if(oc&&(oc.removed||oc.hidden)){changed=true;srvDirty()}}
     if(changed)afterRemote(t('Updated with changes from another computer'));
     return changed}

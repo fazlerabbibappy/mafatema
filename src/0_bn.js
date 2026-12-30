@@ -773,6 +773,10 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Clear Activity Log|কার্যকলাপের লগ মুছুন
+Activity Log cleared|কার্যকলাপের লগ মুছে ফেলা হয়েছে
+Clear the whole Activity Log on every device? Your sales, purchases, payments and all other data stay exactly as they are. New activity will still be recorded.|সব ডিভাইসে পুরো কার্যকলাপের লগ মুছবেন? আপনার বিক্রি, ক্রয়, লেনদেন ও অন্যান্য সব তথ্য একই থাকবে। নতুন কার্যকলাপ রেকর্ড হতে থাকবে।
+A new version is ready. It will load when you finish this entry.|নতুন সংস্করণ প্রস্তুত। এই এন্ট্রি শেষ করলে লোড হবে।
 Old product list removed from this device|পুরনো পণ্য তালিকা এই ডিভাইস থেকে সরানো হয়েছে
 kept (used in bills), hidden|রাখা হয়েছে (বিলে ব্যবহৃত), লুকানো
 New supplier added|নতুন সরবরাহকারী যোগ হয়েছে
