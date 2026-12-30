@@ -7,14 +7,14 @@ function headCfg(){return{coll:'heads',title:'Expense Head',mod:'expenses',field
 function expenseModal(rec,done,scopeDef){
   const d=rec?{...rec}:{id:uid(),date:today(),scope:scopeDef||'outlet',headId:'',amount:'',acc:scopeDef&&scopeDef!=='outlet'?(byId('sideBiz',scopeDef)||{}).acc||defAcc():defAcc(),note:'',outletId:'o_main'};
   if(d.src){toast(d.src==='dps'?t('This entry comes from DPS & Fixed Deposits. Edit or delete it there.'):t('This entry comes from the salary sheet. Edit it there.'),'err');return}
-  const fScope=select(scopeOpts(),d.scope);const cHead=combo({items:()=>DB.heads.filter(x=>x.scope===fScope.value&&!x.sys).map(x=>({v:x.id,l:nm(x)})),value:d.headId,allowEmpty:false});
+  const fScope=select(scopeOpts(),d.scope);const cHead=combo({items:()=>DB.heads.filter(x=>x.scope===fScope.value&&!x.sys).map(x=>({v:x.id,l:nm(x)})),value:d.headId,allowEmpty:false,onAdd:headAdder(()=>fScope.value),addLabel:'Add new head'});
   fScope.addEventListener('change',()=>cHead.set(''));
   const fDate=h('input',{type:'date',class:'inp',value:d.date}),fAmt=numInp(d.amount),cAcc=combo({items:accItems,value:d.acc,allowEmpty:false}),fNote=h('input',{class:'inp',value:d.note||''});
   const addHead=btn('+',()=>editModal({...headCfg(),defaults:{scope:fScope.value}},null,r=>{fScope.value=r.scope;cHead.set(r.id)}),'sm',{tabindex:-1,title:t('Add new head')});
   const L=(l,e,s)=>h('label',{class:'fld'+(s?' span2':'')},h('span',null,t(l)),e);
   const body=h('div',null,h('div',{class:'fgrid'},L('Date',fDate),L('Business / Outlet',fScope),h('label',{class:'fld'},h('span',null,t('Expense Head')),h('div',{style:{display:'flex',gap:'4px'}},cHead.el,addHead)),L('Amount',fAmt),L('Paid from Account',cAcc.el),L('Note / Details',fNote)),
     h('p',{class:'hint'},'💡 '+t('Enter a negative amount (e.g. -500) for an earning under this head — for example scrap sale or commission received. It will reduce the expense and add money to the account.')));
-  const save=again=>{if(!cHead.get()){toast(t('Select expense head'),'err');cHead.el.focus();return}if(!num(fAmt.value)){toast(t('Enter amount'),'err');fAmt.focus();return}
+  const save=again=>{cHead.commit();if(!cHead.get()){toast(t('Select expense head'),'err');cHead.el.focus();return}if(!num(fAmt.value)){toast(t('Enter amount'),'err');fAmt.focus();return}
     const out={...d,date:fDate.value||today(),scope:fScope.value,headId:cHead.get(),amount:num(fAmt.value),acc:cAcc.get(),note:fNote.value.trim(),createdAt:d.createdAt||new Date().toISOString(),createdBy:d.createdBy||ME.username};
     upsert('expenses',out);logAct((rec?'Edited':'Added')+' expense '+nm(byId('heads',out.headId))+' '+fmt(out.amount));toast(t('Saved successfully'));done&&done();
     if(again){d.id=uid();delete d.createdAt;fAmt.value='';fNote.value='';cHead.el.focus()}else m.close()};
@@ -272,7 +272,7 @@ function commAdjModal(rec,done){
   const accL=h('label',{class:'fld'},h('span',null,t('Received into Account')),cA.el);const syn=()=>accL.style.display=fM.value==='cash'?'':'none';fM.addEventListener('change',syn);syn();
   const L=(l,e,s)=>h('label',{class:'fld'+(s?' span2':'')},h('span',null,t(l)),e);
   const m=modal(t('Adjust / Receive Commission'),h('div',null,h('div',{class:'fgrid'},L('Date',fD),L('Supplier',cP.el),h('div',{class:'fld span2'},info),L('Amount',fA),L('How is it settled?',fM),accL,L('Reference',fR),L('Note',fN,1))),[btn(t('Cancel'),()=>m.close(),'ghost'),btn(t('Save'),()=>{
-    if(!cP.get()){toast(t('Please select a party'),'err');return}if(!num(fA.value)){toast(t('Enter amount'),'err');return}
+    cP.commit();if(!cP.get()){toast(t('Please select a party'),'err');return}if(!num(fA.value)){toast(t('Enter amount'),'err');return}
     const out={...d,date:fD.value||today(),partyId:cP.get(),amount:num(fA.value),mode:fM.value,acc:fM.value==='cash'?cA.get():'',ref:fR.value.trim(),note:fN.value.trim(),createdAt:d.createdAt||new Date().toISOString(),createdBy:d.createdBy||ME.username};
     upsert('commAdj',out);logAct((rec&&rec.id?'Edited':'Recorded')+' commission settlement '+partyName(out.partyId)+' '+fmt(out.amount));toast(t('Saved successfully'));m.close();done&&done()},'pri',{'data-submit':1})],{wide:true});
   sh();setTimeout(()=>(d.partyId?fA:cP.el).focus(),60);

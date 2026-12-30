@@ -55,7 +55,10 @@ function shortN(n){n=Math.round(n);if(n>=1e7)return dg((n/1e7).toFixed(1))+(isBn
 
 /* ===== VOUCHER (Sale / Purchase / Returns) ===== */
 function prodItems(){const sm=stockMap();return DB.products.filter(p=>p.active!==false).map(p=>({v:p.id,l:nm(p),s:prodSub(p)+' • '+t('Stock')+': '+fq(sm[p.id]||0)+' '+unitName(p.unit),k:(p.code||'')+' '+p.name+' '+(p.nameBn||'')}))}
-function partyAdder(type){return(name,done)=>{const c=partyCfg(type||'customer');editModal({...c,defaults:()=>({...c.defaults(),name})},null,r=>{logAct('New party '+r.name);done(r.id)})}}
+function partyAdder(type){return(name,done)=>{type=type||'customer';const ex=DB.parties.find(p=>(p.type===type||p.type==='both')&&p.name.toLowerCase()===name.toLowerCase());if(ex){done(ex.id);return}
+  const r={id:uid(),type,name,openingType:type==='supplier'?'cr':'dr',createdAt:new Date().toISOString(),createdBy:ME.username};upsert('parties',r);logAct('New party '+name);toast((type==='supplier'?t('New supplier added'):t('New customer added'))+': '+name);done(r.id)}}
+function headAdder(scope){return(name,done)=>{const sc=typeof scope==='function'?scope():(scope||'outlet');const ex=DB.heads.find(x=>!x.sys&&x.scope===sc&&nm(x).toLowerCase()===name.toLowerCase());if(ex){done(ex.id);return}
+  const r={id:uid(),name,scope:sc,createdAt:new Date().toISOString(),createdBy:ME.username};upsert('heads',r);logAct('New expense head '+name);toast(t('New expense head added')+': '+name);done(r.id)}}
 function partyItemsFor(type){return()=>DB.parties.filter(p=>!type||p.type===type||p.type==='both').map(p=>({v:p.id,l:nm(p)+(p.phone?' — '+p.phone:''),s:[p.address,t('Bal')+': '+balTxt(partyBalance(p.id),true)].filter(Boolean).join(' • '),k:p.name+' '+(p.nameBn||'')}))}
 const accItems=()=>DB.accounts.filter(a=>a.active!==false).map(a=>({v:a.id,l:nm(a)+(a.id===DB.settings.defaultAcc?' ⭐':''),s:(a.type==='cash'?t('Cash'):t('Bank'))+(a.accNo?' • '+a.accNo:''),k:[a.bank,a.accNo,a.accTitle].join(' ')}));
 function quickParty(type,done){editModal(partyCfg(type),null,done)}
@@ -131,7 +134,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   setTimeout(()=>{(old?fDate:rows[0].cP.el).focus()},60);
   function doSave(print){
     const items=rows.filter(r=>r.pid&&num(r.qtyEl.value)).map(r=>({pid:r.pid,qty:num(r.qtyEl.value),rate:num(r.rateEl.value),amount:r2(num(r.qtyEl.value)*num(r.rateEl.value))}));
-    if(!cParty.get()){toast(t('Please select a party'),'err');cParty.el.focus();return}
+    cParty.commit();if(!cParty.get()){toast(t('Please select a party'),'err');cParty.el.focus();return}
     if(!items.length){toast(t('Add at least one item with quantity'),'err');return}
     const no=fNo.value.trim();if(!no){toast(t('Number is required'),'err');return}
     if(DB.vouchers.some(x=>x.kind===kind&&x.no===no&&x.id!==d.id)){toast(t('This number already exists'),'err');fNo.focus();return}
@@ -260,7 +263,7 @@ function payForm(rec,type,done,opt){opt=opt||{};
   const L=(l,e,s)=>h('label',{class:'fld'+(s?' span2':'')},h('span',null,t(l)),e);
   const body=h('div',null,h('div',{class:'fgrid'},L('Type',fType),L('Date',fDate),L('Receipt No',fNo),L('Party',cP.el),h('div',{class:'fld span2'},info,balBox),L('Amount',fAmt),L('Discount / Adjustment',fDisc),L('Account',cA.el),fLot?L('Stock Lot',fLot):null,L('Method',fM),L('Cheque / Txn Ref',fRef),L('Note',fNote,1)));
   [fAmt,fDisc].forEach(x=>x.addEventListener('input',sh));fType.addEventListener('change',sh);sh();
-  const save=print=>{if(!cP.get()){toast(t('Please select a party'),'err');return}if(!num(fAmt.value)&&!num(fDisc.value)){toast(t('Enter amount'),'err');fAmt.focus();return}
+  const save=print=>{cP.commit();if(!cP.get()){toast(t('Please select a party'),'err');return}if(!num(fAmt.value)&&!num(fDisc.value)){toast(t('Enter amount'),'err');fAmt.focus();return}
     const bb=partyBalance(cP.get(),null,d.id);const out={...d,type:fType.value,date:fDate.value||today(),no:fNo.value.trim()||nextNo('pay'),partyId:cP.get(),amount:num(fAmt.value),discount:num(fDisc.value),acc:cA.get(),method:fM.value,refNo:fRef.value.trim(),note:fNote.value.trim(),lotId:fLot?fLot.value:(d.lotId||''),createdAt:d.createdAt||new Date().toISOString(),createdBy:d.createdBy||ME.username};
     upsert('payments',out);logAct((rec?'Edited':'Recorded')+' payment '+out.no+' '+fmt(out.amount));toast(t('Saved successfully'));m.close();done&&done();const rp={...out,balBefore:bb};if(print)printReceipt(rp);else if(DB.settings.autoPrintPopup!==false)setTimeout(()=>previewReceipt(rp,{afterSave:true}),120)};
   const m=modal(t(d.type==='receive'?'Receive from Customer':'Pay to Supplier'),body,[btn(t('Cancel'),()=>m.close(),'ghost'),btn('🖨 '+t('Save & Print'),()=>save(true)),btn('💾 '+t('Save'),()=>save(false),'pri',{'data-submit':1})],{wide:true});

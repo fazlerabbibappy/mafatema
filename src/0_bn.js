@@ -773,6 +773,10 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+New supplier added|নতুন সরবরাহকারী যোগ হয়েছে
+New customer added|নতুন ক্রেতা যোগ হয়েছে
+New expense head added|নতুন খরচের খাত যোগ হয়েছে
+Add new head|নতুন খাত যোগ
 Add new|নতুন যোগ
 Add new supplier|নতুন সরবরাহকারী যোগ
 Add new customer|নতুন ক্রেতা যোগ

@@ -163,8 +163,13 @@ function combo({items,value='',ph,onSelect,allowEmpty=true,cls='',onEmptyEnter,w
       else if(open){e.preventDefault();e.stopPropagation()}
     }
   });
+  /* typed text that matches nothing: pick the exact match, or create it as new (onAdd) */
+  function commit(){const q=inp.value.trim();if(!q||q===lab(cur))return;const ql=q.toLowerCase();const all=items();const ex=all.find(x=>String(x.l).toLowerCase()===ql||String(x.l).toLowerCase().split(' — ')[0]===ql);
+    if(ex){cur=ex.v;inp.value=ex.l;inp.dataset.v=cur;onSelect&&onSelect(cur,ex);return}
+    if(onAdd)onAdd(q,v=>{if(!v)return;cur=v;inp.value=lab(v);inp.dataset.v=v;onSelect&&onSelect(v,items().find(x=>x.v===v))})}
+  inp.addEventListener('change',commit);
   inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===inp)return;hide();if(inp.value.trim()===''&&allowEmpty){if(cur){cur='';inp.dataset.v='';onSelect&&onSelect('',null)}}else inp.value=lab(cur)},150));
-  const api={el:inp,get:()=>cur,set:v=>{cur=v||'';inp.value=lab(cur);inp.dataset.v=cur},hide,refresh:()=>{inp.value=lab(cur)}};
+  const api={el:inp,commit,get:()=>cur,set:v=>{cur=v||'';inp.value=lab(cur);inp.dataset.v=cur},hide,refresh:()=>{inp.value=lab(cur)}};
   inp._combo=api;return api;
 }
 
@@ -192,7 +197,7 @@ function buildForm(fields,data,cls=''){
   fields.forEach(f=>{
     if(f.type==='section'){grid.append(h('div',{class:'fld span2',style:{marginTop:'6px',color:'var(--pri)',fontWeight:'600',borderBottom:'1px solid var(--bd)',paddingBottom:'3px'}},t(f.l)));return}
     let el,get;const v=data[f.k]??f.def??'';
-    if(f.type==='combo'){const c=combo({items:f.items,value:v,allowEmpty:!f.req,onSelect:f.onSelect});el=c.el;get=()=>c.get();ctl[f.k]={el,get,c}}
+    if(f.type==='combo'){const c=combo({items:f.items,value:v,allowEmpty:!f.req,onSelect:f.onSelect,onAdd:f.onAdd,addLabel:f.addLabel});el=c.el;get=()=>c.get();ctl[f.k]={el,get,c}}
     else if(f.type==='select'){el=select(typeof f.opts==='function'?f.opts():f.opts,v);if(f.onChange)el.addEventListener('change',()=>f.onChange(el.value));get=()=>el.value}
     else if(f.type==='check'){el=h('input',{type:'checkbox'});el.checked=!!v;get=()=>el.checked}
     else if(f.type==='textarea'){el=h('textarea',{class:'inp',rows:f.rows||2});el.value=v;get=()=>el.value.trim()}
