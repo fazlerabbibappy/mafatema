@@ -773,6 +773,10 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Add new|নতুন যোগ
+Add new supplier|নতুন সরবরাহকারী যোগ
+Add new customer|নতুন ক্রেতা যোগ
+Add new party|নতুন পার্টি যোগ
 Start a stock lot first|প্রথমে একটি স্টক লট খুলুন
 Which stock lot?|কোন স্টক লট?
 Party (Buyer / Supplier)|পার্টি (ক্রেতা / সরবরাহকারী)

@@ -395,6 +395,7 @@ h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:cent
 .sb-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sb-m small{display:block;font-size:11.5px;opacity:.7}.sb-m b{font-size:14.5px}.sb-f{font-size:12px}
 .lot-qas{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.lot-qas .qa{min-height:72px;padding:14px}.lot-qas .qa-ic{width:44px;height:44px;font-size:22px}.lot-qas .qa-t b{font-size:15.5px}
 .lot-pick{display:grid;gap:10px}
+.cd-it.cd-add{color:var(--pri);font-weight:600;border-top:1px dashed var(--bd)}
 </style>
 </head>
 <body>
@@ -1179,6 +1180,10 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Add new|নতুন যোগ
+Add new supplier|নতুন সরবরাহকারী যোগ
+Add new customer|নতুন ক্রেতা যোগ
+Add new party|নতুন পার্টি যোগ
 Start a stock lot first|প্রথমে একটি স্টক লট খুলুন
 Which stock lot?|কোন স্টক লট?
 Party (Buyer / Supplier)|পার্টি (ক্রেতা / সরবরাহকারী)
@@ -1836,17 +1841,17 @@ let OPEN_COMBO=null;
 function closeCombos(){if(OPEN_COMBO)OPEN_COMBO.hide()}
 addEventListener('scroll',e=>{if(OPEN_COMBO&&!(e.target.classList&&e.target.classList.contains('combo-dd')))closeCombos()},true);
 addEventListener('resize',closeCombos);
-function combo({items,value='',ph,onSelect,allowEmpty=true,cls='',onEmptyEnter,width}){
+function combo({items,value='',ph,onSelect,allowEmpty=true,cls='',onEmptyEnter,width,onAdd,addLabel}){
   const inp=h('input',{class:'inp combo-in '+cls,placeholder:ph||t('Type to search...'),autocomplete:'off',spellcheck:'false'});
   const dd=h('div',{class:'combo-dd'});
   let cur=value||'',list=[],hi=0,nav=false;
   const lab=v=>{if(!v)return'';const it=items().find(x=>x.v===v);return it?it.l:''};
   inp.value=lab(cur);inp.dataset.v=cur;
-  function render(q){const toks=String(q||'').toLowerCase().split(/\s+/).filter(Boolean);list=items().filter(it=>{const s=(it.l+' '+(it.s||'')+' '+(it.k||'')).toLowerCase();return toks.every(x=>s.includes(x))}).slice(0,100);hi=q?0:Math.max(0,list.findIndex(x=>x.v===cur));dd.innerHTML='';if(!list.length)dd.append(h('div',{class:'cd-empty'},t('No match')));list.forEach((it,i)=>dd.append(h('div',{class:'cd-it'+(i===hi?' hi':''),onmousedown:e=>{e.preventDefault();pick(i);focusNext(inp)}},h('div',null,it.l),it.s?h('small',null,drcr(it.s)):null)))}
+  function render(q){const toks=String(q||'').toLowerCase().split(/\s+/).filter(Boolean);list=items().filter(it=>{const s=(it.l+' '+(it.s||'')+' '+(it.k||'')).toLowerCase();return toks.every(x=>s.includes(x))}).slice(0,100);const qq=String(q||'').trim();if(onAdd&&qq&&!list.some(x=>String(x.l).toLowerCase().split(' — ')[0]===qq.toLowerCase()))list.push({v:'',add:qq,l:'➕ '+t(addLabel||'Add new')+': “'+qq+'”'});hi=q?0:Math.max(0,list.findIndex(x=>x.v===cur));dd.innerHTML='';if(!list.length)dd.append(h('div',{class:'cd-empty'},t('No match')));list.forEach((it,i)=>dd.append(h('div',{class:'cd-it'+(it.add?' cd-add':'')+(i===hi?' hi':''),onmousedown:e=>{e.preventDefault();pick(i);if(!it.add)focusNext(inp)}},h('div',null,it.l),it.s?h('small',null,drcr(it.s)):null)))}
   function show(){if(OPEN_COMBO&&OPEN_COMBO!==api)OPEN_COMBO.hide();document.body.append(dd);const r=inp.getBoundingClientRect();dd.style.left=Math.max(4,Math.min(r.left,innerWidth-Math.max(r.width,width||280)-6))+'px';dd.style.width=Math.max(r.width,width||280)+'px';const below=innerHeight-r.bottom;if(below<230&&r.top>below){dd.style.top='';dd.style.bottom=(innerHeight-r.top+2)+'px'}else{dd.style.bottom='';dd.style.top=(r.bottom+2)+'px'}dd.style.display='block';OPEN_COMBO=api;const e=dd.children[hi];e&&e.scrollIntoView({block:'nearest'})}
   function hide(){dd.style.display='none';dd.remove();if(OPEN_COMBO===api)OPEN_COMBO=null;nav=false}
   const isOpen=()=>dd.isConnected&&dd.style.display==='block';
-  function pick(i){const it=list[i];if(!it)return;cur=it.v;inp.value=it.l;inp.dataset.v=cur;hide();onSelect&&onSelect(cur,it)}
+  function pick(i){const it=list[i];if(!it)return;if(it.add){hide();inp.value=lab(cur);onAdd(it.add,v=>{if(!v)return;cur=v;inp.value=lab(v);inp.dataset.v=v;onSelect&&onSelect(v,items().find(x=>x.v===v));setTimeout(()=>focusNext(inp),50)});return}cur=it.v;inp.value=it.l;inp.dataset.v=cur;hide();onSelect&&onSelect(cur,it)}
   function hl(){[...dd.children].forEach((e,i)=>e.classList.toggle('hi',i===hi));const e=dd.children[hi];e&&e.scrollIntoView({block:'nearest'})}
   let justF=false;inp.addEventListener('focus',()=>{try{inp.select()}catch(e){}justF=true});inp.addEventListener('mouseup',e=>{if(justF){e.preventDefault();justF=false}});inp.addEventListener('keydown',()=>{justF=false},true);
   inp.addEventListener('input',()=>{render(inp.value);show()});
@@ -1859,7 +1864,7 @@ function combo({items,value='',ph,onSelect,allowEmpty=true,cls='',onEmptyEnter,w
     else if(e.key==='Tab'){if(open){if(inp.value.trim()&&list.length)pick(hi);else hide()}}
     else if(e.key==='Enter'){
       if(inp.value.trim()===''&&!nav){if(allowEmpty&&cur){cur='';inp.dataset.v='';onSelect&&onSelect('',null)}hide();if(onEmptyEnter){e.preventDefault();e.stopPropagation();onEmptyEnter();return}return}
-      if(open&&list.length&&(inp.value.trim()!==''||nav)){e.preventDefault();e.stopPropagation();pick(hi);focusNext(inp)}
+      if(open&&list.length&&(inp.value.trim()!==''||nav)){e.preventDefault();e.stopPropagation();const ad=list[hi]&&list[hi].add;pick(hi);if(!ad)focusNext(inp)}
       else if(open){e.preventDefault();e.stopPropagation()}
     }
   });
@@ -2347,6 +2352,7 @@ function shortN(n){n=Math.round(n);if(n>=1e7)return dg((n/1e7).toFixed(1))+(isBn
 
 /* ===== VOUCHER (Sale / Purchase / Returns) ===== */
 function prodItems(){const sm=stockMap();return DB.products.filter(p=>p.active!==false).map(p=>({v:p.id,l:nm(p),s:prodSub(p)+' • '+t('Stock')+': '+fq(sm[p.id]||0)+' '+unitName(p.unit),k:(p.code||'')+' '+p.name+' '+(p.nameBn||'')}))}
+function partyAdder(type){return(name,done)=>{const c=partyCfg(type||'customer');editModal({...c,defaults:()=>({...c.defaults(),name})},null,r=>{logAct('New party '+r.name);done(r.id)})}}
 function partyItemsFor(type){return()=>DB.parties.filter(p=>!type||p.type===type||p.type==='both').map(p=>({v:p.id,l:nm(p)+(p.phone?' — '+p.phone:''),s:[p.address,t('Bal')+': '+balTxt(partyBalance(p.id),true)].filter(Boolean).join(' • '),k:p.name+' '+(p.nameBn||'')}))}
 const accItems=()=>DB.accounts.filter(a=>a.active!==false).map(a=>({v:a.id,l:nm(a)+(a.id===DB.settings.defaultAcc?' ⭐':''),s:(a.type==='cash'?t('Cash'):t('Bank'))+(a.accNo?' • '+a.accNo:''),k:[a.bank,a.accNo,a.accTitle].join(' ')}));
 function quickParty(type,done){editModal(partyCfg(type),null,done)}
@@ -2359,7 +2365,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   const fDate=h('input',{type:'date',class:'inp',value:d.date}),fNo=h('input',{class:'inp',value:d.no});
   const pInfo=h('div',{class:'pinfo'});
   const fRef=h('input',{class:'inp',value:d.ref||'',placeholder:kind.includes('ret')?t('Original invoice no'):''});
-  const cParty=combo({items:partyItemsFor(K.party),value:d.partyId,allowEmpty:false,onSelect:()=>{showParty();calc()}});
+  const cParty=combo({items:partyItemsFor(K.party),value:d.partyId,allowEmpty:false,onSelect:()=>{showParty();calc()},onAdd:can('parties',2)?partyAdder(K.party):null,addLabel:K.party==='supplier'?'Add new supplier':'Add new customer'});
   if(typeof VOUCHER_LOT!=='undefined')VOUCHER_LOT=null;
   const fOutlet=select(DB.outlets.filter(o=>o.status!=='closed'||o.id===d.outletId).map(o=>[o.id,(o.kind==='lot'?'📦 '+t('Stock Lot')+': ':'')+nm(o)]),d.outletId);fOutlet.addEventListener('change',()=>rows.forEach(r=>r.upd&&r.upd()));
   const walk=h('div',{class:'fgrid c3',style:{marginTop:'8px'}});
@@ -2540,7 +2546,7 @@ function payForm(rec,type,done,opt){opt=opt||{};
   const LOTS=typeof lots==='function'?lots().filter(o=>lotOpen(o)||o.id===d.lotId):[];const fLot=LOTS.length?select([['',t('Main business (no lot)')],...LOTS.map(o=>[o.id,'📦 '+nm(o)])],d.lotId||''):null;
   const fType=select([['receive',t('Receive (from customer)')],['pay',t('Pay (to supplier)')]],d.type);
   const info=h('div',{class:'pinfo'});
-  const cP=combo({items:partyItemsFor(''),value:d.partyId,allowEmpty:false,onSelect:()=>sh()});
+  const cP=combo({items:partyItemsFor(''),value:d.partyId,allowEmpty:false,onSelect:()=>sh(),onAdd:can('parties',2)?(n,dn)=>partyAdder(fType.value==='pay'?'supplier':'customer')(n,dn):null,addLabel:'Add new party'});
   const balBox=h('div',{class:'kpis',style:{gridTemplateColumns:'repeat(3,minmax(0,1fr))',margin:'2px 0 0'}});
   const sh=()=>{balBox.innerHTML='';info.textContent='';if(!cP.get()){balBox.append(h('div',{class:'hint',style:{gridColumn:'1/-1'}},t('Type the party name, mobile or area and press Enter to select. Nothing is saved until you press Save.')));return}
     const p=byId('parties',cP.get());const b=partyBalance(cP.get(),null,d.id);const a=num(fAmt.value)+num(fDisc.value);const nb=fType.value==='receive'?b-a:b+a;
@@ -2940,7 +2946,7 @@ ROUTES.commission=v=>{
 };
 function commAdjModal(rec,done){
   const d=rec&&rec.id?{...rec}:{id:uid(),date:today(),partyId:'',amount:'',mode:'adjust',acc:defAcc(),ref:'',note:'',...(rec||{})};
-  const info=h('div',{class:'pinfo'});const cP=combo({items:partyItemsFor('supplier'),value:d.partyId,allowEmpty:false,onSelect:()=>sh()});
+  const info=h('div',{class:'pinfo'});const cP=combo({items:partyItemsFor('supplier'),value:d.partyId,allowEmpty:false,onSelect:()=>sh(),onAdd:can('parties',2)?partyAdder('supplier'):null,addLabel:'Add new supplier'});
   const sh=()=>{info.textContent=cP.get()?t('Pending commission')+': '+tk(commPendingOf(cP.get())+(rec&&rec.id&&rec.partyId===cP.get()?num(rec.amount):0))+' • '+t('Current balance')+': '+balTxt(partyBalance(cP.get())):''};
   const fD=h('input',{type:'date',class:'inp',value:d.date}),fA=numInp(d.amount),fM=select([['adjust',t('Adjust with supplier balance (reduce payable)')],['cash',t('Received in cash / bank')]],d.mode),cA=combo({items:accItems,value:d.acc,allowEmpty:false}),fR=h('input',{class:'inp',value:d.ref||'',placeholder:t('e.g. company credit note no')}),fN=h('input',{class:'inp',value:d.note||''});
   const accL=h('label',{class:'fld'},h('span',null,t('Received into Account')),cA.el);const syn=()=>accL.style.display=fM.value==='cash'?'':'none';fM.addEventListener('change',syn);syn();

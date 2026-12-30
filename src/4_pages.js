@@ -55,6 +55,7 @@ function shortN(n){n=Math.round(n);if(n>=1e7)return dg((n/1e7).toFixed(1))+(isBn
 
 /* ===== VOUCHER (Sale / Purchase / Returns) ===== */
 function prodItems(){const sm=stockMap();return DB.products.filter(p=>p.active!==false).map(p=>({v:p.id,l:nm(p),s:prodSub(p)+' • '+t('Stock')+': '+fq(sm[p.id]||0)+' '+unitName(p.unit),k:(p.code||'')+' '+p.name+' '+(p.nameBn||'')}))}
+function partyAdder(type){return(name,done)=>{const c=partyCfg(type||'customer');editModal({...c,defaults:()=>({...c.defaults(),name})},null,r=>{logAct('New party '+r.name);done(r.id)})}}
 function partyItemsFor(type){return()=>DB.parties.filter(p=>!type||p.type===type||p.type==='both').map(p=>({v:p.id,l:nm(p)+(p.phone?' — '+p.phone:''),s:[p.address,t('Bal')+': '+balTxt(partyBalance(p.id),true)].filter(Boolean).join(' • '),k:p.name+' '+(p.nameBn||'')}))}
 const accItems=()=>DB.accounts.filter(a=>a.active!==false).map(a=>({v:a.id,l:nm(a)+(a.id===DB.settings.defaultAcc?' ⭐':''),s:(a.type==='cash'?t('Cash'):t('Bank'))+(a.accNo?' • '+a.accNo:''),k:[a.bank,a.accNo,a.accTitle].join(' ')}));
 function quickParty(type,done){editModal(partyCfg(type),null,done)}
@@ -67,7 +68,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   const fDate=h('input',{type:'date',class:'inp',value:d.date}),fNo=h('input',{class:'inp',value:d.no});
   const pInfo=h('div',{class:'pinfo'});
   const fRef=h('input',{class:'inp',value:d.ref||'',placeholder:kind.includes('ret')?t('Original invoice no'):''});
-  const cParty=combo({items:partyItemsFor(K.party),value:d.partyId,allowEmpty:false,onSelect:()=>{showParty();calc()}});
+  const cParty=combo({items:partyItemsFor(K.party),value:d.partyId,allowEmpty:false,onSelect:()=>{showParty();calc()},onAdd:can('parties',2)?partyAdder(K.party):null,addLabel:K.party==='supplier'?'Add new supplier':'Add new customer'});
   if(typeof VOUCHER_LOT!=='undefined')VOUCHER_LOT=null;
   const fOutlet=select(DB.outlets.filter(o=>o.status!=='closed'||o.id===d.outletId).map(o=>[o.id,(o.kind==='lot'?'📦 '+t('Stock Lot')+': ':'')+nm(o)]),d.outletId);fOutlet.addEventListener('change',()=>rows.forEach(r=>r.upd&&r.upd()));
   const walk=h('div',{class:'fgrid c3',style:{marginTop:'8px'}});
@@ -248,7 +249,7 @@ function payForm(rec,type,done,opt){opt=opt||{};
   const LOTS=typeof lots==='function'?lots().filter(o=>lotOpen(o)||o.id===d.lotId):[];const fLot=LOTS.length?select([['',t('Main business (no lot)')],...LOTS.map(o=>[o.id,'📦 '+nm(o)])],d.lotId||''):null;
   const fType=select([['receive',t('Receive (from customer)')],['pay',t('Pay (to supplier)')]],d.type);
   const info=h('div',{class:'pinfo'});
-  const cP=combo({items:partyItemsFor(''),value:d.partyId,allowEmpty:false,onSelect:()=>sh()});
+  const cP=combo({items:partyItemsFor(''),value:d.partyId,allowEmpty:false,onSelect:()=>sh(),onAdd:can('parties',2)?(n,dn)=>partyAdder(fType.value==='pay'?'supplier':'customer')(n,dn):null,addLabel:'Add new party'});
   const balBox=h('div',{class:'kpis',style:{gridTemplateColumns:'repeat(3,minmax(0,1fr))',margin:'2px 0 0'}});
   const sh=()=>{balBox.innerHTML='';info.textContent='';if(!cP.get()){balBox.append(h('div',{class:'hint',style:{gridColumn:'1/-1'}},t('Type the party name, mobile or area and press Enter to select. Nothing is saved until you press Save.')));return}
     const p=byId('parties',cP.get());const b=partyBalance(cP.get(),null,d.id);const a=num(fAmt.value)+num(fDisc.value);const nb=fType.value==='receive'?b-a:b+a;

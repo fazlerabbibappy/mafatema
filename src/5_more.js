@@ -266,7 +266,7 @@ ROUTES.commission=v=>{
 };
 function commAdjModal(rec,done){
   const d=rec&&rec.id?{...rec}:{id:uid(),date:today(),partyId:'',amount:'',mode:'adjust',acc:defAcc(),ref:'',note:'',...(rec||{})};
-  const info=h('div',{class:'pinfo'});const cP=combo({items:partyItemsFor('supplier'),value:d.partyId,allowEmpty:false,onSelect:()=>sh()});
+  const info=h('div',{class:'pinfo'});const cP=combo({items:partyItemsFor('supplier'),value:d.partyId,allowEmpty:false,onSelect:()=>sh(),onAdd:can('parties',2)?partyAdder('supplier'):null,addLabel:'Add new supplier'});
   const sh=()=>{info.textContent=cP.get()?t('Pending commission')+': '+tk(commPendingOf(cP.get())+(rec&&rec.id&&rec.partyId===cP.get()?num(rec.amount):0))+' • '+t('Current balance')+': '+balTxt(partyBalance(cP.get())):''};
   const fD=h('input',{type:'date',class:'inp',value:d.date}),fA=numInp(d.amount),fM=select([['adjust',t('Adjust with supplier balance (reduce payable)')],['cash',t('Received in cash / bank')]],d.mode),cA=combo({items:accItems,value:d.acc,allowEmpty:false}),fR=h('input',{class:'inp',value:d.ref||'',placeholder:t('e.g. company credit note no')}),fN=h('input',{class:'inp',value:d.note||''});
   const accL=h('label',{class:'fld'},h('span',null,t('Received into Account')),cA.el);const syn=()=>accL.style.display=fM.value==='cash'?'':'none';fM.addEventListener('change',syn);syn();
