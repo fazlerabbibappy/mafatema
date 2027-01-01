@@ -773,6 +773,9 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Cash in today|আজ ক্যাশ জমা
+Cash out today|আজ ক্যাশ খরচ
+Cash now|এখন ক্যাশ
 Only admin can change opening balances|শুধু অ্যাডমিন প্রারম্ভিক ব্যালেন্স পরিবর্তন করতে পারবেন
 Clear Activity Log|কার্যকলাপের লগ মুছুন
 Activity Log cleared|কার্যকলাপের লগ মুছে ফেলা হয়েছে

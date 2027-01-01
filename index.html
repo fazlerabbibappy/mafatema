@@ -396,6 +396,8 @@ h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:cent
 .lot-qas{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.lot-qas .qa{min-height:72px;padding:14px}.lot-qas .qa-ic{width:44px;height:44px;font-size:22px}.lot-qas .qa-t b{font-size:15.5px}
 .lot-pick{display:grid;gap:10px}
 .cd-it.cd-add{color:var(--pri);font-weight:600;border-top:1px dashed var(--bd)}
+.ob-card{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;border-left:4px solid var(--pri)}.ob-h{display:flex;gap:12px;align-items:center;min-width:220px}.ob-ic{font-size:26px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--bg2,rgba(15,118,110,.1))}.ob-t{font-size:17px;font-weight:700}
+.ob-grid{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px 24px;flex:1}.ob-c small{display:block;color:var(--mut);font-size:12.5px}.ob-c b{font-size:20px}.ob-c:first-child b{font-size:24px;color:var(--pri)}@media(max-width:700px){.ob-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -405,7 +407,7 @@ h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:cent
 <style id="pageStyle"></style>
 <style id="fontStyle"></style>
 <script>
-const APP_VER=1798610621;
+const APP_VER=1798799261;
 /* ===== BANGLA LANGUAGE PACK (English|বাংলা per line) ===== */
 const BN={};
 `A party with this name already exists|এই নামে একটি পার্টি আগে থেকেই আছে
@@ -1181,6 +1183,9 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Cash in today|আজ ক্যাশ জমা
+Cash out today|আজ ক্যাশ খরচ
+Cash now|এখন ক্যাশ
 Only admin can change opening balances|শুধু অ্যাডমিন প্রারম্ভিক ব্যালেন্স পরিবর্তন করতে পারবেন
 Clear Activity Log|কার্যকলাপের লগ মুছুন
 Activity Log cleared|কার্যকলাপের লগ মুছে ফেলা হয়েছে
@@ -2334,6 +2339,13 @@ ROUTES.dashboard=v=>{
   const QA=[can('sales',2)?qa('🧾','New Sale','Make an invoice','q1','voucher/sale','Alt+N'):null,can('purchases',2)?qa('📥','New Purchase','Goods bought from a supplier','q2','voucher/purchase','Alt+P'):null,can('payments',2)?qa('💳','Receive / Pay','Collection or payment','q3','payments','Alt+R'):null,can('expenses',2)?qa('💸','Expense','Shop or other cost','q4','expenses','Alt+E'):null,can('accounts',2)?qa('🏦','BANKING','Bank, DPS / FDR & loan','q5','banking',''):null].filter(Boolean);
   if(QA.length)pg.append(h('div',{class:'qas'},QA));
   const kp=(ic,l,val,cls,sub,goTo)=>h('div',{class:'kpi '+cls+(ic?'':' noic'),style:goTo?{cursor:'pointer'}:null,onclick:goTo||null},ic?h('div',{class:'ic'},ic):null,h('small',null,t(l)),h('b',null,String(val).replace(/\.00$/,'')),sub?h('em',null,sub):null);
+  {/* Opening balance of the day = Main Outlet Cash at the start of today (shown to every user) */
+    const mc=byId('accounts','a_cash')?'a_cash':((DB.accounts.find(a=>accGroup(a)==='cash')||{}).id);
+    if(mc){let op=0,tin=0,tout=0;for(const f of moneyFlows()){if(f.acc!==mc)continue;if(f.date<td)op+=f.inA-f.outA;else if(f.date===td){tin+=f.inA;tout+=f.outA}}
+      const now=op+tin-tout;const cell=(l,val,cls)=>h('div',{class:'ob-c'},h('small',null,t(l)),h('b',{class:cls||''},tk(val)));
+      pg.append(h('div',{class:'card ob-card',onclick:()=>{if(can('reports'))openReport('cashbook',{account:mc,preset:'today'})},style:{cursor:can('reports')?'pointer':'default'}},
+        h('div',{class:'ob-h'},h('span',{class:'ob-ic'},'🏦'),h('div',null,h('div',{class:'ob-t'},t('Opening Balance')),h('small',{class:'mut'},accName(mc)+' • '+fd(td)))),
+        h('div',{class:'ob-grid'},cell('Opening Balance',op,op<0?'neg':''),cell('Cash in today',tin,'pos'),cell('Cash out today',tout,'neg'),cell('Cash now',now,now<0?'neg':'b'))))}}
   pg.append(h('div',{style:{marginBottom:'16px'}},quranWidget()));
   {const lb=DB.settings.lastBackup;const days=lb?(Date.now()-new Date(lb))/864e5:999;if(days>1&&(ME.role==='admin'||can('settings')))pg.append(h('div',{class:'card',style:{display:'flex',gap:'12px',alignItems:'center',flexWrap:'wrap',borderColor:'var(--acc)'}},h('span',{style:{fontSize:'22px'}},'💾'),h('div',{style:{flex:1,minWidth:'200px'}},h('b',null,lb?t('Last backup was')+' '+dg(Math.floor(days))+' '+t('days ago'):t('No backup taken yet.')),h('div',{class:'hint'},t('Download an Excel backup and keep it on a pen drive or Google Drive.'))),btn('📗 '+t('Excel Backup (.xlsx)'),()=>{try{downloadExcelBackup('dashboard');route()}catch(e){toast(t('Download is not available here'),'err')}},'pri'),btn('🟩 '+t('Google Sheets'),()=>{try{downloadExcelBackup('Google Sheets');openGoogleSheets();route()}catch(e){}})))}
   pg.append(h('div',{class:'kpis k4 dash'},
