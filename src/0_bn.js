@@ -773,6 +773,9 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+💵 Daily Cash Sales|💵 দৈনিক নগদ বিক্রি
+Daily Cash Sales|দৈনিক নগদ বিক্রি
+No cash sales in this period|এই সময়ে কোনো নগদ বিক্রি নেই
 Count labour bill from|লেবার বিল গণনা শুরুর তারিখ
 Labour on memos before this date is not counted as unpaid|এই তারিখের আগের মেমোর লেবার অপরিশোধিত হিসেবে ধরা হবে না
 Labour Bill|লেবার বিল
