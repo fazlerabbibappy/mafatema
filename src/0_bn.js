@@ -773,6 +773,44 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Labour Bill|লেবার বিল
+Pay Labour|লেবার পরিশোধ
+Pay Labour Bill|লেবার বিল পরিশোধ
+Unpaid labour bill|অপরিশোধিত লেবার বিল
+Amount to pay|পরিশোধের পরিমাণ
+Pay from (fund account)|যে ফান্ড থেকে পরিশোধ
+e.g. Paid to labour sardar Karim|যেমন: লেবার সর্দার করিমকে দেওয়া
+Confirm payment|পরিশোধ নিশ্চিত করুন
+labour bill from|লেবার বিল, ফান্ড:
+more than the unpaid amount|অপরিশোধিত পরিমাণের বেশি
+Yes, pay|হ্যাঁ, পরিশোধ করুন
+Labour bill paid|লেবার বিল পরিশোধ হয়েছে
+Unpaid now|এখন অপরিশোধিত
+charged on sale memos|বিক্রির মেমোতে ধরা
+memos|মেমো
+Paid today|আজ পরিশোধ
+Unpaid|অপরিশোধিত
+Charged on memo|মেমোতে ধরা হয়েছে
+Sales return|বিক্রি ফেরত
+Paid to labour|লেবারকে পরিশোধ
+Invoice / Fund|মেমো / ফান্ড
+Party / Note|পার্টি / নোট
+Labour Charged|লেবার চার্জ
+Unpaid (running)|অপরিশোধিত (চলতি)
+Opening unpaid|শুরুর অপরিশোধিত
+Unpaid at end|শেষে অপরিশোধিত
+No labour bill in this period|এই সময়ে কোনো লেবার বিল নেই
+Labour Bill in this period|এই সময়ের লেবার বিল
+📅 Daily Credit Sales|📅 দৈনিক বাকি বিক্রি
+👷 Labour Bill|👷 লেবার বিল
+Daily Credit Sales|দৈনিক বাকি বিক্রি
+Credit Memos|বাকি মেমো
+Total Sales|মোট বিক্রি
+Cash Received|নগদ প্রাপ্তি
+No sales in this period|এই সময়ে কোনো বিক্রি নেই
+Print all sheets|সব শিট প্রিন্ট
+Charged|ধরা হয়েছে
+Labour|লেবার
 JSON backup saved and checked|JSON ব্যাকআপ সেভ ও যাচাই হয়েছে
 Backup has a problem|ব্যাকআপে সমস্যা
 Backup|ব্যাকআপ

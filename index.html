@@ -412,6 +412,7 @@ h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:cent
 .st-dbtn{margin-left:auto}@media(max-width:800px){.st-kpis{grid-template-columns:1fr 1fr}.st-two{grid-template-columns:1fr}}
 .bk-step{display:flex;gap:12px;align-items:flex-start;padding:9px 12px;border-radius:10px;margin-bottom:6px;background:var(--bg)}.bk-step b{display:block}.bk-step small{color:var(--mut)}.bk-i{font-size:18px;font-weight:800;width:22px;text-align:center}.bk-step.ok{background:rgba(22,163,74,.1)}.bk-step.ok .bk-i{color:#16a34a}.bk-step.bad{background:rgba(220,38,38,.1)}.bk-step.bad .bk-i{color:#dc2626}.bk-step.run .bk-i{color:var(--pri)}.bk-step.skip{opacity:.7}
 .bk-final{padding:12px 14px;border-radius:12px;font-weight:700;margin-top:8px;color:#fff}.bk-final.ok{background:#16a34a}.bk-final.bad{background:#dc2626}.bk-stats{max-height:300px;overflow:auto}
+.lab-card{border-left-color:#d97706}.lab-acts{margin-left:auto}.st-lab{background:linear-gradient(135deg,#7c3aed,#5b21b6)}.lab-due{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.lab-due b{font-size:22px}
 </style>
 </head>
 <body>
@@ -421,7 +422,7 @@ h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:cent
 <style id="pageStyle"></style>
 <style id="fontStyle"></style>
 <script>
-const APP_VER=1798808869;
+const APP_VER=1798822571;
 /* ===== BANGLA LANGUAGE PACK (English|বাংলা per line) ===== */
 const BN={};
 `A party with this name already exists|এই নামে একটি পার্টি আগে থেকেই আছে
@@ -1197,6 +1198,44 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Labour Bill|লেবার বিল
+Pay Labour|লেবার পরিশোধ
+Pay Labour Bill|লেবার বিল পরিশোধ
+Unpaid labour bill|অপরিশোধিত লেবার বিল
+Amount to pay|পরিশোধের পরিমাণ
+Pay from (fund account)|যে ফান্ড থেকে পরিশোধ
+e.g. Paid to labour sardar Karim|যেমন: লেবার সর্দার করিমকে দেওয়া
+Confirm payment|পরিশোধ নিশ্চিত করুন
+labour bill from|লেবার বিল, ফান্ড:
+more than the unpaid amount|অপরিশোধিত পরিমাণের বেশি
+Yes, pay|হ্যাঁ, পরিশোধ করুন
+Labour bill paid|লেবার বিল পরিশোধ হয়েছে
+Unpaid now|এখন অপরিশোধিত
+charged on sale memos|বিক্রির মেমোতে ধরা
+memos|মেমো
+Paid today|আজ পরিশোধ
+Unpaid|অপরিশোধিত
+Charged on memo|মেমোতে ধরা হয়েছে
+Sales return|বিক্রি ফেরত
+Paid to labour|লেবারকে পরিশোধ
+Invoice / Fund|মেমো / ফান্ড
+Party / Note|পার্টি / নোট
+Labour Charged|লেবার চার্জ
+Unpaid (running)|অপরিশোধিত (চলতি)
+Opening unpaid|শুরুর অপরিশোধিত
+Unpaid at end|শেষে অপরিশোধিত
+No labour bill in this period|এই সময়ে কোনো লেবার বিল নেই
+Labour Bill in this period|এই সময়ের লেবার বিল
+📅 Daily Credit Sales|📅 দৈনিক বাকি বিক্রি
+👷 Labour Bill|👷 লেবার বিল
+Daily Credit Sales|দৈনিক বাকি বিক্রি
+Credit Memos|বাকি মেমো
+Total Sales|মোট বিক্রি
+Cash Received|নগদ প্রাপ্তি
+No sales in this period|এই সময়ে কোনো বিক্রি নেই
+Print all sheets|সব শিট প্রিন্ট
+Charged|ধরা হয়েছে
+Labour|লেবার
 JSON backup saved and checked|JSON ব্যাকআপ সেভ ও যাচাই হয়েছে
 Backup has a problem|ব্যাকআপে সমস্যা
 Backup|ব্যাকআপ
@@ -2217,7 +2256,7 @@ function go(path){if(location.hash==='#/'+path)route();else location.hash='#/'+p
 window.addEventListener('hashchange',route);
 function navDef(){return[
   ['dashboard','📊','Dashboard','dashboard'],
-  {g:'Sales'},['voucher/sale','🧾','New Sale / Invoice','sales'],['vouchers/sale','📄','Sales List','sales'],['voucher/sret','↩','Sales Return','returns'],
+  {g:'Sales'},['voucher/sale','🧾','New Sale / Invoice','sales'],['vouchers/sale','📄','Sales List','sales'],['labour','👷','Labour Bill','sales'],['voucher/sret','↩','Sales Return','returns'],
   {g:'Purchase'},['voucher/purchase','📥','New Purchase','purchases'],['vouchers/purchase','📋','Purchase List','purchases'],['commission','💹','Purchase Commission','purchases'],['voucher/pret','↪','Purchase Return','returns'],['vouchers/ret','🔁','Returns List','returns'],
   {g:'Money'},['payments','💳','Collection & Payment','payments'],['banking','🏦','BANKING','accounts'],['accounts','🏧','Fund Accounts','accounts'],['dps','🏛','DPS & Fixed Deposits','accounts'],['expenses','💸','Expenses','expenses'],['loans','🤝','Loans','loans'],
   {g:'Inventory'},['products','🧱','Products','products'],['stock','📦','Stock Status','inventory'],['opening-stock','🗃','Opening Stock','inventory'],['adjust','⚖','Stock Adjustment','inventory'],
@@ -2463,10 +2502,11 @@ ROUTES.dashboard=v=>{
       pg.append(h('div',{class:'card ob-card',onclick:()=>{if(can('reports'))openReport('cashbook',{account:mc,preset:'today'})},style:{cursor:can('reports')?'pointer':'default'}},
         h('div',{class:'ob-h'},h('span',{class:'ob-ic'},'🏦'),h('div',null,h('div',{class:'ob-t'},t('Opening Balance')),h('small',{class:'mut'},accName(mc)+' • '+fd(td)))),
         h('div',{class:'ob-grid'},cell('Opening Balance',op,op<0?'neg':''),cell('Cash in today',tin,'pos'),cell('Cash out today',tout,'neg'),cell('Cash now',now,now<0?'neg':'b'))))}}
+  if(can('sales'))pg.append(labourBox());
   pg.append(h('div',{style:{marginBottom:'16px'}},quranWidget()));
   {const lb=DB.settings.lastBackup;const days=lb?(Date.now()-new Date(lb))/864e5:999;if(days>1&&(ME.role==='admin'||can('settings')))pg.append(h('div',{class:'card',style:{display:'flex',gap:'12px',alignItems:'center',flexWrap:'wrap',borderColor:'var(--acc)'}},h('span',{style:{fontSize:'22px'}},'💾'),h('div',{style:{flex:1,minWidth:'200px'}},h('b',null,lb?t('Last backup was')+' '+dg(Math.floor(days))+' '+t('days ago'):t('No backup taken yet.')),h('div',{class:'hint'},t('Download an Excel backup and keep it on a pen drive or Google Drive.'))),btn('📗 '+t('Excel Backup (.xlsx)'),()=>{try{downloadExcelBackup('dashboard');route()}catch(e){toast(t('Download is not available here'),'err')}},'pri'),btn('🟩 '+t('Google Sheets'),()=>{try{downloadExcelBackup('Google Sheets');openGoogleSheets();route()}catch(e){}})))}
   pg.append(h('div',{class:'kpis k4 dash'},
-      kp('🧾',"Today's Sales",tk(todaySale),'c1 in',dg(S.filter(x=>x.date===td).length)+' '+t('invoices'),()=>openReport('sales',{preset:'today'})),
+      kp('🧾',"Today's Sales",tk(todaySale),'c1 in',dg(S.filter(x=>x.date===td).length)+' '+t('invoices')+' • 👷 '+t('Labour')+' '+fmt(sum(S.filter(x=>x.date===td),x=>x.labour)),()=>openReport('sales',{preset:'today'})),
       kp('📈','This Month Sales',tk(monthSale),'c1 in',t('net of returns'),()=>openReport('sales')),
       kp('💰',"Today's Collection",tk(todayCol),'c1 in','',()=>openReport('collections',{preset:'today'})),
       kp('📥','This Month Purchase',tk(monthPur),'c3 out','',()=>openReport('purchases')),
@@ -2611,7 +2651,7 @@ ROUTES.vouchers=(v,kind)=>{
   const dr=dateRange('thisMonth',()=>L.draw());
   const cP=combo({items:partyItemsFor(kind==='purchase'?'supplier':kind==='sale'?'customer':''),ph:t('All parties'),onSelect:()=>L.draw()});cP.el.style.width='240px';
   const st=select([['',t('All')],['due',t('With due')],['paid',t('Fully paid')]],'');st.addEventListener('change',()=>L.draw());
-  const cols=[{l:'Date',k:'date',t:'date'},{l:'No',k:'no',f:r=>h('span',null,r.no,r.editCount?h('span',{class:'badge warn',style:{marginLeft:'6px',cursor:'pointer'},title:t('Edit History'),onclick:e=>{e.stopPropagation();showRecHistory('vouchers',r.id)}},'✎ '+dg(r.editCount)):null)},kind==='ret'?{l:'Type',v:r=>t(KIND[r.kind].l)}:null,{l:'Party',v:r=>vParty(r)},{l:'Items',v:r=>r.items.map(i=>pname(i.pid)+' × '+fq(i.qty)).join(', '),cls:'mut'},kind==='purchase'?{l:'Commission',v:r=>r.commission||0,t:'money',tot:1,cls:r=>r.commMode==='later'?'mut':''}:null,{l:'Total',k:'total',t:'money',tot:1},{l:'Paid',k:'paid',t:'money',tot:1},{l:'Due',v:r=>r.total-r.paid,t:'money',tot:1,cls:r=>r.total-r.paid>0.004?'neg':''},{l:'By',k:'createdBy',cls:'mut'},
+  const cols=[{l:'Date',k:'date',t:'date'},{l:'No',k:'no',f:r=>h('span',null,r.no,r.editCount?h('span',{class:'badge warn',style:{marginLeft:'6px',cursor:'pointer'},title:t('Edit History'),onclick:e=>{e.stopPropagation();showRecHistory('vouchers',r.id)}},'✎ '+dg(r.editCount)):null)},kind==='ret'?{l:'Type',v:r=>t(KIND[r.kind].l)}:null,{l:'Party',v:r=>vParty(r)},{l:'Items',v:r=>r.items.map(i=>pname(i.pid)+' × '+fq(i.qty)).join(', '),cls:'mut'},kind==='purchase'?{l:'Commission',v:r=>r.commission||0,t:'money',tot:1,cls:r=>r.commMode==='later'?'mut':''}:null,kind==='sale'?{l:'Labour',v:r=>num(r.labour),t:'money',tot:1}:null,{l:'Total',k:'total',t:'money',tot:1},{l:'Paid',k:'paid',t:'money',tot:1},{l:'Due',v:r=>r.total-r.paid,t:'money',tot:1,cls:r=>r.total-r.paid>0.004?'neg':''},{l:'By',k:'createdBy',cls:'mut'},
     {l:'Actions',f:r=>h('div',{class:'acts'},btn('👁',()=>previewVoucher(r),'sm ghost',{title:t('View / Print')}),can(mod,3)?btn('✏️',()=>go('voucher/'+r.kind+'/edit/'+r.id),'sm ghost',{title:t('Edit')}):null,can(mod,3)?btn('🗑',()=>delVoucher(r,()=>L.draw()),'sm ghost',{title:t('Delete')}):null)}].filter(Boolean);
   const L=searchList(pg,{rows:()=>DB.vouchers.filter(x=>kinds.includes(x.kind)&&inR(x.date,dr.get())&&(!cP.get()||x.partyId===cP.get())&&(!st.value||(st.value==='due'?x.total-x.paid>0.004:x.total-x.paid<=0.004))).sort((a,b)=>ts(b)<ts(a)?-1:1),cols,
     text:r=>[r.no,vParty(r),r.custPhone,r.vehicle,r.note,...r.items.map(i=>pname(i.pid))].join(' '),top:h('div',{class:'pa'},dr.el,cP.el,st),click:r=>previewVoucher(r),ph:t('Search no, party, product...')});
@@ -3716,6 +3756,9 @@ function stCreditRows(c){return c.cr.map(v=>{const p=byId('parties',v.partyId)||
 function stPartyRows(r1){const up=r1<'9999'?r1:null;return DB.parties.filter(p=>p.type!=='supplier'&&p.id!=='p_walk').map(p=>{const b=partyBalance(p.id,up);const last=DB.vouchers.filter(v=>v.partyId===p.id&&v.kind==='sale'&&(!up||v.date<=up)).reduce((m,v)=>v.date>m?v.date:m,'');return{p,name:nm(p),mob:p.phone||'',addr:p.address||'',last,bal:b}}).filter(x=>x.bal>0.5).sort((a,b)=>b.bal-a.bal)}
 function stStockRows(r1){const up=r1<'9999'?r1:null;const sm=stockMap(up),cm=costMap(up);return DB.products.map(p=>({p,code:p.code||'',name:nm(p),cat:nm(catOf(p)||{name:''}),q:r2(sm[p.id]||0),u:unitName(p.unit),c:cm[p.id]||0,v:r2((sm[p.id]||0)*(cm[p.id]||0))})).filter(x=>Math.abs(x.q)>0.0001).sort((a,b)=>a.cat<b.cat?-1:a.cat>b.cat?1:a.name<b.name?-1:1)}
 
+function stDailyCredit(r0,r1){const M={};for(const v of DB.vouchers){if(v.kind!=='sale'||v.date<r0||v.date>r1)continue;const d=M[v.date]||(M[v.date]={date:v.date,n:0,cn:0,sales:0,cash:0,credit:0,labour:0});d.n++;d.sales+=num(v.total);d.cash+=num(v.paid);d.labour+=num(v.labour);const due=num(v.total)-num(v.paid);if(due>0.5){d.cn++;d.credit+=due}}
+  return Object.values(M).map(d=>({...d,sales:r2(d.sales),cash:r2(d.cash),credit:r2(d.credit),labour:r2(d.labour)})).sort((a,b)=>a.date<b.date?-1:1)}
+const ST_DC_COLS=[{l:'Date',k:'date',t:'date'},{l:'Memos',k:'n',t:'num',tot:1},{l:'Credit Memos',k:'cn',t:'num',tot:1},{l:'Total Sales',k:'sales',t:'money',tot:1},{l:'Cash Received',k:'cash',t:'money',tot:1,cls:'pos'},{l:'Credit Sales',k:'credit',t:'money',tot:1,cls:'neg b'},{l:'Labour',k:'labour',t:'money',tot:1}];
 const ST_CR_COLS=[{l:'Date',k:'date',t:'date'},{l:'Invoice',k:'no'},{l:'Customer',k:'party'},{l:'Mobile',k:'mob'},{l:'Items',k:'items',cls:'mut'},{l:'Bill Total',k:'total',t:'money',tot:1},{l:'Paid',k:'paid',t:'money',tot:1},{l:'Credit (Due)',k:'due',t:'money',tot:1,cls:'neg b'}];
 const ST_PB_COLS=[{l:'Customer',k:'name'},{l:'Mobile',k:'mob'},{l:'Address',k:'addr',cls:'mut'},{l:'Last Sale',k:'last',t:'date'},{l:'Balance Due',k:'bal',t:'money',tot:1,cls:'pos b'}];
 const ST_IV_COLS=[{l:'Code',k:'code'},{l:'Product',k:'name'},{l:'Category',k:'cat'},{l:'Stock',k:'q',t:'qty'},{l:'Unit',k:'u'},{l:'Avg Cost',k:'c',t:'money'},{l:'Stock Value',k:'v',t:'money',tot:1}];
@@ -3729,10 +3772,10 @@ ROUTES.statement=v=>{
   const chipBox=h('div',{class:'st-chips'});
   const chips=()=>{chipBox.innerHTML='';ST_PRE.forEach(([k,l])=>chipBox.append(h('button',{type:'button',class:'st-chip'+(ST_STATE.pre===k?' on':''),onclick:()=>{ST_STATE.pre=k;const r=presetRange(k);dr.set(r[0],r[1]);chips();draw()}},t(l))))};
   if(ST_STATE.pre!=='custom'){const r=presetRange(ST_STATE.pre);if(r)dr.set(r[0],r[1])}chips();
-  pg.append(pageHead('📊 '+t('Daily Statement'),btn('🖨 '+t('Print this sheet'),()=>stPrint(ST_STATE.tab),'pri'),btn('🖨 '+t('Print all 4 sheets'),()=>stPrint('all'))),
+  pg.append(pageHead('📊 '+t('Daily Statement'),btn('🖨 '+t('Print this sheet'),()=>stPrint(ST_STATE.tab),'pri'),btn('🖨 '+t('Print all sheets'),()=>stPrint('all'))),
     h('div',{class:'card st-bar'},chipBox,dr.el,h('label',{class:'st-acc'},h('span',null,t('Fund')),fAcc)));
   const body=h('div');const tabBox=h('div');pg.append(tabBox,body);
-  const TABS=[['day','📒 Daily Statement'],['credit','🧾 Credit Sales'],['party','👥 Credit Party Balances'],['stock','📦 Inventory']];
+  const TABS=[['day','📒 Daily Statement'],['dcredit','📅 Daily Credit Sales'],['credit','🧾 Credit Sales'],['party','👥 Credit Party Balances'],['stock','📦 Inventory'],['labour','👷 Labour Bill']];
   const drawTabs=()=>{tabBox.innerHTML='';tabBox.append(h('div',{class:'st-tabs'},TABS.map(([k,l])=>h('button',{type:'button',class:'st-tab'+(ST_STATE.tab===k?' on':''),onclick:()=>{ST_STATE.tab=k;drawTabs();draw()}},t(l)))))};drawTabs();
   function draw(){body.innerHTML='';const[r0,r1]=dr.get();const c=stCalc(r0,r1,ST_STATE.acc);const per=dr.label();
     if(ST_STATE.tab==='day'){
@@ -3745,7 +3788,11 @@ ROUTES.statement=v=>{
           last?h('tr',{class:'st-op'},h('td',null,t(last[0])),h('td',{class:'r'},fmt(last[1]))):null),
           h('tfoot',null,h('tr',null,h('td',null,t('Total')),h('td',{class:'r'},fmt(total))))));
       body.append(h('div',{class:'st-two'},side('st-l','Receipts (Money In)',c.IN,r2(c.op+c.tin),['Opening Balance',c.op]),side('st-r','Payments & Expenses (Money Out)',c.OUT,r2(c.tout+c.close),null,['Closing Balance',c.close])));
-      body.append(h('div',{class:'st-credit',onclick:()=>{ST_STATE.tab='credit';drawTabs();draw()}},h('span',{class:'st-ic'},'🧾'),h('div',null,h('small',null,t('Total Credit Sales in this period')),h('b',null,tk(c.credit)),h('em',null,dg(c.creditN)+' '+t('credit invoices')+' • '+t('Total sales')+' '+fmt(c.sales)+' • '+t('Cash received on memos')+' '+fmt(c.cashSales))),h('span',{class:'st-go'},t('See details')+' →')))}
+      body.append(h('div',{class:'st-credit',onclick:()=>{ST_STATE.tab='credit';drawTabs();draw()}},h('span',{class:'st-ic'},'🧾'),h('div',null,h('small',null,t('Total Credit Sales in this period')),h('b',null,tk(c.credit)),h('em',null,dg(c.creditN)+' '+t('credit invoices')+' • '+t('Total sales')+' '+fmt(c.sales)+' • '+t('Cash received on memos')+' '+fmt(c.cashSales))),h('span',{class:'st-go'},t('See details')+' →')))
+      {const L=labTotals(r0,r1);body.append(h('div',{class:'st-credit st-lab',onclick:()=>{ST_STATE.tab='labour';drawTabs();draw()}},h('span',{class:'st-ic'},'👷'),h('div',null,h('small',null,t('Labour Bill in this period')),h('b',null,tk(L.chg)),h('em',null,dg(L.n)+' '+t('memos')+' • '+t('Paid to labour')+' '+fmt(L.paid)+' • '+t('Unpaid now')+' '+fmt(labUnpaid()))),h('span',{class:'st-go'},t('See details')+' →')))}}
+    else if(ST_STATE.tab==='dcredit'){const R=stDailyCredit(r0,r1);body.append(h('div',{class:'st-band b-amber'},'📅 '+t('Daily Credit Sales')+' — '+per+' — '+t('Total Credit')+': ',h('b',null,tk(sum(R,x=>x.credit)))),h('div',{class:'card'},tbl(ST_DC_COLS,R,{empty:t('No sales in this period')})))}
+    else if(ST_STATE.tab==='labour'){const X=labRowsRun(r0,r1);const chg=sum(X.rows,x=>x.chg),paid=sum(X.rows,x=>x.paid);body.append(h('div',{class:'st-band b-blue'},'👷 '+t('Labour Bill')+' — '+per+' — '+t('Charged')+' '+fmt(chg)+' • '+t('Paid')+' '+fmt(paid)+' • '+t('Unpaid at end')+': ',h('b',null,tk(r2(X.op+chg-paid)))),
+      can('expenses',2)?h('div',{class:'pa',style:{marginBottom:'10px'}},btn('💵 '+t('Pay Labour'),()=>labPayModal(()=>draw()),'pri')):null,h('div',{class:'card'},tbl(LAB_COLS,X.rows,{empty:t('No labour bill in this period')})))}
     else if(ST_STATE.tab==='credit'){const R=stCreditRows(c);body.append(h('div',{class:'st-band b-amber'},'🧾 '+t('Credit Sales')+' — '+per+' — '+t('Total Credit')+': ',h('b',null,tk(sum(R,x=>x.due)))),h('div',{class:'card'},tbl(ST_CR_COLS.concat([{l:'',f:r=>btn('🖨',()=>previewVoucher(r.v),'sm ghost')}]),R,{empty:t('No credit sales in this period')})))}
     else if(ST_STATE.tab==='party'){const R=stPartyRows(r1);body.append(h('div',{class:'st-band b-green'},'👥 '+t('Credit Party Balances')+' — '+t('as of')+' '+(r1<'9999'?fd(r1):t('today'))+' — '+t('Total Receivable')+': ',h('b',null,tk(sum(R,x=>x.bal))),' ('+dg(R.length)+')'),h('div',{class:'card'},tbl(ST_PB_COLS,R,{empty:t('No customer owes money')})))}
     else{const R=stStockRows(r1);const byCat={};R.forEach(x=>byCat[x.cat||'—']=(byCat[x.cat||'—']||0)+x.v);
@@ -3769,10 +3816,10 @@ function stPrint(which){const g=ROUTES.statement._get?ROUTES.statement._get():{r
     return`<div class="rp st-pg">${a4Head(t('Daily Statement'),per,t('Fund')+': '+accsLabel(c.accs))}<table><thead><tr><th>${esc(t('Receipts (Money In)'))}</th><th class="r">${esc(t('Amount'))}</th><th>${esc(t('Payments & Expenses (Money Out)'))}</th><th class="r">${esc(t('Amount'))}</th></tr></thead><tbody>${rows}</tbody>
       <tfoot><tr><td>${esc(t('Total'))}</td><td class="r">${F(c.op+c.tin)}</td><td>${esc(t('Total'))}</td><td class="r">${F(c.tout+c.close)}</td></tr></tfoot></table>
       <table style="margin-top:10px"><tbody><tr><td>${esc(t('Opening Balance'))}</td><td class="r">${F(c.op)}</td><td>${esc(t('Total Received'))}</td><td class="r">${F(c.tin)}</td><td>${esc(t('Total Paid / Spent'))}</td><td class="r">${F(c.tout)}</td><td><b>${esc(t('Closing Balance'))}</b></td><td class="r"><b>${F(c.close)}</b></td></tr></tbody></table>
-      <table style="margin-top:10px"><tbody><tr><td><b>${esc(t('Total Credit Sales in this period'))}</b> (${esc(dg(c.creditN))} ${esc(t('credit invoices'))})</td><td class="r"><b>${F(c.credit)}</b></td><td>${esc(t('Total sales'))}</td><td class="r">${F(c.sales)}</td></tr></tbody></table>
+      <table style="margin-top:10px"><tbody><tr><td><b>${esc(t('Total Credit Sales in this period'))}</b> (${esc(dg(c.creditN))} ${esc(t('credit invoices'))})</td><td class="r"><b>${F(c.credit)}</b></td><td>${esc(t('Total sales'))}</td><td class="r">${F(c.sales)}</td></tr></tbody></table>${(()=>{const L=labTotals(r0,r1);return`<table style="margin-top:6px"><tbody><tr><td><b>${esc(t('Labour Bill in this period'))}</b></td><td class="r"><b>${F(L.chg)}</b></td><td>${esc(t('Paid to labour'))}</td><td class="r">${F(L.paid)}</td><td>${esc(t('Unpaid now'))}</td><td class="r">${F(labUnpaid())}</td></tr></tbody></table>`})()}
       <div style="display:flex;justify-content:space-between;margin-top:40px"><span>${esc(t('Prepared by'))}</span><span>${esc(t('Checked by'))}</span><span>${esc(t('Authorised Signature'))}</span></div>${foot}</div>`};
-  const sheets={day,credit:()=>list('Credit Sales Statement',ST_CR_COLS,stCreditRows(c),per),party:()=>list('Credit Party Balances',ST_PB_COLS,stPartyRows(r1),t('as of')+' '+(r1<'9999'?fd(r1):t('today'))),stock:()=>list('Inventory',ST_IV_COLS,stStockRows(r1),t('as of')+' '+(r1<'9999'?fd(r1):t('today')))};
-  const html=which==='all'?['day','credit','party','stock'].map(k=>sheets[k]()).join('<div style="page-break-after:always"></div>'):sheets[which]();
+  const sheets={day,dcredit:()=>list('Daily Credit Sales',ST_DC_COLS,stDailyCredit(r0,r1),per),labour:()=>{const X=labRowsRun(r0,r1);return list('Labour Bill',LAB_COLS,X.rows,per+' • '+t('Opening unpaid')+': '+fmt(X.op)+' • '+t('Unpaid now')+': '+fmt(labUnpaid()))},credit:()=>list('Credit Sales Statement',ST_CR_COLS,stCreditRows(c),per),party:()=>list('Credit Party Balances',ST_PB_COLS,stPartyRows(r1),t('as of')+' '+(r1<'9999'?fd(r1):t('today'))),stock:()=>list('Inventory',ST_IV_COLS,stStockRows(r1),t('as of')+' '+(r1<'9999'?fd(r1):t('today')))};
+  const html=which==='all'?['day','dcredit','credit','party','stock','labour'].map(k=>sheets[k]()).join('<div style="page-break-after:always"></div>'):sheets[which]();
   logAct('Printed statement '+which+' '+per);doPrint(html,'A4')}
 /* ===== BACKUP CENTRE (dashboard button) =====
    "Back up now & check": makes the Excel backup, reads it back and compares it with the data in the app,
@@ -3831,6 +3878,47 @@ async function jsonBackup(){if(!(isAdmin()||can('settings'))){toast(t('You do no
     const fn='MA-FATEMA_Backup_'+fileStamp()+'.json';downloadBlob(blob,fn);DB.settings.lastBackup=new Date().toISOString();save();
     const n=Object.values(bkCounts(back)).reduce((a,b)=>a+b,0);logAct('JSON backup downloaded and checked ('+n+' records)');
     toast('✅ '+t('JSON backup saved and checked')+': '+fn+' • '+dg(n)+' '+t('records'))}catch(e){toast(t('Download is not available here')+' — '+String(e.message||e),'err')}}
+/* ===== LABOUR BILL =====
+   Labour charged on sale memos is money owed to the labourers. This keeps the running balance:
+   charged on memos (minus returns) − paid to labourers = unpaid labour bill.
+   Paying creates an expense under the Labour head from the chosen fund account (so it shows in the cash book). */
+function labHead(){let hd=byId('heads','h_labour')||DB.heads.find(x=>x.scope==='outlet'&&!x.sys&&/labou?r|লেবার/i.test(x.name+' '+(x.nameBn||'')));
+  if(!hd){hd={id:'h_labour',name:'Labour Bill',nameBn:'লেবার বিল',scope:'outlet'};upsert('heads',hd)}return hd}
+function memoKg(v){let kg=0;for(const i of v.items||[]){const p=byId('products',i.pid);if(!p)continue;const u=(unitName(p.unit)||'').toLowerCase(),q=num(i.qty);if(/^(kg|কেজি)$/.test(u))kg+=q;else if(/^(ton|টন)$/.test(u))kg+=q*1000}return r2(kg)}
+function labRows(r0,r1){r0=r0||'0000';r1=r1||'9999';const R=[];
+  for(const v of DB.vouchers){if(!num(v.labour)||v.date<r0||v.date>r1)continue;if(v.kind==='sale')R.push({date:v.date,at:v.createdAt||'',type:'charge',ref:v.no,party:vParty(v),kg:memoKg(v),chg:num(v.labour),paid:0,v});
+    else if(v.kind==='sret')R.push({date:v.date,at:v.createdAt||'',type:'return',ref:v.no,party:vParty(v),kg:-memoKg(v),chg:-num(v.labour),paid:0,v})}
+  for(const e of DB.expenses){if(!e.labourPay||e.date<r0||e.date>r1)continue;R.push({date:e.date,at:e.createdAt||'',type:'pay',ref:accName(e.acc),party:e.note||'',kg:0,chg:0,paid:num(e.amount),e})}
+  return R.sort((a,b)=>a.date===b.date?(a.at<b.at?-1:1):a.date<b.date?-1:1)}
+function labTotals(r0,r1){const R=labRows(r0,r1);return{R,chg:r2(sum(R,x=>x.chg)),paid:r2(sum(R,x=>x.paid)),n:R.filter(x=>x.type==='charge').length}}
+function labUnpaid(upto){const a=labTotals(null,upto);return r2(a.chg-a.paid)}
+
+function labPayModal(done){if(!can('expenses',2)){toast(t('You do not have access to this section.'),'err');return}
+  const due=labUnpaid();const fA=numInp(due>0?due:'');const fAcc=select(fundItemsBal?fundItemsBal().map(x=>[x.v,x.l]):accItems().map(x=>[x.v,x.l]),defAcc());const fD=h('input',{class:'inp',type:'date',value:today()});const fN=h('input',{class:'inp',placeholder:t('e.g. Paid to labour sardar Karim')});
+  const L=(l,e)=>h('label',{class:'fld'},h('span',null,t(l)),e);
+  const m=modal('👷 '+t('Pay Labour Bill'),h('div',null,h('div',{class:'card lab-due'},h('small',null,t('Unpaid labour bill')),h('b',{class:due>0?'neg':''},tk(due))),
+    h('div',{class:'grid2'},L('Amount to pay',fA),L('Pay from (fund account)',fAcc),L('Date',fD),L('Note',fN))),
+    [btn(t('Cancel'),()=>m.close(),'ghost'),btn('💵 '+t('Pay'),async()=>{const amt=r2(num(fA.value));if(amt<=0){toast(t('Enter the amount'),'err');fA.focus();return}
+      if(!await confirmBox(t('Confirm payment')+': '+tk(amt)+' '+t('labour bill from')+' '+accName(fAcc.value)+'?'+(amt>due+0.5?' ('+t('more than the unpaid amount')+' '+fmt(due)+')':''),t('Yes, pay')))return;
+      const hd=labHead();const e={id:uid(),date:fD.value||today(),scope:'outlet',outletId:'o_main',headId:hd.id,amount:amt,acc:fAcc.value,note:(fN.value.trim()||t('Labour bill paid')),labourPay:true};
+      upsert('expenses',e);logAct('Labour bill paid '+fmt(amt)+' from '+accName(fAcc.value));m.close();toast('✅ '+t('Labour bill paid')+': '+tk(amt)+' • '+t('Unpaid now')+': '+tk(labUnpaid()));done&&done()},'pri',{'data-submit':1})]);setTimeout(()=>fA.focus(),60)}
+
+function labourBox(){const td=today();const T=labTotals(td,td);const[m0,m1]=presetRange('thisMonth');const M=labTotals(m0,m1);const due=labUnpaid();
+  const cell=(l,val,cls,sub)=>h('div',{class:'ob-c'},h('small',null,t(l)),h('b',{class:cls||''},tk(val)),sub?h('small',null,sub):null);
+  return h('div',{class:'card ob-card lab-card'},h('div',{class:'ob-h'},h('span',{class:'ob-ic'},'👷'),h('div',null,h('div',{class:'ob-t'},t('Labour Bill')),h('small',{class:'mut'},t('charged on sale memos')))),
+    h('div',{class:'ob-grid'},cell('Today',T.chg,'',dg(T.n)+' '+t('memos')),cell('This month',M.chg,'',t('Paid')+' '+fmt(M.paid)),cell('Paid today',T.paid,'neg'),cell('Unpaid',due,due>0.5?'neg b':'pos b')),
+    h('div',{class:'pa lab-acts'},can('expenses',2)?btn('💵 '+t('Pay Labour'),()=>labPayModal(()=>route()),'pri'):null,btn('📜 '+t('History'),()=>go('labour'))))}
+
+const LAB_COLS=[{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>t(r.type==='charge'?'Charged on memo':r.type==='return'?'Sales return':'Paid to labour')},{l:'Invoice / Fund',k:'ref'},{l:'Party / Note',k:'party'},{l:'Kg',k:'kg',t:'qty',tot:1},{l:'Labour Charged',k:'chg',t:'money',tot:1},{l:'Paid',k:'paid',t:'money',tot:1,cls:'neg'},{l:'Unpaid (running)',k:'run',t:'money',cls:'b'}];
+function labRowsRun(r0,r1){const op=r0?labUnpaid(prevDay(r0)):0;let run=op;return{op,rows:labRows(r0,r1).map(x=>({...x,run:r2(run+=x.chg-x.paid)}))}}
+function prevDay(d){const x=new Date(d+'T00:00:00');x.setDate(x.getDate()-1);return iso(x)}
+
+ROUTES.labour=v=>{if(!guard(v,'sales'))return;const pg=h('div',{class:'page'});v.append(pg);
+  const dr=dateRange('thisMonth',()=>draw());const box=h('div');
+  pg.append(pageHead('👷 '+t('Labour Bill'),can('expenses',2)?btn('💵 '+t('Pay Labour'),()=>labPayModal(()=>route()),'pri'):null,btn('🖨 '+t('Print'),()=>{const[r0,r1]=dr.get();const X=labRowsRun(r0,r1);printTable(t('Labour Bill'),LAB_COLS,X.rows,dr.label()+' • '+t('Opening unpaid')+': '+fmt(X.op)+' • '+t('Unpaid now')+': '+fmt(labUnpaid()))})),h('div',{class:'card pa'},dr.el),box);
+  const draw=()=>{box.innerHTML='';const[r0,r1]=dr.get();const X=labRowsRun(r0,r1);const chg=sum(X.rows,x=>x.chg),paid=sum(X.rows,x=>x.paid);
+    box.append(h('div',{class:'st-kpis'},...[['k-op','🏁','Opening unpaid',X.op],['k-in','👷','Labour charged',chg],['k-out','💵','Paid to labour',paid],['k-cl','📌','Unpaid at end',r2(X.op+chg-paid)]].map(([c,i,l,val])=>h('div',{class:'st-k '+c},h('span',{class:'st-ic'},i),h('div',null,h('small',null,t(l)),h('b',null,tk(val)))))),
+      h('div',{class:'card'},tbl(LAB_COLS.concat([{l:'',f:r=>r.v?btn('👁',()=>previewVoucher(r.v),'sm ghost'):null}]),X.rows,{empty:t('No labour bill in this period')})))};draw()};
 /* ===== SUPABASE SERVER (A.HAKIM style): server login + one row per record + server backups =====
    Data is kept in this browser too (works offline) and synced with Supabase within seconds. */
 const SRV_KEY='mfe_srv_v1';
