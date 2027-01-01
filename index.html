@@ -421,7 +421,7 @@ h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:cent
 <style id="pageStyle"></style>
 <style id="fontStyle"></style>
 <script>
-const APP_VER=1798808352;
+const APP_VER=1798808869;
 /* ===== BANGLA LANGUAGE PACK (English|বাংলা per line) ===== */
 const BN={};
 `A party with this name already exists|এই নামে একটি পার্টি আগে থেকেই আছে
@@ -1197,6 +1197,8 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+JSON backup saved and checked|JSON ব্যাকআপ সেভ ও যাচাই হয়েছে
+Backup has a problem|ব্যাকআপে সমস্যা
 Backup|ব্যাকআপ
 Back up now & check|এখনই ব্যাকআপ ও যাচাই
 Check a backup file|ব্যাকআপ ফাইল যাচাই
@@ -2449,7 +2451,7 @@ ROUTES.dashboard=v=>{
   const loanOut=sum(DB.loans.filter(l=>l.kind==='taken'),l=>loanStatus(l).outstanding);
   const ab=accBalances();
   const greet=new Date().getHours()<12?t('Good morning'):new Date().getHours()<17?t('Good afternoon'):t('Good evening');
-  pg.append(pageHead(h('span',null,greet+', '+ME.name,h('div',{class:'dash-greet'},new Date().toLocaleDateString(isBn()?'bn-BD':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))),can('reports')?btn('📊 '+t('Daily Statement'),()=>go('statement'),'sm st-dbtn'):null,(isAdmin()||can('settings'))?btn('💾 '+t('Backup'),()=>backupCentre(),'sm'):null));
+  pg.append(pageHead(h('span',null,greet+', '+ME.name,h('div',{class:'dash-greet'},new Date().toLocaleDateString(isBn()?'bn-BD':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))),can('reports')?btn('📊 '+t('Daily Statement'),()=>go('statement'),'sm st-dbtn'):null,(isAdmin()||can('settings'))?btn('💾 '+t('Backup'),()=>backupCentre(),'sm'):null,(isAdmin()||can('settings'))?btn('{ } '+t('JSON Backup'),()=>jsonBackup(),'sm'):null));
   const qa=(ic,l,sub,cls,to,key)=>h('button',{type:'button',class:'qa '+cls,onclick:()=>go(to)},h('span',{class:'qa-ic'},ic),h('span',{class:'qa-t'},h('b',null,t(l)),h('small',null,t(sub))),key?h('kbd',null,key):null);
   const QA=[can('sales',2)?qa('🧾','New Sale','Make an invoice','q1','voucher/sale','Alt+N'):null,can('purchases',2)?qa('📥','New Purchase','Goods bought from a supplier','q2','voucher/purchase','Alt+P'):null,can('payments',2)?qa('💳','Receive / Pay','Collection or payment','q3','payments','Alt+R'):null,can('expenses',2)?qa('💸','Expense','Shop or other cost','q4','expenses','Alt+E'):null,can('accounts',2)&&!fundLimit()?qa('🏦','BANKING','Bank, DPS / FDR & loan','q5','banking',''):null].filter(Boolean);
   if(QA.length)pg.append(h('div',{class:'qas'},QA));
@@ -3819,8 +3821,16 @@ function backupCentre(){if(!(isAdmin()||can('settings'))){toast(t('You do not ha
   const last=DB.settings.lastBackup;
   const m=modal('💾 '+t('Backup'),h('div',null,
     h('p',{class:'hint'},last?t('Last backup')+': '+new Date(last).toLocaleString():t('No backup taken yet.')),
-    h('div',{class:'pa',style:{margin:'6px 0 12px'}},btn('💾 '+t('Back up now & check'),run,'pri'),btn('🔎 '+t('Check a backup file'),()=>fi.click()),fi,btn('⚙ '+t('More backup options'),()=>{m.close();go('settings/data')},'ghost')),
+    h('div',{class:'pa',style:{margin:'6px 0 12px'}},btn('💾 '+t('Back up now & check'),run,'pri'),btn('{ } '+t('JSON Backup'),()=>jsonBackup()),btn('🔎 '+t('Check a backup file'),()=>fi.click()),fi,btn('⚙ '+t('More backup options'),()=>{m.close();go('settings/data')},'ghost')),
     res,h('h4',{style:{margin:'14px 0 6px'}},t('What is in the backup')),stats),[btn(t('Close'),()=>m.close(),'ghost')],{wide:true})}
+
+/* JSON backup: download the whole data as one .json file, after reading it back and checking every record */
+async function jsonBackup(){if(!(isAdmin()||can('settings'))){toast(t('You do not have access to this section.'),'err');return}
+  try{const snap=JSON.stringify(DB);const blob=new Blob([snap],{type:'application/json'});const back=JSON.parse(await blob.text());
+    const diff=bkDiff(JSON.parse(snap),back);const bad=bkValid(back);if(diff.length||bad){toast('⚠ '+t('Backup has a problem')+': '+(bad||diff.join(', ')),'err');logAct('JSON backup check failed');return}
+    const fn='MA-FATEMA_Backup_'+fileStamp()+'.json';downloadBlob(blob,fn);DB.settings.lastBackup=new Date().toISOString();save();
+    const n=Object.values(bkCounts(back)).reduce((a,b)=>a+b,0);logAct('JSON backup downloaded and checked ('+n+' records)');
+    toast('✅ '+t('JSON backup saved and checked')+': '+fn+' • '+dg(n)+' '+t('records'))}catch(e){toast(t('Download is not available here')+' — '+String(e.message||e),'err')}}
 /* ===== SUPABASE SERVER (A.HAKIM style): server login + one row per record + server backups =====
    Data is kept in this browser too (works offline) and synced with Supabase within seconds. */
 const SRV_KEY='mfe_srv_v1';

@@ -45,5 +45,13 @@ function backupCentre(){if(!(isAdmin()||can('settings'))){toast(t('You do not ha
   const last=DB.settings.lastBackup;
   const m=modal('💾 '+t('Backup'),h('div',null,
     h('p',{class:'hint'},last?t('Last backup')+': '+new Date(last).toLocaleString():t('No backup taken yet.')),
-    h('div',{class:'pa',style:{margin:'6px 0 12px'}},btn('💾 '+t('Back up now & check'),run,'pri'),btn('🔎 '+t('Check a backup file'),()=>fi.click()),fi,btn('⚙ '+t('More backup options'),()=>{m.close();go('settings/data')},'ghost')),
+    h('div',{class:'pa',style:{margin:'6px 0 12px'}},btn('💾 '+t('Back up now & check'),run,'pri'),btn('{ } '+t('JSON Backup'),()=>jsonBackup()),btn('🔎 '+t('Check a backup file'),()=>fi.click()),fi,btn('⚙ '+t('More backup options'),()=>{m.close();go('settings/data')},'ghost')),
     res,h('h4',{style:{margin:'14px 0 6px'}},t('What is in the backup')),stats),[btn(t('Close'),()=>m.close(),'ghost')],{wide:true})}
+
+/* JSON backup: download the whole data as one .json file, after reading it back and checking every record */
+async function jsonBackup(){if(!(isAdmin()||can('settings'))){toast(t('You do not have access to this section.'),'err');return}
+  try{const snap=JSON.stringify(DB);const blob=new Blob([snap],{type:'application/json'});const back=JSON.parse(await blob.text());
+    const diff=bkDiff(JSON.parse(snap),back);const bad=bkValid(back);if(diff.length||bad){toast('⚠ '+t('Backup has a problem')+': '+(bad||diff.join(', ')),'err');logAct('JSON backup check failed');return}
+    const fn='MA-FATEMA_Backup_'+fileStamp()+'.json';downloadBlob(blob,fn);DB.settings.lastBackup=new Date().toISOString();save();
+    const n=Object.values(bkCounts(back)).reduce((a,b)=>a+b,0);logAct('JSON backup downloaded and checked ('+n+' records)');
+    toast('✅ '+t('JSON backup saved and checked')+': '+fn+' • '+dg(n)+' '+t('records'))}catch(e){toast(t('Download is not available here')+' — '+String(e.message||e),'err')}}

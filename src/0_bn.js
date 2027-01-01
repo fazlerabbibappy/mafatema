@@ -773,6 +773,8 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+JSON backup saved and checked|JSON ব্যাকআপ সেভ ও যাচাই হয়েছে
+Backup has a problem|ব্যাকআপে সমস্যা
 Backup|ব্যাকআপ
 Back up now & check|এখনই ব্যাকআপ ও যাচাই
 Check a backup file|ব্যাকআপ ফাইল যাচাই
