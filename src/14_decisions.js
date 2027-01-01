@@ -46,3 +46,7 @@ async function checkUpdate(){if(!/^https?:/.test(location.protocol)||typeof APP_
 setInterval(checkUpdate,5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 addEventListener('hashchange',()=>{if(UPD_WAIT){UPD_WAIT=false;setTimeout(checkUpdate,300)}});
+
+/* Labour charge setting as "Tk ___ for every ___ kg" (default 500 Tk per 1000 kg, set once; change it in Settings) */
+function labourMigrate(){const S=DB.settings;if(S.labourV2)return;if(!num(S.labourKg))S.labourKg=S.labourPer==='kg'?1:1000;
+  if(!num(S.labourRate)){S.labourRate=500;S.labourKg=1000}if(S.labourAuto===undefined)S.labourAuto=true;S.labourV2=true;save()}

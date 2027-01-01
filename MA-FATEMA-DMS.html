@@ -407,7 +407,7 @@ h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:cent
 <style id="pageStyle"></style>
 <style id="fontStyle"></style>
 <script>
-const APP_VER=1798799261;
+const APP_VER=1798799802;
 /* ===== BANGLA LANGUAGE PACK (English|বাংলা per line) ===== */
 const BN={};
 `A party with this name already exists|এই নামে একটি পার্টি আগে থেকেই আছে
@@ -1183,6 +1183,10 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Labour charge (Tk)|লেবার চার্জ (টাকা)
+For every (kg)|প্রতি (কেজি)
+For rod, MS and other goods sold by weight. Example: 500|রড, এমএস ও ওজনে বিক্রি হওয়া মালের জন্য। যেমন: ৫০০
+Example: 1000 → 500 Tk for each 1000 kg, so 2,500 kg = 1,250 Tk|যেমন: ১০০০ → প্রতি ১০০০ কেজিতে ৫০০ টাকা, তাই ২,৫০০ কেজি = ১,২৫০ টাকা
 Cash in today|আজ ক্যাশ জমা
 Cash out today|আজ ক্যাশ খরচ
 Cash now|এখন ক্যাশ
@@ -1748,7 +1752,7 @@ function seed(){
   const S={ver:1,
   settings:{bizName:'M/S MA-FATEMA ENTERPRISE',bizNameBn:'মেসার্স মা-ফাতেমা এন্টারপ্রাইজ',bizName2:'M/S ABDUL HAKIM',bizName2Bn:'মেসার্স আব্দুল হাকিম',printNames:'both',proprietor:'Abdul Gani (Shahin)',proprietorBn:'আব্দুল গনি (শাহীন)',
     tagline:'Dealer of Rod, Cement & All Kinds of Construction Materials',taglineBn:'রড, সিমেন্ট ও সকল প্রকার নির্মাণ সামগ্রীর পরিবেশক',
-    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,alertNegative:true,alertLow:true,alertKg:500,alertBag:50,autoPrintPopup:true,labourAuto:true,labourPurchase:false,labourRate:0,labourPer:'ton',labourBag:0,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
+    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,alertNegative:true,alertLow:true,alertKg:500,alertBag:50,autoPrintPopup:true,labourAuto:true,labourPurchase:false,labourRate:500,labourKg:1000,labourPer:'ton',labourBag:0,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
     prefix:{sale:'INV-',purchase:'PUR-',sret:'SR-',pret:'PR-',pay:'MR-'},
     receipt:{lang:'',paper:'A5',titleR:'MONEY RECEIPT',titleRBn:'মানি রসিদ',titleP:'PAYMENT VOUCHER',titlePBn:'পেমেন্ট ভাউচার',showLogo:true,showTagline:true,showProprietor:true,showAddress:true,showPhone:true,showPrev:true,showAfter:true,showWords:true,showMethod:true,showNote:true,
       showSeal:true,sealText:'RECEIVED',sealTextBn:'গৃহীত',sealTextP:'PAID',sealTextPBn:'পরিশোধিত',showSign:true,sign1R:'Payer Signature',sign1RBn:'প্রদানকারীর স্বাক্ষর',sign1P:'Receiver Signature',sign1PBn:'গ্রহীতার স্বাক্ষর',sign2:'Authorized Signature',sign2Bn:'কর্তৃপক্ষের স্বাক্ষর',
@@ -2441,7 +2445,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   const LS=DB.settings;const labOn=()=>!!LS.labourAuto&&(num(LS.labourRate)>0||num(LS.labourBag)>0)&&(kind==='sale'||(kind==='purchase'&&LS.labourPurchase));
   const labAuto=h('input',{type:'checkbox',id:'v-lab-auto'});labAuto.checked=labOn()&&(!old||!num(d.labour)||!!d.labourAuto);const labInfo=h('small',{class:'mut',style:{display:'block',fontSize:'11px'}});
   const weightInfo=()=>{let kg=0,bags=0;for(const r of rows){const p=byId('products',r.pid);if(!p)continue;const u=(unitName(p.unit)||'').toLowerCase(),q=num(r.qtyEl?.value);if(/^(kg|কেজি)$/.test(u))kg+=q;else if(/^(ton|টন)$/.test(u))kg+=q*1000;else if(/^(bag|ব্যাগ)$/.test(u))bags+=q}return{kg,bags}};
-  const autoLab=()=>{if(!labOn()){labInfo.textContent='';return}const w=weightInfo();const per=LS.labourPer==='kg'?1:1000;const amt=r2(w.kg/per*num(LS.labourRate)+w.bags*num(LS.labourBag));
+  const autoLab=()=>{if(!labOn()){labInfo.textContent='';return}const w=weightInfo();const per=num(LS.labourKg)||(LS.labourPer==='kg'?1:1000);const amt=r2(w.kg/per*num(LS.labourRate)+w.bags*num(LS.labourBag));
     labInfo.textContent=(w.kg?fq(w.kg)+' kg':'')+(w.kg&&w.bags?' + ':'')+(w.bags?fq(w.bags)+' '+t('bags'):'')+(w.kg||w.bags?' → '+fmt(amt):'');if(labAuto.checked)fLab.value=amt||''};
   labAuto.addEventListener('change',()=>{autoLab();calc()});
   function calc(){if(typeof autoLab==='function'&&labAuto.checked)autoLab();const sub=sum(rows,r=>num(r.qtyEl?.value)*num(r.rateEl?.value));const cm=commCalc(sub);tComm.textContent=fmt(cm)+(cm&&fCM.value==='later'?' ('+t('pending')+')':'');const tot=sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(fCM.value==='now'?cm:0);const prev=cParty.get()?partyBalance(cParty.get(),null,d.id):0;const due=tot-num(fPaid.value);
@@ -2860,7 +2864,7 @@ SET.pref=box=>{const S=DB.settings;
   box.append(h('div',{class:'card'},h('h3',null,'🌐 '+t('Bangla Names')),h('p',{class:'hint'},t('Products, brands and sizes get a Bangla name automatically so Bangla invoices are fully in Bangla. You can correct any name in Products → Edit → Name (Bangla).')),btn(t('Fill missing Bangla names'),()=>{const n=bnNamesMigrate(true);toast(t('Updated')+': '+dg(n))})));
 settingsForm(box,[{k:'lang',l:'Software Language',type:'select',opts:[['en','English'],['bn','বাংলা']]},{k:'theme',l:'Theme',type:'select',opts:[['light',t('Light')],['dark',t('Dark')],['auto',t('Auto (follows the phone / computer)')]]},{k:'bnDigits',l:'Use Bangla digits in Bangla mode',type:'check'},{k:'allowNegative',l:'Allow selling even when there is no stock (negative stock) — you get an alert',type:'check'},{k:'autoPrintPopup',l:'Show print window automatically after saving a sale / purchase / payment',type:'check'},
   {type:'section',l:'Alerts'},{k:'alertNegative',l:'Alert me about negative stock (sold without stock)',type:'check'},{k:'alertLow',l:'Alert me about low stock (below reorder level)',type:'check'},{k:'alertKg',l:'Low stock alert below (Kg) — rod, MS etc.',type:'number'},{k:'alertBag',l:'Low stock alert below (Bags) — cement',type:'number'},
-  {type:'section',l:'Loading / Labour Charge (added automatically)'},{k:'labourAuto',l:'Add labour charge automatically on sales',type:'check'},{k:'labourPurchase',l:'Also add it on purchases',type:'check'},{k:'labourRate',l:'Labour rate (Tk)',type:'number',help:'For rod, MS and other goods sold by weight'},{k:'labourPer',l:'Rate is per',type:'select',opts:[['ton',t('Ton (1000 kg)')],['kg',t('Kg')]]},{k:'labourBag',l:'Labour per bag (cement) Tk',type:'number',help:'Leave 0 if not charged by bag'}],S,()=>renderApp());
+  {type:'section',l:'Loading / Labour Charge (added automatically)'},{k:'labourAuto',l:'Add labour charge automatically on sales',type:'check'},{k:'labourPurchase',l:'Also add it on purchases',type:'check'},{k:'labourRate',l:'Labour charge (Tk)',type:'number',help:'For rod, MS and other goods sold by weight. Example: 500'},{k:'labourKg',l:'For every (kg)',type:'number',help:'Example: 1000 → 500 Tk for each 1000 kg, so 2,500 kg = 1,250 Tk'},{k:'labourBag',l:'Labour per bag (cement) Tk',type:'number',help:'Leave 0 if not charged by bag'}],S,()=>renderApp());
   const P=S.prefix;settingsForm(box,[{type:'section',l:'Number Prefixes'},{k:'sale',l:'Sales Invoice'},{k:'purchase',l:'Purchase'},{k:'sret',l:'Sales Return'},{k:'pret',l:'Purchase Return'},{k:'pay',l:'Money Receipt'}],P)};
 function masterCfg(coll,title,extraF=[],extraC=[],inUse){return{coll,title,mod:'settings',fields:[{k:'name',l:'Name',req:1},{k:'nameBn',l:'Name (Bangla)'},...extraF],cols:[{l:'Name',k:'name'},{l:'Name (Bangla)',k:'nameBn'},...extraC],inUse}}
 SET.categories=box=>{box.append(h('p',{class:'hint'},t('Category details: write the extra fields you want for products of this category, separated by comma. Example for Rod: Grade, Length (ft). For Cement: Type (OPC/PCC), Bag Weight (kg).')));crudList(box,masterCfg('categories','Category',[{k:'fields',l:'Category details (comma separated)',span:1}],[{l:'Details',k:'fields',cls:'mut'},{l:'Products',v:r=>DB.products.filter(p=>p.catId===r.id).length,t:'num'}],r=>DB.products.some(p=>p.catId===r.id)?t('Used by products.'):null))};
@@ -3549,6 +3553,10 @@ async function checkUpdate(){if(!/^https?:/.test(location.protocol)||typeof APP_
 setInterval(checkUpdate,5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 addEventListener('hashchange',()=>{if(UPD_WAIT){UPD_WAIT=false;setTimeout(checkUpdate,300)}});
+
+/* Labour charge setting as "Tk ___ for every ___ kg" (default 500 Tk per 1000 kg, set once; change it in Settings) */
+function labourMigrate(){const S=DB.settings;if(S.labourV2)return;if(!num(S.labourKg))S.labourKg=S.labourPer==='kg'?1:1000;
+  if(!num(S.labourRate)){S.labourRate=500;S.labourKg=1000}if(S.labourAuto===undefined)S.labourAuto=true;S.labourV2=true;save()}
 /* ===== SUPABASE SERVER (A.HAKIM style): server login + one row per record + server backups =====
    Data is kept in this browser too (works offline) and synced with Supabase within seconds. */
 const SRV_KEY='mfe_srv_v1';
@@ -3635,6 +3643,7 @@ async function srvPull(){
     SRV.lastSync=new Date().toISOString();srvSave();if(!PUSHING&&CSTATE!=='signin')setCState('ok');
     if(changed&&typeof kgMigrate==='function')kgMigrate();
     if(typeof applyDecisions==='function'&&applyDecisions()){changed=true;srvDirty()}
+    if(typeof labourMigrate==='function'&&!DB.settings.labourV2){labourMigrate();changed=true;srvDirty()}
     if(typeof oldCatalogCleanup==='function'){const oc=oldCatalogCleanup();if(oc&&(oc.removed||oc.hidden)){changed=true;srvDirty()}}
     if(changed)afterRemote(t('Updated with changes from another computer'));
     return changed}
@@ -3858,7 +3867,7 @@ function csvReport({R,res}){const cols=res.cols;const q=s=>'"'+String(s??'').rep
 /* ===== BOOT ===== */
 loadDB();catalogMigrate();kgMigrate();negStockMigrate();usersMigrate();bappyUserMigrate();bnNamesMigrate();logoMigrate();srvLoad();
 try{const id=sessionStorage.getItem('mfe_user');if(id){const u=byId('users',id);if(u&&u.active!==false)ME=u}}catch(e){}
-if(typeof SERVER_ON==='undefined'||!SERVER_ON){try{oldCatalogCleanup()}catch(e){}}try{applyDecisions()}catch(e){}renderApp();srvBoot();try{applyAppIcon()}catch(e){}try{checkUpdate()}catch(e){}
+if(typeof SERVER_ON==='undefined'||!SERVER_ON){try{oldCatalogCleanup()}catch(e){}}try{applyDecisions()}catch(e){}try{labourMigrate()}catch(e){}renderApp();srvBoot();try{applyAppIcon()}catch(e){}try{checkUpdate()}catch(e){}
 
 </script>
 </body></html>

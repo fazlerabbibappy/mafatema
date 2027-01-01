@@ -120,7 +120,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   const LS=DB.settings;const labOn=()=>!!LS.labourAuto&&(num(LS.labourRate)>0||num(LS.labourBag)>0)&&(kind==='sale'||(kind==='purchase'&&LS.labourPurchase));
   const labAuto=h('input',{type:'checkbox',id:'v-lab-auto'});labAuto.checked=labOn()&&(!old||!num(d.labour)||!!d.labourAuto);const labInfo=h('small',{class:'mut',style:{display:'block',fontSize:'11px'}});
   const weightInfo=()=>{let kg=0,bags=0;for(const r of rows){const p=byId('products',r.pid);if(!p)continue;const u=(unitName(p.unit)||'').toLowerCase(),q=num(r.qtyEl?.value);if(/^(kg|কেজি)$/.test(u))kg+=q;else if(/^(ton|টন)$/.test(u))kg+=q*1000;else if(/^(bag|ব্যাগ)$/.test(u))bags+=q}return{kg,bags}};
-  const autoLab=()=>{if(!labOn()){labInfo.textContent='';return}const w=weightInfo();const per=LS.labourPer==='kg'?1:1000;const amt=r2(w.kg/per*num(LS.labourRate)+w.bags*num(LS.labourBag));
+  const autoLab=()=>{if(!labOn()){labInfo.textContent='';return}const w=weightInfo();const per=num(LS.labourKg)||(LS.labourPer==='kg'?1:1000);const amt=r2(w.kg/per*num(LS.labourRate)+w.bags*num(LS.labourBag));
     labInfo.textContent=(w.kg?fq(w.kg)+' kg':'')+(w.kg&&w.bags?' + ':'')+(w.bags?fq(w.bags)+' '+t('bags'):'')+(w.kg||w.bags?' → '+fmt(amt):'');if(labAuto.checked)fLab.value=amt||''};
   labAuto.addEventListener('change',()=>{autoLab();calc()});
   function calc(){if(typeof autoLab==='function'&&labAuto.checked)autoLab();const sub=sum(rows,r=>num(r.qtyEl?.value)*num(r.rateEl?.value));const cm=commCalc(sub);tComm.textContent=fmt(cm)+(cm&&fCM.value==='later'?' ('+t('pending')+')':'');const tot=sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(fCM.value==='now'?cm:0);const prev=cParty.get()?partyBalance(cParty.get(),null,d.id):0;const due=tot-num(fPaid.value);

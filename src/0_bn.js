@@ -773,6 +773,10 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Labour charge (Tk)|লেবার চার্জ (টাকা)
+For every (kg)|প্রতি (কেজি)
+For rod, MS and other goods sold by weight. Example: 500|রড, এমএস ও ওজনে বিক্রি হওয়া মালের জন্য। যেমন: ৫০০
+Example: 1000 → 500 Tk for each 1000 kg, so 2,500 kg = 1,250 Tk|যেমন: ১০০০ → প্রতি ১০০০ কেজিতে ৫০০ টাকা, তাই ২,৫০০ কেজি = ১,২৫০ টাকা
 Cash in today|আজ ক্যাশ জমা
 Cash out today|আজ ক্যাশ খরচ
 Cash now|এখন ক্যাশ

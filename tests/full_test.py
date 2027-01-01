@@ -44,6 +44,8 @@ async def main():
     await pg.fill('input[type=password]','bappy1234'); await pg.keyboard.press('Enter'); await W(2500)
     check('admin login', await E("ME&&ME.username"), 'fazlerabbibappy')
     check('no automatic catalog', await E("DB.products.length"), 0)
+    check("labour default 500 per 1000 kg", await E("[DB.settings.labourRate,DB.settings.labourKg].join()"), "500,1000")
+    await E("DB.settings.labourAuto=false;save()")  # exact-total checks below assume no labour
     await E("loadCatalog();kgMigrate();save();renderApp()"); await W(300)
     check('catalog can still be loaded on purpose', await E("DB.products.length>=400"), True)
     check('10 users + 2 admins', await E("DB.users.length"), 12)
