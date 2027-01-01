@@ -5,7 +5,9 @@
 function labHead(){let hd=byId('heads','h_labour')||DB.heads.find(x=>x.scope==='outlet'&&!x.sys&&/labou?r|লেবার/i.test(x.name+' '+(x.nameBn||'')));
   if(!hd){hd={id:'h_labour',name:'Labour Bill',nameBn:'লেবার বিল',scope:'outlet'};upsert('heads',hd)}return hd}
 function memoKg(v){let kg=0;for(const i of v.items||[]){const p=byId('products',i.pid);if(!p)continue;const u=(unitName(p.unit)||'').toLowerCase(),q=num(i.qty);if(/^(kg|কেজি)$/.test(u))kg+=q;else if(/^(ton|টন)$/.test(u))kg+=q*1000}return r2(kg)}
-function labRows(r0,r1){r0=r0||'0000';r1=r1||'9999';const R=[];
+/* Labour bill is counted from this date (Settings → Loading / Labour); older memos are not counted */
+function labFrom(){return DB.settings.labourFrom||'2027-01-01'}
+function labRows(r0,r1){r0=r0||'0000';if(r0<labFrom())r0=labFrom();r1=r1||'9999';const R=[];
   for(const v of DB.vouchers){if(!num(v.labour)||v.date<r0||v.date>r1)continue;if(v.kind==='sale')R.push({date:v.date,at:v.createdAt||'',type:'charge',ref:v.no,party:vParty(v),kg:memoKg(v),chg:num(v.labour),paid:0,v});
     else if(v.kind==='sret')R.push({date:v.date,at:v.createdAt||'',type:'return',ref:v.no,party:vParty(v),kg:-memoKg(v),chg:-num(v.labour),paid:0,v})}
   for(const e of DB.expenses){if(!e.labourPay||e.date<r0||e.date>r1)continue;R.push({date:e.date,at:e.createdAt||'',type:'pay',ref:accName(e.acc),party:e.note||'',kg:0,chg:0,paid:num(e.amount),e})}
@@ -25,12 +27,12 @@ function labPayModal(done){if(!can('expenses',2)){toast(t('You do not have acces
 
 function labourBox(){const td=today();const T=labTotals(td,td);const[m0,m1]=presetRange('thisMonth');const M=labTotals(m0,m1);const due=labUnpaid();
   const cell=(l,val,cls,sub)=>h('div',{class:'ob-c'},h('small',null,t(l)),h('b',{class:cls||''},tk(val)),sub?h('small',null,sub):null);
-  return h('div',{class:'card ob-card lab-card'},h('div',{class:'ob-h'},h('span',{class:'ob-ic'},'👷'),h('div',null,h('div',{class:'ob-t'},t('Labour Bill')),h('small',{class:'mut'},t('charged on sale memos')))),
+  return h('div',{class:'card ob-card lab-card'},h('div',{class:'ob-h'},h('span',{class:'ob-ic'},'👷'),h('div',null,h('div',{class:'ob-t'},t('Labour Bill')),h('small',{class:'mut'},t('charged on sale memos')+' • '+t('from')+' '+fd(labFrom())))),
     h('div',{class:'ob-grid'},cell('Today',T.chg,'',dg(T.n)+' '+t('memos')),cell('This month',M.chg,'',t('Paid')+' '+fmt(M.paid)),cell('Paid today',T.paid,'neg'),cell('Unpaid',due,due>0.5?'neg b':'pos b')),
     h('div',{class:'pa lab-acts'},can('expenses',2)?btn('💵 '+t('Pay Labour'),()=>labPayModal(()=>route()),'pri'):null,btn('📜 '+t('History'),()=>go('labour'))))}
 
 const LAB_COLS=[{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>t(r.type==='charge'?'Charged on memo':r.type==='return'?'Sales return':'Paid to labour')},{l:'Invoice / Fund',k:'ref'},{l:'Party / Note',k:'party'},{l:'Kg',k:'kg',t:'qty',tot:1},{l:'Labour Charged',k:'chg',t:'money',tot:1},{l:'Paid',k:'paid',t:'money',tot:1,cls:'neg'},{l:'Unpaid (running)',k:'run',t:'money',cls:'b'}];
-function labRowsRun(r0,r1){const op=r0?labUnpaid(prevDay(r0)):0;let run=op;return{op,rows:labRows(r0,r1).map(x=>({...x,run:r2(run+=x.chg-x.paid)}))}}
+function labRowsRun(r0,r1){const op=r0&&r0>labFrom()?labUnpaid(prevDay(r0)):0;let run=op;return{op,rows:labRows(r0,r1).map(x=>({...x,run:r2(run+=x.chg-x.paid)}))}}
 function prevDay(d){const x=new Date(d+'T00:00:00');x.setDate(x.getDate()-1);return iso(x)}
 
 ROUTES.labour=v=>{if(!guard(v,'sales'))return;const pg=h('div',{class:'page'});v.append(pg);
