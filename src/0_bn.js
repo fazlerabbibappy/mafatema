@@ -773,6 +773,59 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Daily Statement|দৈনিক হিসাব বিবরণী
+Print this sheet|এই শিট প্রিন্ট
+Print all 4 sheets|৪টি শিট একসাথে প্রিন্ট
+Fund|ফান্ড
+All cash accounts|সব ক্যাশ অ্যাকাউন্ট
+All fund accounts|সব ফান্ড অ্যাকাউন্ট
+📒 Daily Statement|📒 দৈনিক হিসাব
+🧾 Credit Sales|🧾 বাকি বিক্রি
+👥 Credit Party Balances|👥 বাকি পার্টির ব্যালেন্স
+📦 Inventory|📦 মজুদ
+Total Received|মোট প্রাপ্তি
+Total Paid / Spent|মোট প্রদান / খরচ
+Closing Balance|সমাপনী জের
+Matches fund balance|ফান্ড ব্যালেন্সের সাথে মিলেছে
+Fund balance|ফান্ড ব্যালেন্স
+heads|খাত
+Receipts (Money In)|প্রাপ্তি (জমা)
+Payments & Expenses (Money Out)|প্রদান ও খরচ (খরচ)
+Nothing in this period|এই সময়ে কিছু নেই
+Total Credit Sales in this period|এই সময়ের মোট বাকি বিক্রি
+credit invoices|বাকি মেমো
+Total sales|মোট বিক্রি
+Cash received on memos|মেমোতে নগদ প্রাপ্তি
+See details|বিস্তারিত
+Credit Sales|বাকি বিক্রি
+Total Credit|মোট বাকি
+No credit sales in this period|এই সময়ে কোনো বাকি বিক্রি নেই
+Credit Party Balances|বাকি পার্টির ব্যালেন্স
+as of|পর্যন্ত
+Balance Due|বাকি
+Last Sale|শেষ বিক্রি
+No customer owes money|কোনো ক্রেতার বাকি নেই
+Stock Value|মজুদ মূল্য
+No stock|কোনো মজুদ নেই
+Credit (Due)|বাকি
+Bill Total|বিলের মোট
+Credit Sales Statement|বাকি বিক্রির বিবরণী
+Prepared by|প্রস্তুতকারী
+Checked by|যাচাইকারী
+Authorised Signature|অনুমোদিত স্বাক্ষর
+fund accounts|ফান্ড অ্যাকাউন্ট
+Cash Sales (paid on memo)|নগদ বিক্রি (মেমোতে)
+Purchases (paid on memo)|ক্রয় (মেমোতে পরিশোধ)
+Due Collection from Customers|ক্রেতার বাকি আদায়
+Payment to Suppliers|সরবরাহকারীকে পরিশোধ
+Received from Suppliers|সরবরাহকারী থেকে প্রাপ্তি
+Paid to Customers|ক্রেতাকে প্রদান
+Sales Return Refund|বিক্রি ফেরতের টাকা
+Purchase Return Refund|ক্রয় ফেরতের টাকা
+Owner Withdrawal|মালিকের উত্তোলন
+Capital / Deposit|মূলধন / জমা
+Stock / Side Business|স্টক / পার্শ্ব ব্যবসা
+Opening Balance (account)|প্রারম্ভিক জের (অ্যাকাউন্ট)
 Rounding (±)|রাউন্ডিং (±)
 Bill Total|বিলের মোট
 Round grand total to whole taka (.50 and above up, below .50 down)|মোট টাকা পূর্ণ সংখ্যায় করুন (.৫০ বা বেশি হলে উপরে, কম হলে নিচে)

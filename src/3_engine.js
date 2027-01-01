@@ -45,18 +45,18 @@ function balanceBefore(v){const key=ts(v);let b=0;for(const e of partyEntries(v.
 
 /* money flows across all accounts */
 function moneyFlows(){
-  const F=[];const push=(date,acc,inA,outA,desc,ref,kind,c)=>{if(!acc||(!inA&&!outA))return;F.push({date:date||EARLY,acc,inA:r2(inA),outA:r2(outA),desc,ref:ref||'',kind,c:c||''})};
+  const F=[];const push=(date,acc,inA,outA,desc,ref,kind,c,ex)=>{if(!acc||(!inA&&!outA))return;F.push(Object.assign({date:date||EARLY,acc,inA:r2(inA),outA:r2(outA),desc,ref:ref||'',kind,c:c||''},ex||{}))};
   for(const a of DB.accounts)push(a.openingDate,a.id,num(a.opening)>0?num(a.opening):0,num(a.opening)<0?-num(a.opening):0,t('Opening Balance'),'','opening');
-  for(const v of DB.vouchers){const k=KIND[v.kind];const pd=num(v.paid);if(!pd)continue;push(v.date,v.acc,k.cash>0?pd:0,k.cash<0?pd:0,t(k.l)+' — '+vParty(v),v.no,v.kind,v.createdAt)}
-  for(const y of DB.payments)push(y.date,y.acc,y.type==='receive'?num(y.amount):0,y.type==='pay'?num(y.amount):0,(y.type==='receive'?t('Received from'):t('Paid to'))+' '+partyName(y.partyId),y.no,'payment',y.createdAt);
-  for(const e of DB.expenses){const a=num(e.amount);const hd=byId('heads',e.headId);push(e.date,e.acc,a<0?-a:0,a>0?a:0,(a<0?t('Income'):t('Expense'))+' — '+nm(hd)+(e.note?' — '+e.note:''),'','expense',e.createdAt)}
+  for(const v of DB.vouchers){const k=KIND[v.kind];const pd=num(v.paid);if(!pd)continue;push(v.date,v.acc,k.cash>0?pd:0,k.cash<0?pd:0,t(k.l)+' — '+vParty(v),v.no,v.kind,v.createdAt,{pid:v.partyId})}
+  for(const y of DB.payments)push(y.date,y.acc,y.type==='receive'?num(y.amount):0,y.type==='pay'?num(y.amount):0,(y.type==='receive'?t('Received from'):t('Paid to'))+' '+partyName(y.partyId),y.no,'payment',y.createdAt,{pid:y.partyId});
+  for(const e of DB.expenses){const a=num(e.amount);const hd=byId('heads',e.headId);push(e.date,e.acc,a<0?-a:0,a>0?a:0,(a<0?t('Income'):t('Expense'))+' — '+nm(hd)+(e.note?' — '+e.note:''),'','expense',e.createdAt,{hd:e.headId})}
   for(const l of DB.loans){push(l.date,l.acc,l.kind==='taken'?num(l.principal):0,l.kind==='given'?num(l.principal):0,(l.kind==='taken'?t('Loan Received'):t('Loan Given'))+' — '+l.name,'','loan')}
   for(const p of DB.loanPays){const l=byId('loans',p.loanId);if(!l)continue;const a=num(p.principal)+num(p.profit);push(p.date,p.acc,l.kind==='given'?a:0,l.kind==='taken'?a:0,(l.kind==='taken'?t('Loan Repayment'):t('Loan Collection'))+' — '+l.name,'','loanpay',p.createdAt)}
   for(const s of DB.sideTxns){const b=byId('sideBiz',s.bizId);const it=byId('sideItems',s.itemId);const amt=num(s.qty)*num(s.rate);const ch=num(s.charges);const lbl=nm(b)+': '+(s.type==='buy'?t('Buy'):t('Sell'))+' '+nm(it);
     if(s.type==='buy')push(s.date,s.acc,0,amt+ch,lbl,'','side',s.createdAt);else if(s.type==='sell')push(s.date,s.acc,amt-ch,0,lbl,'','side',s.createdAt);
     else if(s.type==='invest')push(s.date,s.acc,0,num(s.amount),nm(b)+': '+t('Fund Invested'),'','side',s.createdAt);else if(s.type==='withdraw')push(s.date,s.acc,num(s.amount),0,nm(b)+': '+t('Fund Withdrawn'),'','side',s.createdAt);else if(s.type==='income')push(s.date,s.acc,num(s.amount),0,nm(b)+': '+t('Dividend / Income'),'','side',s.createdAt)}
   for(const y of DB.commAdj)if(y.mode==='cash')push(y.date,y.acc,num(y.amount),0,t('Commission received from')+' '+partyName(y.partyId),y.ref,'commission',y.createdAt);
-  for(const x of DB.transfers){if(x.type==='transfer'){push(x.date,x.from,0,num(x.amount),t('Transfer to')+' '+accName(x.to)+(x.note?' — '+x.note:''),'','transfer',x.createdAt);push(x.date,x.to,num(x.amount),0,t('Transfer from')+' '+accName(x.from)+(x.note?' — '+x.note:''),'','transfer',x.createdAt)}
+  for(const x of DB.transfers){if(x.type==='transfer'){push(x.date,x.from,0,num(x.amount),t('Transfer to')+' '+accName(x.to)+(x.note?' — '+x.note:''),'','transfer',x.createdAt,{cp:x.to});push(x.date,x.to,num(x.amount),0,t('Transfer from')+' '+accName(x.from)+(x.note?' — '+x.note:''),'','transfer',x.createdAt,{cp:x.from})}
     else if(x.type==='adjust')push(x.date,x.acc,num(x.amount)>0?num(x.amount):0,num(x.amount)<0?-num(x.amount):0,t('Balance Adjustment')+(x.reason?' — '+x.reason:''),'','adjust',x.createdAt);
     else if(x.type==='deposit')push(x.date,x.to,num(x.amount),0,t('Capital / Deposit')+(x.note?' — '+x.note:''),'','deposit',x.createdAt);else push(x.date,x.from,0,num(x.amount),t('Owner Withdrawal')+(x.note?' — '+x.note:''),'','withdraw',x.createdAt)}
   return F.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.c<b.c?-1:1));
@@ -94,7 +94,7 @@ function navDef(){return[
   {g:'Parties'},['parties/customer','👥','Customers','parties'],['parties/supplier','🚚','Suppliers','parties'],['opening-bal','📒','Opening Balances','parties'],
   {g:'Staff'},['staff','🧑‍💼','Staff List','salary'],['salary','🗓','Salary Sheet','salary'],
   {g:'Stock Business'},['stockbiz','📦','Stock Business','side'],...DB.outlets.filter(o=>o.kind==='lot'&&o.status!=='closed').map(o=>['lot/'+o.id,'▫',nm(o),'side',true]),...DB.sideBiz.filter(b=>b.status!=='closed'&&DB.sideTxns.some(x=>x.bizId===b.id)).map(b=>['side/'+b.id,'📈',nm(b),'side',true]),
-  {g:'System'},['reports','📑','Reports','reports'],['settings','⚙','Settings','settings'],['users','🔐','Users & Access','users']]}
+  {g:'System'},['statement','📊','Daily Statement','reports'],['reports','📑','Reports','reports'],['settings','⚙','Settings','settings'],['users','🔐','Users & Access','users']]}
 function sidebar(){
   const nav=h('nav',{class:'nav'});let pendingG=null;
   for(const n of navDef()){if(!Array.isArray(n)){pendingG=n.g;continue}if(!can(n[3])||((n[0]==='adjust'||n[0]==='opening-stock'||n[0]==='opening-bal')&&!isAdmin())||((n[0]==='banking'||n[0]==='dps')&&fundLimit()))continue;if(pendingG){nav.append(h('div',{class:'nav-g'},t(pendingG)));pendingG=null}
