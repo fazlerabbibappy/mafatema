@@ -62,6 +62,8 @@ function shortN(n){n=Math.round(n);if(n>=1e7)return dg((n/1e7).toFixed(1))+(isBn
 
 /* ===== VOUCHER (Sale / Purchase / Returns) ===== */
 function prodItems(){const sm=stockMap();return DB.products.filter(p=>p.active!==false).map(p=>({v:p.id,l:nm(p),s:prodSub(p)+' • '+t('Stock')+': '+fq(sm[p.id]||0)+' '+unitName(p.unit),k:(p.code||'')+' '+p.name+' '+(p.nameBn||'')}))}
+/* Grand total rounded to whole taka: .50 and above goes up, below .50 goes down (Settings: Round grand total) */
+function roundTot(x){x=r2(x);if(DB.settings.roundTotal===false)return x;return Math.sign(x)*Math.round(Math.abs(x)+1e-9)}
 function partyAdder(type){return(name,done)=>{type=type||'customer';const ex=DB.parties.find(p=>(p.type===type||p.type==='both')&&p.name.toLowerCase()===name.toLowerCase());if(ex){done(ex.id);return}
   const r={id:uid(),type,name,openingType:type==='supplier'?'cr':'dr',createdAt:new Date().toISOString(),createdBy:ME.username};upsert('parties',r);logAct('New party '+name);toast((type==='supplier'?t('New supplier added'):t('New customer added'))+': '+name);done(r.id)}}
 function headAdder(scope){return(name,done)=>{const sc=typeof scope==='function'?scope():(scope||'outlet');const ex=DB.heads.find(x=>!x.sys&&x.scope===sc&&nm(x).toLowerCase()===name.toLowerCase());if(ex){done(ex.id);return}
@@ -103,7 +105,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   const commCalc=sub=>{if(!isP)return 0;const r=num(fCR.value);const q=sum(rows,x=>num(x.qtyEl?.value));return r2(fCT.value==='pct'?sub*r/100:fCT.value==='unit'?q*r:r)};
   [fCT,fCM].forEach(x=>x.addEventListener('change',()=>calc()));fCR.addEventListener('input',()=>calc());
   const cAcc=combo({items:accItems,value:d.acc||defAcc(),allowEmpty:false});
-  const tSub=h('div',{class:'val'}),tTot=h('div',{class:'big b'}),tPrev=h('div',{class:'val'}),tDue=h('div',{class:'val'}),tNet=h('div',{class:'val'});
+  const tRnd=h('div',{class:'val mut'}),tRndL=h('label',null,t('Rounding (±)'));const tSub=h('div',{class:'val'}),tTot=h('div',{class:'big b'}),tPrev=h('div',{class:'val'}),tDue=h('div',{class:'val'}),tNet=h('div',{class:'val'});
   function renum(){rows.forEach((r,i)=>r.sn.textContent=dg(i+1))}
   function addRow(it={},focus){
     const r={pid:it.pid||''};const tr=h('tr');const sn=h('td',{class:'mut'}),stTd=h('td',{class:'r mut'}),unTd=h('td',{class:'mut'}),amTd=h('td',{class:'r b'});
@@ -123,7 +125,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   const autoLab=()=>{if(!labOn()){labInfo.textContent='';return}const w=weightInfo();const per=num(LS.labourKg)||(LS.labourPer==='kg'?1:1000);const amt=r2(w.kg/per*num(LS.labourRate)+w.bags*num(LS.labourBag));
     labInfo.textContent=(w.kg?fq(w.kg)+' kg':'')+(w.kg&&w.bags?' + ':'')+(w.bags?fq(w.bags)+' '+t('bags'):'')+(w.kg||w.bags?' → '+fmt(amt):'');if(labAuto.checked)fLab.value=amt||''};
   labAuto.addEventListener('change',()=>{autoLab();calc()});
-  function calc(){if(typeof autoLab==='function'&&labAuto.checked)autoLab();const sub=sum(rows,r=>num(r.qtyEl?.value)*num(r.rateEl?.value));const cm=commCalc(sub);tComm.textContent=fmt(cm)+(cm&&fCM.value==='later'?' ('+t('pending')+')':'');const tot=sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(fCM.value==='now'?cm:0);const prev=cParty.get()?partyBalance(cParty.get(),null,d.id):0;const due=tot-num(fPaid.value);
+  function calc(){if(typeof autoLab==='function'&&labAuto.checked)autoLab();const sub=sum(rows,r=>num(r.qtyEl?.value)*num(r.rateEl?.value));const cm=commCalc(sub);tComm.textContent=fmt(cm)+(cm&&fCM.value==='later'?' ('+t('pending')+')':'');const rawT=sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(fCM.value==='now'?cm:0);const tot=roundTot(rawT);const rOff=r2(tot-rawT);tRnd.textContent=(rOff>0?'+':'')+fmt(rOff);tRnd.parentNode&&(tRndL.style.display=tRnd.style.display=rOff?'':'none');const prev=cParty.get()?partyBalance(cParty.get(),null,d.id):0;const due=tot-num(fPaid.value);
     tSub.textContent=fmt(sub);tTot.textContent='৳ '+fmt(tot);tPrev.textContent=balTxt(prev,true);tDue.textContent=fmt(due);tDue.className='val '+(due>0.004?'neg':'pos');tNet.textContent=balTxt(prev+K.bal*due,true);return{sub,tot}}
   [fDisc,fCar,fPaid].forEach(x=>x.addEventListener('input',calc));fLab.addEventListener('input',()=>{labAuto.checked=false;calc()});
   (d.items.length?d.items:[{}]).forEach(it=>addRow(it));
@@ -134,7 +136,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   const saveBtn=btn('💾 '+t('Save'),()=>doSave(false),'pri',{'data-submit':1}),printBtn=btn('🖨 '+t('Save & Print'),()=>doSave(true),'');
   pg.append(h('div',{class:'card'},h('div',{class:'vfoot'},
     h('div',{class:'fgrid'},h('label',{class:'fld'},h('span',null,t('Vehicle / Truck No')),fVeh),h('label',{class:'fld'},h('span',null,t('Delivery Address')),fDel),DB.outlets.length>1?h('label',{class:'fld'},h('span',null,t('Reference / Site')),fRef):null,h('label',{class:'fld span2'},h('span',null,t('Note')),fNote)),
-    h('div',{class:'tot'},h('label',null,t('Subtotal')),tSub,h('label',null,t('Discount (−)')),fDisc,h('label',null,t('Carrying / Transport (+)')),fCar,h('label',null,t('Labour Charge (+)'),labOn()?h('span',{style:{display:'block',fontWeight:'400',fontSize:'11.5px'}},h('label',{style:{cursor:'pointer'}},labAuto,' '+t('Auto')),labInfo):null),fLab,commBox,h('label',{class:'b'},t('Grand Total')),tTot,
+    h('div',{class:'tot'},h('label',null,t('Subtotal')),tSub,h('label',null,t('Discount (−)')),fDisc,h('label',null,t('Carrying / Transport (+)')),fCar,h('label',null,t('Labour Charge (+)'),labOn()?h('span',{style:{display:'block',fontWeight:'400',fontSize:'11.5px'}},h('label',{style:{cursor:'pointer'}},labAuto,' '+t('Auto')),labInfo):null),fLab,commBox,tRndL,tRnd,h('label',{class:'b'},t('Grand Total')),tTot,
       h('label',null,t('Previous Balance')),tPrev,h('label',null,h('span',null,(K.cash>0?t('Paid / Received'):t('Paid / Refund'))+' ',fullBtn)),fPaid,h('label',null,t('Payment Account')),cAcc.el,h('label',null,t('Due on this bill')),tDue,h('label',{class:'b'},t('Net Balance')),tNet)),
     h('div',{class:'pa',style:{justifyContent:'flex-end',marginTop:'14px'}},h('span',{class:'mut'},'🖨 '+t('Invoice Language')+':'),langSel(DB.settings.invoice.lang,v=>{DB.settings.invoice.lang=v;save()}),btn(t('Cancel'),()=>go('vouchers/'+K.list),'ghost'),printBtn,saveBtn)));
   showParty();calc();
@@ -148,8 +150,8 @@ ROUTES.voucher=(v,kind,mode,id)=>{
     if(num(fPaid.value)&&!cAcc.get()){toast(t('Select payment account'),'err');return}
     let shortList=[];if(K.stock<0){const sm=stockMap(null,DB.outlets.length>1?fOutlet.value:null,d.id);shortList=items.filter(i=>(sm[i.pid]||0)<i.qty).map(i=>({pid:i.pid,have:r2(sm[i.pid]||0),qty:i.qty}));
       if(shortList.length&&!DB.settings.allowNegative){toast(t('Not enough stock')+': '+pname(shortList[0].pid),'err');return}}
-    const sub=sum(items,i=>i.amount);const cm=commCalc(sub);const tot=r2(sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(isP&&fCM.value==='now'?cm:0));
-    const rec={...d,no,date:fDate.value||today(),partyId:cParty.get(),outletId:fOutlet.value,items,subtotal:r2(sub),discount:num(fDisc.value),carrying:num(fCar.value),labour:num(fLab.value),labourAuto:labAuto.checked,commType:isP?fCT.value:'',commRate:isP?num(fCR.value):0,commission:isP?cm:0,commMode:isP?fCM.value:'',total:tot,paid:num(fPaid.value),acc:cAcc.get(),
+    const sub=sum(items,i=>i.amount);const cm=commCalc(sub);const rawT=r2(sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(isP&&fCM.value==='now'?cm:0));const tot=roundTot(rawT);const roundOff=r2(tot-rawT);
+    const rec={...d,no,date:fDate.value||today(),partyId:cParty.get(),outletId:fOutlet.value,items,subtotal:r2(sub),discount:num(fDisc.value),carrying:num(fCar.value),labour:num(fLab.value),labourAuto:labAuto.checked,roundOff,commType:isP?fCT.value:'',commRate:isP?num(fCR.value):0,commission:isP?cm:0,commMode:isP?fCM.value:'',total:tot,paid:num(fPaid.value),acc:cAcc.get(),
       vehicle:fVeh.value.trim(),delivery:fDel.value.trim(),ref:fRef.value.trim(),note:fNote.value.trim(),custName:cParty.get()==='p_walk'?fCN.value.trim():'',custPhone:cParty.get()==='p_walk'?fCP.value.trim():'',custAddr:cParty.get()==='p_walk'?fCA.value.trim():'',
       createdAt:d.createdAt||new Date().toISOString(),createdBy:d.createdBy||ME.username,updatedAt:new Date().toISOString(),updatedBy:ME.username};
     if(rec.paid>rec.total+0.004&&!confirm2)return confirmBox(t('Paid amount is more than the bill total. Save anyway?')).then(ok=>{if(ok){confirm2=true;doSave(print)}});
@@ -212,7 +214,7 @@ function invoiceHTML(v,L){
   <table class="inv-t"><thead><tr><th>${lb('SL','ক্রম')}</th>${I.showCode?`<th>${lb('Code','কোড')}</th>`:''}<th>${lb('Description','বিবরণ')}</th><th class="r">${lb('Qty','পরিমাণ')}</th>${I.showUnit?`<th>${lb('Unit','একক')}</th>`:''}<th class="r">${lb('Rate','দর')}</th><th class="r">${lb('Amount','টাকা')}</th></tr></thead><tbody>${rows}</tbody></table>
   <div class="inv-sum"><div class="words">${v.commission&&v.commMode==='later'?`<div style="margin-bottom:4px"><b>${lb('Commission receivable later','পরে প্রাপ্য কমিশন')}:</b> ৳ ${esc(F(v.commission))}</div>`:''}${I.showWords?`<div><b>${lb('In words','কথায়')}:</b> ${esc(words).replace(/&lt;br&gt;/g,'<br>')}</div>`:''}${I.showNote&&v.note?`<div style="margin-top:6px"><b>${lb('Note','নোট')}:</b> ${esc(v.note)}</div>`:''}
     ${(L==='bn'?I.termsBn||I.terms:L==='both'?[I.terms,I.termsBn].filter(Boolean).join('<br>'):I.terms)?`<div class="inv-terms">${L==='both'?[esc(I.terms),esc(I.termsBn)].filter(Boolean).join('<br>'):esc(L==='bn'?I.termsBn||I.terms:I.terms)}</div>`:''}</div>
-   <table>${sr(lb('Subtotal','মোট'),F(v.subtotal))}${v.discount?sr(lb('Discount (−)','ছাড় (−)'),F(v.discount)):''}${v.carrying?sr(lb('Carrying (+)','গাড়ি ভাড়া (+)'),F(v.carrying)):''}${v.labour?sr(lb('Labour (+)','লেবার (+)'),F(v.labour)):''}${v.commission&&v.commMode==='now'?sr(lb('Commission (−)','কমিশন (−)'),F(v.commission)):''}
+   <table>${sr(lb('Subtotal','মোট'),F(v.subtotal))}${v.discount?sr(lb('Discount (−)','ছাড় (−)'),F(v.discount)):''}${v.carrying?sr(lb('Carrying (+)','গাড়ি ভাড়া (+)'),F(v.carrying)):''}${v.labour?sr(lb('Labour (+)','লেবার (+)'),F(v.labour)):''}${v.commission&&v.commMode==='now'?sr(lb('Commission (−)','কমিশন (−)'),F(v.commission)):''}${num(v.roundOff)?sr(lb('Rounding (±)','রাউন্ডিং (±)'),(num(v.roundOff)>0?'+':'')+F(v.roundOff)):''}
    ${sr(lb('Grand Total','সর্বমোট'),F(v.total),'gt')}${sr(lb('Paid','পরিশোধ'),F(v.paid))}${sr(lb('Due','বাকি'),F(due))}
    ${I.showPrevDue&&!walk?sr(lb('Previous Balance','পূর্বের জের'),balTxtL(prev,L,bd))+sr('<b>'+lb('Current Balance','বর্তমান জের')+'</b>',balTxtL(net,L,bd),'gt'):''}</table></div>
   ${seal?`<div class="seal">${esc(seal)}${full?`<small>${esc(D(v.date))}</small>`:''}</div>`:''}

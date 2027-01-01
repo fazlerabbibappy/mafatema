@@ -773,6 +773,9 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Rounding (±)|রাউন্ডিং (±)
+Bill Total|বিলের মোট
+Round grand total to whole taka (.50 and above up, below .50 down)|মোট টাকা পূর্ণ সংখ্যায় করুন (.৫০ বা বেশি হলে উপরে, কম হলে নিচে)
 Show only selected fund accounts to this user|এই ইউজারকে শুধু নির্বাচিত ফান্ড অ্যাকাউন্ট দেখান
 Other fund accounts, BANKING and DPS are hidden from this user. Bills still work with the selected accounts.|অন্য ফান্ড অ্যাকাউন্ট, ব্যাংকিং ও ডিপিএস এই ইউজারের কাছে লুকানো থাকবে। নির্বাচিত অ্যাকাউন্টে বিল চলবে।
 Select at least one fund account|অন্তত একটি ফান্ড অ্যাকাউন্ট নির্বাচন করুন

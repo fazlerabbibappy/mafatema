@@ -52,5 +52,5 @@ function labourMigrate(){const S=DB.settings;if(S.labourV2)return;if(!num(S.labo
   if(!num(S.labourRate)){S.labourRate=500;S.labourKg=1000}if(S.labourAuto===undefined)S.labourAuto=true;S.labourV2=true;save()}
 
 /* Owner's instruction (01-01-2027): hasan and rupom can see the dashboard; of the fund accounts they see only Main Outlet Cash */
-function userAccessMigrate(){const S=DB.settings;if(S.uaV1)return false;const UA={...(S.userAccess||{})};
+function userAccessMigrate(){const S=DB.settings;if(S.roundTotal===undefined)S.roundTotal=true;if(S.uaV1)return false;const UA={...(S.userAccess||{})};
   for(const u of ['hasan','rupom'])if(!UA[u])UA[u]={dash:1,funds:['a_cash']};S.userAccess=UA;S.uaV1=true;save();return true}

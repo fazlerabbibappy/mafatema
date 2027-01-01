@@ -408,7 +408,7 @@ h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:cent
 <style id="pageStyle"></style>
 <style id="fontStyle"></style>
 <script>
-const APP_VER=1798800336;
+const APP_VER=1798803073;
 /* ===== BANGLA LANGUAGE PACK (English|বাংলা per line) ===== */
 const BN={};
 `A party with this name already exists|এই নামে একটি পার্টি আগে থেকেই আছে
@@ -1184,6 +1184,9 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Rounding (±)|রাউন্ডিং (±)
+Bill Total|বিলের মোট
+Round grand total to whole taka (.50 and above up, below .50 down)|মোট টাকা পূর্ণ সংখ্যায় করুন (.৫০ বা বেশি হলে উপরে, কম হলে নিচে)
 Show only selected fund accounts to this user|এই ইউজারকে শুধু নির্বাচিত ফান্ড অ্যাকাউন্ট দেখান
 Other fund accounts, BANKING and DPS are hidden from this user. Bills still work with the selected accounts.|অন্য ফান্ড অ্যাকাউন্ট, ব্যাংকিং ও ডিপিএস এই ইউজারের কাছে লুকানো থাকবে। নির্বাচিত অ্যাকাউন্টে বিল চলবে।
 Select at least one fund account|অন্তত একটি ফান্ড অ্যাকাউন্ট নির্বাচন করুন
@@ -1756,7 +1759,7 @@ function seed(){
   const S={ver:1,
   settings:{bizName:'M/S MA-FATEMA ENTERPRISE',bizNameBn:'মেসার্স মা-ফাতেমা এন্টারপ্রাইজ',bizName2:'M/S ABDUL HAKIM',bizName2Bn:'মেসার্স আব্দুল হাকিম',printNames:'both',proprietor:'Abdul Gani (Shahin)',proprietorBn:'আব্দুল গনি (শাহীন)',
     tagline:'Dealer of Rod, Cement & All Kinds of Construction Materials',taglineBn:'রড, সিমেন্ট ও সকল প্রকার নির্মাণ সামগ্রীর পরিবেশক',
-    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,alertNegative:true,alertLow:true,alertKg:500,alertBag:50,autoPrintPopup:true,labourAuto:true,labourPurchase:false,labourRate:500,labourKg:1000,labourPer:'ton',labourBag:0,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
+    address:'',addressBn:'',phone:'',phone2:'',email:'',lang:'en',theme:'light',bnDigits:true,allowNegative:true,alertNegative:true,alertLow:true,alertKg:500,alertBag:50,autoPrintPopup:true,labourAuto:true,labourPurchase:false,labourRate:500,labourKg:1000,roundTotal:true,labourPer:'ton',labourBag:0,bnFont:'SutonnyOMJ',bnFontCustom:'',bnFontData:'',bnFontScale:108,developer:'FRB',
     prefix:{sale:'INV-',purchase:'PUR-',sret:'SR-',pret:'PR-',pay:'MR-'},
     receipt:{lang:'',paper:'A5',titleR:'MONEY RECEIPT',titleRBn:'মানি রসিদ',titleP:'PAYMENT VOUCHER',titlePBn:'পেমেন্ট ভাউচার',showLogo:true,showTagline:true,showProprietor:true,showAddress:true,showPhone:true,showPrev:true,showAfter:true,showWords:true,showMethod:true,showNote:true,
       showSeal:true,sealText:'RECEIVED',sealTextBn:'গৃহীত',sealTextP:'PAID',sealTextPBn:'পরিশোধিত',showSign:true,sign1R:'Payer Signature',sign1RBn:'প্রদানকারীর স্বাক্ষর',sign1P:'Receiver Signature',sign1PBn:'গ্রহীতার স্বাক্ষর',sign2:'Authorized Signature',sign2Bn:'কর্তৃপক্ষের স্বাক্ষর',
@@ -2397,6 +2400,8 @@ function shortN(n){n=Math.round(n);if(n>=1e7)return dg((n/1e7).toFixed(1))+(isBn
 
 /* ===== VOUCHER (Sale / Purchase / Returns) ===== */
 function prodItems(){const sm=stockMap();return DB.products.filter(p=>p.active!==false).map(p=>({v:p.id,l:nm(p),s:prodSub(p)+' • '+t('Stock')+': '+fq(sm[p.id]||0)+' '+unitName(p.unit),k:(p.code||'')+' '+p.name+' '+(p.nameBn||'')}))}
+/* Grand total rounded to whole taka: .50 and above goes up, below .50 goes down (Settings: Round grand total) */
+function roundTot(x){x=r2(x);if(DB.settings.roundTotal===false)return x;return Math.sign(x)*Math.round(Math.abs(x)+1e-9)}
 function partyAdder(type){return(name,done)=>{type=type||'customer';const ex=DB.parties.find(p=>(p.type===type||p.type==='both')&&p.name.toLowerCase()===name.toLowerCase());if(ex){done(ex.id);return}
   const r={id:uid(),type,name,openingType:type==='supplier'?'cr':'dr',createdAt:new Date().toISOString(),createdBy:ME.username};upsert('parties',r);logAct('New party '+name);toast((type==='supplier'?t('New supplier added'):t('New customer added'))+': '+name);done(r.id)}}
 function headAdder(scope){return(name,done)=>{const sc=typeof scope==='function'?scope():(scope||'outlet');const ex=DB.heads.find(x=>!x.sys&&x.scope===sc&&nm(x).toLowerCase()===name.toLowerCase());if(ex){done(ex.id);return}
@@ -2438,7 +2443,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   const commCalc=sub=>{if(!isP)return 0;const r=num(fCR.value);const q=sum(rows,x=>num(x.qtyEl?.value));return r2(fCT.value==='pct'?sub*r/100:fCT.value==='unit'?q*r:r)};
   [fCT,fCM].forEach(x=>x.addEventListener('change',()=>calc()));fCR.addEventListener('input',()=>calc());
   const cAcc=combo({items:accItems,value:d.acc||defAcc(),allowEmpty:false});
-  const tSub=h('div',{class:'val'}),tTot=h('div',{class:'big b'}),tPrev=h('div',{class:'val'}),tDue=h('div',{class:'val'}),tNet=h('div',{class:'val'});
+  const tRnd=h('div',{class:'val mut'}),tRndL=h('label',null,t('Rounding (±)'));const tSub=h('div',{class:'val'}),tTot=h('div',{class:'big b'}),tPrev=h('div',{class:'val'}),tDue=h('div',{class:'val'}),tNet=h('div',{class:'val'});
   function renum(){rows.forEach((r,i)=>r.sn.textContent=dg(i+1))}
   function addRow(it={},focus){
     const r={pid:it.pid||''};const tr=h('tr');const sn=h('td',{class:'mut'}),stTd=h('td',{class:'r mut'}),unTd=h('td',{class:'mut'}),amTd=h('td',{class:'r b'});
@@ -2458,7 +2463,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   const autoLab=()=>{if(!labOn()){labInfo.textContent='';return}const w=weightInfo();const per=num(LS.labourKg)||(LS.labourPer==='kg'?1:1000);const amt=r2(w.kg/per*num(LS.labourRate)+w.bags*num(LS.labourBag));
     labInfo.textContent=(w.kg?fq(w.kg)+' kg':'')+(w.kg&&w.bags?' + ':'')+(w.bags?fq(w.bags)+' '+t('bags'):'')+(w.kg||w.bags?' → '+fmt(amt):'');if(labAuto.checked)fLab.value=amt||''};
   labAuto.addEventListener('change',()=>{autoLab();calc()});
-  function calc(){if(typeof autoLab==='function'&&labAuto.checked)autoLab();const sub=sum(rows,r=>num(r.qtyEl?.value)*num(r.rateEl?.value));const cm=commCalc(sub);tComm.textContent=fmt(cm)+(cm&&fCM.value==='later'?' ('+t('pending')+')':'');const tot=sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(fCM.value==='now'?cm:0);const prev=cParty.get()?partyBalance(cParty.get(),null,d.id):0;const due=tot-num(fPaid.value);
+  function calc(){if(typeof autoLab==='function'&&labAuto.checked)autoLab();const sub=sum(rows,r=>num(r.qtyEl?.value)*num(r.rateEl?.value));const cm=commCalc(sub);tComm.textContent=fmt(cm)+(cm&&fCM.value==='later'?' ('+t('pending')+')':'');const rawT=sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(fCM.value==='now'?cm:0);const tot=roundTot(rawT);const rOff=r2(tot-rawT);tRnd.textContent=(rOff>0?'+':'')+fmt(rOff);tRnd.parentNode&&(tRndL.style.display=tRnd.style.display=rOff?'':'none');const prev=cParty.get()?partyBalance(cParty.get(),null,d.id):0;const due=tot-num(fPaid.value);
     tSub.textContent=fmt(sub);tTot.textContent='৳ '+fmt(tot);tPrev.textContent=balTxt(prev,true);tDue.textContent=fmt(due);tDue.className='val '+(due>0.004?'neg':'pos');tNet.textContent=balTxt(prev+K.bal*due,true);return{sub,tot}}
   [fDisc,fCar,fPaid].forEach(x=>x.addEventListener('input',calc));fLab.addEventListener('input',()=>{labAuto.checked=false;calc()});
   (d.items.length?d.items:[{}]).forEach(it=>addRow(it));
@@ -2469,7 +2474,7 @@ ROUTES.voucher=(v,kind,mode,id)=>{
   const saveBtn=btn('💾 '+t('Save'),()=>doSave(false),'pri',{'data-submit':1}),printBtn=btn('🖨 '+t('Save & Print'),()=>doSave(true),'');
   pg.append(h('div',{class:'card'},h('div',{class:'vfoot'},
     h('div',{class:'fgrid'},h('label',{class:'fld'},h('span',null,t('Vehicle / Truck No')),fVeh),h('label',{class:'fld'},h('span',null,t('Delivery Address')),fDel),DB.outlets.length>1?h('label',{class:'fld'},h('span',null,t('Reference / Site')),fRef):null,h('label',{class:'fld span2'},h('span',null,t('Note')),fNote)),
-    h('div',{class:'tot'},h('label',null,t('Subtotal')),tSub,h('label',null,t('Discount (−)')),fDisc,h('label',null,t('Carrying / Transport (+)')),fCar,h('label',null,t('Labour Charge (+)'),labOn()?h('span',{style:{display:'block',fontWeight:'400',fontSize:'11.5px'}},h('label',{style:{cursor:'pointer'}},labAuto,' '+t('Auto')),labInfo):null),fLab,commBox,h('label',{class:'b'},t('Grand Total')),tTot,
+    h('div',{class:'tot'},h('label',null,t('Subtotal')),tSub,h('label',null,t('Discount (−)')),fDisc,h('label',null,t('Carrying / Transport (+)')),fCar,h('label',null,t('Labour Charge (+)'),labOn()?h('span',{style:{display:'block',fontWeight:'400',fontSize:'11.5px'}},h('label',{style:{cursor:'pointer'}},labAuto,' '+t('Auto')),labInfo):null),fLab,commBox,tRndL,tRnd,h('label',{class:'b'},t('Grand Total')),tTot,
       h('label',null,t('Previous Balance')),tPrev,h('label',null,h('span',null,(K.cash>0?t('Paid / Received'):t('Paid / Refund'))+' ',fullBtn)),fPaid,h('label',null,t('Payment Account')),cAcc.el,h('label',null,t('Due on this bill')),tDue,h('label',{class:'b'},t('Net Balance')),tNet)),
     h('div',{class:'pa',style:{justifyContent:'flex-end',marginTop:'14px'}},h('span',{class:'mut'},'🖨 '+t('Invoice Language')+':'),langSel(DB.settings.invoice.lang,v=>{DB.settings.invoice.lang=v;save()}),btn(t('Cancel'),()=>go('vouchers/'+K.list),'ghost'),printBtn,saveBtn)));
   showParty();calc();
@@ -2483,8 +2488,8 @@ ROUTES.voucher=(v,kind,mode,id)=>{
     if(num(fPaid.value)&&!cAcc.get()){toast(t('Select payment account'),'err');return}
     let shortList=[];if(K.stock<0){const sm=stockMap(null,DB.outlets.length>1?fOutlet.value:null,d.id);shortList=items.filter(i=>(sm[i.pid]||0)<i.qty).map(i=>({pid:i.pid,have:r2(sm[i.pid]||0),qty:i.qty}));
       if(shortList.length&&!DB.settings.allowNegative){toast(t('Not enough stock')+': '+pname(shortList[0].pid),'err');return}}
-    const sub=sum(items,i=>i.amount);const cm=commCalc(sub);const tot=r2(sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(isP&&fCM.value==='now'?cm:0));
-    const rec={...d,no,date:fDate.value||today(),partyId:cParty.get(),outletId:fOutlet.value,items,subtotal:r2(sub),discount:num(fDisc.value),carrying:num(fCar.value),labour:num(fLab.value),labourAuto:labAuto.checked,commType:isP?fCT.value:'',commRate:isP?num(fCR.value):0,commission:isP?cm:0,commMode:isP?fCM.value:'',total:tot,paid:num(fPaid.value),acc:cAcc.get(),
+    const sub=sum(items,i=>i.amount);const cm=commCalc(sub);const rawT=r2(sub-num(fDisc.value)+num(fCar.value)+num(fLab.value)-(isP&&fCM.value==='now'?cm:0));const tot=roundTot(rawT);const roundOff=r2(tot-rawT);
+    const rec={...d,no,date:fDate.value||today(),partyId:cParty.get(),outletId:fOutlet.value,items,subtotal:r2(sub),discount:num(fDisc.value),carrying:num(fCar.value),labour:num(fLab.value),labourAuto:labAuto.checked,roundOff,commType:isP?fCT.value:'',commRate:isP?num(fCR.value):0,commission:isP?cm:0,commMode:isP?fCM.value:'',total:tot,paid:num(fPaid.value),acc:cAcc.get(),
       vehicle:fVeh.value.trim(),delivery:fDel.value.trim(),ref:fRef.value.trim(),note:fNote.value.trim(),custName:cParty.get()==='p_walk'?fCN.value.trim():'',custPhone:cParty.get()==='p_walk'?fCP.value.trim():'',custAddr:cParty.get()==='p_walk'?fCA.value.trim():'',
       createdAt:d.createdAt||new Date().toISOString(),createdBy:d.createdBy||ME.username,updatedAt:new Date().toISOString(),updatedBy:ME.username};
     if(rec.paid>rec.total+0.004&&!confirm2)return confirmBox(t('Paid amount is more than the bill total. Save anyway?')).then(ok=>{if(ok){confirm2=true;doSave(print)}});
@@ -2547,7 +2552,7 @@ function invoiceHTML(v,L){
   <table class="inv-t"><thead><tr><th>${lb('SL','ক্রম')}</th>${I.showCode?`<th>${lb('Code','কোড')}</th>`:''}<th>${lb('Description','বিবরণ')}</th><th class="r">${lb('Qty','পরিমাণ')}</th>${I.showUnit?`<th>${lb('Unit','একক')}</th>`:''}<th class="r">${lb('Rate','দর')}</th><th class="r">${lb('Amount','টাকা')}</th></tr></thead><tbody>${rows}</tbody></table>
   <div class="inv-sum"><div class="words">${v.commission&&v.commMode==='later'?`<div style="margin-bottom:4px"><b>${lb('Commission receivable later','পরে প্রাপ্য কমিশন')}:</b> ৳ ${esc(F(v.commission))}</div>`:''}${I.showWords?`<div><b>${lb('In words','কথায়')}:</b> ${esc(words).replace(/&lt;br&gt;/g,'<br>')}</div>`:''}${I.showNote&&v.note?`<div style="margin-top:6px"><b>${lb('Note','নোট')}:</b> ${esc(v.note)}</div>`:''}
     ${(L==='bn'?I.termsBn||I.terms:L==='both'?[I.terms,I.termsBn].filter(Boolean).join('<br>'):I.terms)?`<div class="inv-terms">${L==='both'?[esc(I.terms),esc(I.termsBn)].filter(Boolean).join('<br>'):esc(L==='bn'?I.termsBn||I.terms:I.terms)}</div>`:''}</div>
-   <table>${sr(lb('Subtotal','মোট'),F(v.subtotal))}${v.discount?sr(lb('Discount (−)','ছাড় (−)'),F(v.discount)):''}${v.carrying?sr(lb('Carrying (+)','গাড়ি ভাড়া (+)'),F(v.carrying)):''}${v.labour?sr(lb('Labour (+)','লেবার (+)'),F(v.labour)):''}${v.commission&&v.commMode==='now'?sr(lb('Commission (−)','কমিশন (−)'),F(v.commission)):''}
+   <table>${sr(lb('Subtotal','মোট'),F(v.subtotal))}${v.discount?sr(lb('Discount (−)','ছাড় (−)'),F(v.discount)):''}${v.carrying?sr(lb('Carrying (+)','গাড়ি ভাড়া (+)'),F(v.carrying)):''}${v.labour?sr(lb('Labour (+)','লেবার (+)'),F(v.labour)):''}${v.commission&&v.commMode==='now'?sr(lb('Commission (−)','কমিশন (−)'),F(v.commission)):''}${num(v.roundOff)?sr(lb('Rounding (±)','রাউন্ডিং (±)'),(num(v.roundOff)>0?'+':'')+F(v.roundOff)):''}
    ${sr(lb('Grand Total','সর্বমোট'),F(v.total),'gt')}${sr(lb('Paid','পরিশোধ'),F(v.paid))}${sr(lb('Due','বাকি'),F(due))}
    ${I.showPrevDue&&!walk?sr(lb('Previous Balance','পূর্বের জের'),balTxtL(prev,L,bd))+sr('<b>'+lb('Current Balance','বর্তমান জের')+'</b>',balTxtL(net,L,bd),'gt'):''}</table></div>
   ${seal?`<div class="seal">${esc(seal)}${full?`<small>${esc(D(v.date))}</small>`:''}</div>`:''}
@@ -2874,7 +2879,7 @@ SET.pref=box=>{const S=DB.settings;
   box.append(h('div',{class:'card'},h('h3',null,'🌐 '+t('Bangla Names')),h('p',{class:'hint'},t('Products, brands and sizes get a Bangla name automatically so Bangla invoices are fully in Bangla. You can correct any name in Products → Edit → Name (Bangla).')),btn(t('Fill missing Bangla names'),()=>{const n=bnNamesMigrate(true);toast(t('Updated')+': '+dg(n))})));
 settingsForm(box,[{k:'lang',l:'Software Language',type:'select',opts:[['en','English'],['bn','বাংলা']]},{k:'theme',l:'Theme',type:'select',opts:[['light',t('Light')],['dark',t('Dark')],['auto',t('Auto (follows the phone / computer)')]]},{k:'bnDigits',l:'Use Bangla digits in Bangla mode',type:'check'},{k:'allowNegative',l:'Allow selling even when there is no stock (negative stock) — you get an alert',type:'check'},{k:'autoPrintPopup',l:'Show print window automatically after saving a sale / purchase / payment',type:'check'},
   {type:'section',l:'Alerts'},{k:'alertNegative',l:'Alert me about negative stock (sold without stock)',type:'check'},{k:'alertLow',l:'Alert me about low stock (below reorder level)',type:'check'},{k:'alertKg',l:'Low stock alert below (Kg) — rod, MS etc.',type:'number'},{k:'alertBag',l:'Low stock alert below (Bags) — cement',type:'number'},
-  {type:'section',l:'Loading / Labour Charge (added automatically)'},{k:'labourAuto',l:'Add labour charge automatically on sales',type:'check'},{k:'labourPurchase',l:'Also add it on purchases',type:'check'},{k:'labourRate',l:'Labour charge (Tk)',type:'number',help:'For rod, MS and other goods sold by weight. Example: 500'},{k:'labourKg',l:'For every (kg)',type:'number',help:'Example: 1000 → 500 Tk for each 1000 kg, so 2,500 kg = 1,250 Tk'},{k:'labourBag',l:'Labour per bag (cement) Tk',type:'number',help:'Leave 0 if not charged by bag'}],S,()=>renderApp());
+  {type:'section',l:'Bill Total'},{k:'roundTotal',l:'Round grand total to whole taka (.50 and above up, below .50 down)',type:'check'},{type:'section',l:'Loading / Labour Charge (added automatically)'},{k:'labourAuto',l:'Add labour charge automatically on sales',type:'check'},{k:'labourPurchase',l:'Also add it on purchases',type:'check'},{k:'labourRate',l:'Labour charge (Tk)',type:'number',help:'For rod, MS and other goods sold by weight. Example: 500'},{k:'labourKg',l:'For every (kg)',type:'number',help:'Example: 1000 → 500 Tk for each 1000 kg, so 2,500 kg = 1,250 Tk'},{k:'labourBag',l:'Labour per bag (cement) Tk',type:'number',help:'Leave 0 if not charged by bag'}],S,()=>renderApp());
   const P=S.prefix;settingsForm(box,[{type:'section',l:'Number Prefixes'},{k:'sale',l:'Sales Invoice'},{k:'purchase',l:'Purchase'},{k:'sret',l:'Sales Return'},{k:'pret',l:'Purchase Return'},{k:'pay',l:'Money Receipt'}],P)};
 function masterCfg(coll,title,extraF=[],extraC=[],inUse){return{coll,title,mod:'settings',fields:[{k:'name',l:'Name',req:1},{k:'nameBn',l:'Name (Bangla)'},...extraF],cols:[{l:'Name',k:'name'},{l:'Name (Bangla)',k:'nameBn'},...extraC],inUse}}
 SET.categories=box=>{box.append(h('p',{class:'hint'},t('Category details: write the extra fields you want for products of this category, separated by comma. Example for Rod: Grade, Length (ft). For Cement: Type (OPC/PCC), Bag Weight (kg).')));crudList(box,masterCfg('categories','Category',[{k:'fields',l:'Category details (comma separated)',span:1}],[{l:'Details',k:'fields',cls:'mut'},{l:'Products',v:r=>DB.products.filter(p=>p.catId===r.id).length,t:'num'}],r=>DB.products.some(p=>p.catId===r.id)?t('Used by products.'):null))};
@@ -3576,7 +3581,7 @@ function labourMigrate(){const S=DB.settings;if(S.labourV2)return;if(!num(S.labo
   if(!num(S.labourRate)){S.labourRate=500;S.labourKg=1000}if(S.labourAuto===undefined)S.labourAuto=true;S.labourV2=true;save()}
 
 /* Owner's instruction (01-01-2027): hasan and rupom can see the dashboard; of the fund accounts they see only Main Outlet Cash */
-function userAccessMigrate(){const S=DB.settings;if(S.uaV1)return false;const UA={...(S.userAccess||{})};
+function userAccessMigrate(){const S=DB.settings;if(S.roundTotal===undefined)S.roundTotal=true;if(S.uaV1)return false;const UA={...(S.userAccess||{})};
   for(const u of ['hasan','rupom'])if(!UA[u])UA[u]={dash:1,funds:['a_cash']};S.userAccess=UA;S.uaV1=true;save();return true}
 /* ===== SUPABASE SERVER (A.HAKIM style): server login + one row per record + server backups =====
    Data is kept in this browser too (works offline) and synced with Supabase within seconds. */
