@@ -85,6 +85,7 @@ async function srvPull(){
     if(changed&&typeof kgMigrate==='function')kgMigrate();
     if(typeof applyDecisions==='function'&&applyDecisions()){changed=true;srvDirty()}
     if(typeof labourMigrate==='function'&&!DB.settings.labourV2){labourMigrate();changed=true;srvDirty()}
+    if(typeof userAccessMigrate==='function'&&userAccessMigrate()){changed=true;srvDirty()}
     if(typeof oldCatalogCleanup==='function'){const oc=oldCatalogCleanup();if(oc&&(oc.removed||oc.hidden)){changed=true;srvDirty()}}
     if(changed)afterRemote(t('Updated with changes from another computer'));
     return changed}

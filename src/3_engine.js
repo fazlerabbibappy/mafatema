@@ -97,7 +97,7 @@ function navDef(){return[
   {g:'System'},['reports','📑','Reports','reports'],['settings','⚙','Settings','settings'],['users','🔐','Users & Access','users']]}
 function sidebar(){
   const nav=h('nav',{class:'nav'});let pendingG=null;
-  for(const n of navDef()){if(!Array.isArray(n)){pendingG=n.g;continue}if(!can(n[3])||((n[0]==='adjust'||n[0]==='opening-stock'||n[0]==='opening-bal')&&!isAdmin()))continue;if(pendingG){nav.append(h('div',{class:'nav-g'},t(pendingG)));pendingG=null}
+  for(const n of navDef()){if(!Array.isArray(n)){pendingG=n.g;continue}if(!can(n[3])||((n[0]==='adjust'||n[0]==='opening-stock'||n[0]==='opening-bal')&&!isAdmin())||((n[0]==='banking'||n[0]==='dps')&&fundLimit()))continue;if(pendingG){nav.append(h('div',{class:'nav-g'},t(pendingG)));pendingG=null}
     nav.append(h('a',{href:'#/'+n[0],'data-r':n[0],onclick:()=>document.body.classList.remove('nav-open')},h('i',null,n[1]),h('span',null,n[4]?n[2]:t(n[2]))))}
   return h('aside',{class:'side'},h('div',{class:'brand'},DB.settings.invoice.logo?h('img',{src:DB.settings.invoice.logo,class:'logo-img',alt:''}):h('div',{class:'logo-mark'},'MF'),h('div',null,h('b',null,isBn()?DB.settings.bizNameBn||DB.settings.bizName:DB.settings.bizName),h('small',null,t('Proprietor')+': '+(isBn()?DB.settings.proprietorBn||DB.settings.proprietor:DB.settings.proprietor)),h('small',null,nm(DB.outlets[0])))),nav,h('div',{class:'credit'},t('Software by')+' '+DB.settings.developer));
 }
@@ -122,7 +122,7 @@ function findInvoice(){const q=h('input',{class:'inp',placeholder:t('Invoice num
   q.addEventListener('input',draw);const m=modal('🔎 '+t('Find Invoice'),h('div',{class:'no-enter'},q,box),[],{wide:true});setTimeout(()=>q.focus(),60)}
 function globalSearch(q){
   const out=[];const add=(l,s,g,text)=>{if(matchQ(q,l+' '+s+' '+(text||'')))out.push({l,s,go:g})};
-  for(const n of navDef())if(Array.isArray(n)&&can(n[3])&&!((n[0]==='adjust'||n[0]==='opening-stock'||n[0]==='opening-bal')&&!isAdmin()))add((n[4]?n[2]:t(n[2])),t('Page'),()=>go(n[0]),n[2]);
+  for(const n of navDef())if(Array.isArray(n)&&can(n[3])&&!((n[0]==='adjust'||n[0]==='opening-stock'||n[0]==='opening-bal')&&!isAdmin())&&!((n[0]==='banking'||n[0]==='dps')&&fundLimit()))add((n[4]?n[2]:t(n[2])),t('Page'),()=>go(n[0]),n[2]);
   if(can('reports'))for(const r of REPORTS)add(t(r.l),t('Report')+' • '+t(r.g),()=>openReport(r.k),r.l);
   if(can('products'))for(const p of DB.products)add(nm(p),t('Product')+' • '+prodSub(p)+' • '+t('Stock')+': '+fq(stockOf(p.id))+' '+unitName(p.unit),()=>openReport('productHistory',{product:p.id}),p.code+' '+p.name+' '+(p.nameBn||''));
   if(can('parties'))for(const p of DB.parties)add(nm(p),[p.type==='supplier'?t('Supplier'):t('Customer'),p.phone,balTxt(partyBalance(p.id),true)].filter(Boolean).join(' • '),()=>openReport(p.type==='supplier'?'suppLedger':'custLedger',{party:p.id}),p.name+' '+(p.nameBn||'')+' '+(p.address||''));

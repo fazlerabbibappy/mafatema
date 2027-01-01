@@ -398,6 +398,7 @@ h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:cent
 .cd-it.cd-add{color:var(--pri);font-weight:600;border-top:1px dashed var(--bd)}
 .ob-card{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;border-left:4px solid var(--pri)}.ob-h{display:flex;gap:12px;align-items:center;min-width:220px}.ob-ic{font-size:26px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--bg2,rgba(15,118,110,.1))}.ob-t{font-size:17px;font-weight:700}
 .ob-grid{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px 24px;flex:1}.ob-c small{display:block;color:var(--mut);font-size:12.5px}.ob-c b{font-size:20px}.ob-c:first-child b{font-size:24px;color:var(--pri)}@media(max-width:700px){.ob-grid{grid-template-columns:repeat(2,1fr)}}
+.fund-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px}
 </style>
 </head>
 <body>
@@ -407,7 +408,7 @@ h1.two-lic{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:cent
 <style id="pageStyle"></style>
 <style id="fontStyle"></style>
 <script>
-const APP_VER=1798799802;
+const APP_VER=1798800336;
 /* ===== BANGLA LANGUAGE PACK (English|বাংলা per line) ===== */
 const BN={};
 `A party with this name already exists|এই নামে একটি পার্টি আগে থেকেই আছে
@@ -1183,6 +1184,9 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Show only selected fund accounts to this user|এই ইউজারকে শুধু নির্বাচিত ফান্ড অ্যাকাউন্ট দেখান
+Other fund accounts, BANKING and DPS are hidden from this user. Bills still work with the selected accounts.|অন্য ফান্ড অ্যাকাউন্ট, ব্যাংকিং ও ডিপিএস এই ইউজারের কাছে লুকানো থাকবে। নির্বাচিত অ্যাকাউন্টে বিল চলবে।
+Select at least one fund account|অন্তত একটি ফান্ড অ্যাকাউন্ট নির্বাচন করুন
 Labour charge (Tk)|লেবার চার্জ (টাকা)
 For every (kg)|প্রতি (কেজি)
 For rod, MS and other goods sold by weight. Example: 500|রড, এমএস ও ওজনে বিক্রি হওয়া মালের জন্য। যেমন: ৫০০
@@ -2005,7 +2009,12 @@ const inR=(d,[a,b])=>(d||'')>=a&&(d||'')<=b;
 /* ===== AUTH / PERMISSIONS ===== */
 const MODS=[['dashboard','Dashboard'],['sales','Sales'],['purchases','Purchases'],['returns','Returns'],['payments','Collection & Payment'],['products','Products'],['inventory','Inventory'],['parties','Parties'],['expenses','Expenses'],['salary','Staff & Salary'],['loans','Loans'],['accounts','Accounts & Funds'],['side','Side Business'],['reports','Reports'],['settings','Settings'],['users','Users & Access']];
 const LEVELS=[[0,'No Access'],[1,'View'],[2,'Add New'],[3,'Full (Edit & Delete)']];
-function can(mod,l=1){if(!ME)return false;if(ME.role==='admin')return true;return num((ME.perms||{})[mod])>=l}
+/* per-user access kept in synced settings: dashboard on/off and which fund accounts the user can see */
+function uAcc(u){const A=(DB.settings&&DB.settings.userAccess)||{};const k=String(u||(ME&&ME.username)||'').toLowerCase();if(A[k])return A[k];if(!u&&ME&&ME.name){const f=String(ME.name).toLowerCase().trim().split(/\s+/)[0];if(A[f])return A[f]}return null}
+function fundLimit(){if(!ME||ME.role==='admin')return null;const a=uAcc();return a&&Array.isArray(a.funds)&&a.funds.length?a.funds:null}
+function accVis(a){const L=fundLimit();if(!L)return true;const id=typeof a==='string'?a:a&&a.id;return L.includes(id)}
+function can(mod,l=1){if(!ME)return false;if(ME.role==='admin')return true;if(mod==='dashboard'&&l<=1){const a=uAcc();if(a&&a.dash)return true}
+  if(fundLimit()&&(mod==='banking'||mod==='dps'))return false;return num((ME.perms||{})[mod])>=l}
 const isAdmin=()=>!!ME&&ME.role==='admin';
 const ROLES=[['user','User (custom access)'],['moderator','Moderator'],['ceo','CEO (sees everything, changes nothing)'],['salesrep','Sales Rep'],['admin','Administrator (full access)']];
 const roleName=r=>t(({admin:'Administrator',moderator:'Moderator',ceo:'CEO',salesrep:'Sales Rep'})[r]||'User');
@@ -2013,6 +2022,7 @@ const ROLE_TPL={
   moderator:{dashboard:1,sales:3,purchases:3,returns:3,payments:3,products:3,inventory:3,parties:3,expenses:3,salary:2,loans:2,accounts:2,side:2,reports:1,settings:1,users:0},
   ceo:{dashboard:1,sales:1,purchases:1,returns:1,payments:1,products:1,inventory:1,parties:1,expenses:1,salary:1,loans:1,accounts:1,side:1,reports:1,settings:1,users:1},
   salesrep:{dashboard:1,sales:2,purchases:0,returns:2,payments:2,products:1,inventory:1,parties:2,expenses:0,salary:0,loans:0,accounts:0,side:0,reports:1,settings:0,users:0}};
+function fundOk(v){if(!fundLimit())return true;v.append(h('div',{class:'page'},h('div',{class:'card empty'},'🔒 '+t('You do not have access to this section.'))));return false}
 function adminOnly(v){if(isAdmin())return true;v.append(h('div',{class:'page'},h('div',{class:'card empty'},'🔒 '+t('Only admin can change opening balances'))));return false}
 function guard(v,mod,l=1){if(can(mod,l))return true;v.append(h('div',{class:'page'},h('div',{class:'card empty'},'🔒 '+t('You do not have access to this section.'))));return false}
 /* ===== BUSINESS ENGINE ===== */
@@ -2114,7 +2124,7 @@ function navDef(){return[
   {g:'System'},['reports','📑','Reports','reports'],['settings','⚙','Settings','settings'],['users','🔐','Users & Access','users']]}
 function sidebar(){
   const nav=h('nav',{class:'nav'});let pendingG=null;
-  for(const n of navDef()){if(!Array.isArray(n)){pendingG=n.g;continue}if(!can(n[3])||((n[0]==='adjust'||n[0]==='opening-stock'||n[0]==='opening-bal')&&!isAdmin()))continue;if(pendingG){nav.append(h('div',{class:'nav-g'},t(pendingG)));pendingG=null}
+  for(const n of navDef()){if(!Array.isArray(n)){pendingG=n.g;continue}if(!can(n[3])||((n[0]==='adjust'||n[0]==='opening-stock'||n[0]==='opening-bal')&&!isAdmin())||((n[0]==='banking'||n[0]==='dps')&&fundLimit()))continue;if(pendingG){nav.append(h('div',{class:'nav-g'},t(pendingG)));pendingG=null}
     nav.append(h('a',{href:'#/'+n[0],'data-r':n[0],onclick:()=>document.body.classList.remove('nav-open')},h('i',null,n[1]),h('span',null,n[4]?n[2]:t(n[2]))))}
   return h('aside',{class:'side'},h('div',{class:'brand'},DB.settings.invoice.logo?h('img',{src:DB.settings.invoice.logo,class:'logo-img',alt:''}):h('div',{class:'logo-mark'},'MF'),h('div',null,h('b',null,isBn()?DB.settings.bizNameBn||DB.settings.bizName:DB.settings.bizName),h('small',null,t('Proprietor')+': '+(isBn()?DB.settings.proprietorBn||DB.settings.proprietor:DB.settings.proprietor)),h('small',null,nm(DB.outlets[0])))),nav,h('div',{class:'credit'},t('Software by')+' '+DB.settings.developer));
 }
@@ -2139,7 +2149,7 @@ function findInvoice(){const q=h('input',{class:'inp',placeholder:t('Invoice num
   q.addEventListener('input',draw);const m=modal('🔎 '+t('Find Invoice'),h('div',{class:'no-enter'},q,box),[],{wide:true});setTimeout(()=>q.focus(),60)}
 function globalSearch(q){
   const out=[];const add=(l,s,g,text)=>{if(matchQ(q,l+' '+s+' '+(text||'')))out.push({l,s,go:g})};
-  for(const n of navDef())if(Array.isArray(n)&&can(n[3])&&!((n[0]==='adjust'||n[0]==='opening-stock'||n[0]==='opening-bal')&&!isAdmin()))add((n[4]?n[2]:t(n[2])),t('Page'),()=>go(n[0]),n[2]);
+  for(const n of navDef())if(Array.isArray(n)&&can(n[3])&&!((n[0]==='adjust'||n[0]==='opening-stock'||n[0]==='opening-bal')&&!isAdmin())&&!((n[0]==='banking'||n[0]==='dps')&&fundLimit()))add((n[4]?n[2]:t(n[2])),t('Page'),()=>go(n[0]),n[2]);
   if(can('reports'))for(const r of REPORTS)add(t(r.l),t('Report')+' • '+t(r.g),()=>openReport(r.k),r.l);
   if(can('products'))for(const p of DB.products)add(nm(p),t('Product')+' • '+prodSub(p)+' • '+t('Stock')+': '+fq(stockOf(p.id))+' '+unitName(p.unit),()=>openReport('productHistory',{product:p.id}),p.code+' '+p.name+' '+(p.nameBn||''));
   if(can('parties'))for(const p of DB.parties)add(nm(p),[p.type==='supplier'?t('Supplier'):t('Customer'),p.phone,balTxt(partyBalance(p.id),true)].filter(Boolean).join(' • '),()=>openReport(p.type==='supplier'?'suppLedger':'custLedger',{party:p.id}),p.name+' '+(p.nameBn||'')+' '+(p.address||''));
@@ -2340,7 +2350,7 @@ ROUTES.dashboard=v=>{
   const greet=new Date().getHours()<12?t('Good morning'):new Date().getHours()<17?t('Good afternoon'):t('Good evening');
   pg.append(pageHead(h('span',null,greet+', '+ME.name,h('div',{class:'dash-greet'},new Date().toLocaleDateString(isBn()?'bn-BD':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})))));
   const qa=(ic,l,sub,cls,to,key)=>h('button',{type:'button',class:'qa '+cls,onclick:()=>go(to)},h('span',{class:'qa-ic'},ic),h('span',{class:'qa-t'},h('b',null,t(l)),h('small',null,t(sub))),key?h('kbd',null,key):null);
-  const QA=[can('sales',2)?qa('🧾','New Sale','Make an invoice','q1','voucher/sale','Alt+N'):null,can('purchases',2)?qa('📥','New Purchase','Goods bought from a supplier','q2','voucher/purchase','Alt+P'):null,can('payments',2)?qa('💳','Receive / Pay','Collection or payment','q3','payments','Alt+R'):null,can('expenses',2)?qa('💸','Expense','Shop or other cost','q4','expenses','Alt+E'):null,can('accounts',2)?qa('🏦','BANKING','Bank, DPS / FDR & loan','q5','banking',''):null].filter(Boolean);
+  const QA=[can('sales',2)?qa('🧾','New Sale','Make an invoice','q1','voucher/sale','Alt+N'):null,can('purchases',2)?qa('📥','New Purchase','Goods bought from a supplier','q2','voucher/purchase','Alt+P'):null,can('payments',2)?qa('💳','Receive / Pay','Collection or payment','q3','payments','Alt+R'):null,can('expenses',2)?qa('💸','Expense','Shop or other cost','q4','expenses','Alt+E'):null,can('accounts',2)&&!fundLimit()?qa('🏦','BANKING','Bank, DPS / FDR & loan','q5','banking',''):null].filter(Boolean);
   if(QA.length)pg.append(h('div',{class:'qas'},QA));
   const kp=(ic,l,val,cls,sub,goTo)=>h('div',{class:'kpi '+cls+(ic?'':' noic'),style:goTo?{cursor:'pointer'}:null,onclick:goTo||null},ic?h('div',{class:'ic'},ic):null,h('small',null,t(l)),h('b',null,String(val).replace(/\.00$/,'')),sub?h('em',null,sub):null);
   {/* Opening balance of the day = Main Outlet Cash at the start of today (shown to every user) */
@@ -2369,7 +2379,7 @@ ROUTES.dashboard=v=>{
     for(let g=0;g<=4;g++){const y=H-24-(H-40)*g/4;s+=`<line x1="${pad}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="${pad-4}" y="${y+4}" font-size="10" text-anchor="end" fill="var(--mut)">${esc(shortN(mx*g/4))}</text>`}
     days.forEach((d,i)=>{const x=pad+i*bw+bw*.12,w=bw*.36;const h1=(H-40)*sv[i]/mx,h2=(H-40)*pv[i]/mx;s+=`<rect x="${x}" y="${H-24-h1}" width="${w}" height="${h1}" rx="2" fill="var(--pri)"><title>${esc(fd(d)+' '+t('Sales')+': '+fmt(sv[i]))}</title></rect><rect x="${x+w+2}" y="${H-24-h2}" width="${w}" height="${h2}" rx="2" fill="var(--acc)"><title>${esc(fd(d)+' '+t('Purchase')+': '+fmt(pv[i]))}</title></rect>`;if(W>520||i%2===0)s+=`<text x="${x+w}" y="${H-8}" font-size="10" text-anchor="middle" fill="var(--mut)">${esc(dg(d.slice(8)+'/'+d.slice(5,7)))}</text>`});
     chartBox.innerHTML=s+'</svg>'};
-  const accCard=h('div',{class:'card'},h('h3',null,t('Cash & Bank Balances')),h('div',{class:'list-mini'},DB.accounts.map(a=>h('div',null,h('span',null,(a.type==='bank'?'🏦 ':'💵 ')+nm(a)),h('b',{class:(ab[a.id]||0)<0?'neg':''},tk(ab[a.id]||0)))),h('div',null,h('b',null,t('Total')),h('b',null,tk(sum(Object.values(ab))))),h('div',{style:{cursor:'pointer'},onclick:()=>go('loans')},h('span',null,'🤝 '+t('Loan Outstanding')),h('b',{class:loanOut?'neg':''},tk(loanOut)))));
+  const accCard=h('div',{class:'card'},h('h3',null,t('Cash & Bank Balances')),h('div',{class:'list-mini'},DB.accounts.filter(accVis).map(a=>h('div',null,h('span',null,(a.type==='bank'?'🏦 ':'💵 ')+nm(a)),h('b',{class:(ab[a.id]||0)<0?'neg':''},tk(ab[a.id]||0)))),h('div',null,h('b',null,t('Total')),h('b',null,tk(sum(Object.values(ab))))),h('div',{style:{cursor:'pointer'},onclick:()=>go('loans')},h('span',null,'🤝 '+t('Loan Outstanding')),h('b',{class:loanOut?'neg':''},tk(loanOut)))));
   pg.append(h('div',{class:'grid2',style:{gridTemplateColumns:'minmax(0,1.6fr) minmax(0,1fr)'}},h('div',{class:'card'},h('h3',null,t('Sales vs Purchase — last 14 days')),chartBox,h('div',{class:'legend'},h('span',null,h('i',{style:{background:'var(--pri)'}}),t('Sales')),h('span',null,h('i',{style:{background:'var(--acc)'}}),t('Purchase')))),accCard));
   setTimeout(drawChart,0);const ro=new ResizeObserver(drawChart);ro.observe(chartBox);
   // low stock, recent, top due, side
@@ -2392,7 +2402,7 @@ function partyAdder(type){return(name,done)=>{type=type||'customer';const ex=DB.
 function headAdder(scope){return(name,done)=>{const sc=typeof scope==='function'?scope():(scope||'outlet');const ex=DB.heads.find(x=>!x.sys&&x.scope===sc&&nm(x).toLowerCase()===name.toLowerCase());if(ex){done(ex.id);return}
   const r={id:uid(),name,scope:sc,createdAt:new Date().toISOString(),createdBy:ME.username};upsert('heads',r);logAct('New expense head '+name);toast(t('New expense head added')+': '+name);done(r.id)}}
 function partyItemsFor(type){return()=>DB.parties.filter(p=>!type||p.type===type||p.type==='both').map(p=>({v:p.id,l:nm(p)+(p.phone?' — '+p.phone:''),s:[p.address,t('Bal')+': '+balTxt(partyBalance(p.id),true)].filter(Boolean).join(' • '),k:p.name+' '+(p.nameBn||'')}))}
-const accItems=()=>DB.accounts.filter(a=>a.active!==false).map(a=>({v:a.id,l:nm(a)+(a.id===DB.settings.defaultAcc?' ⭐':''),s:(a.type==='cash'?t('Cash'):t('Bank'))+(a.accNo?' • '+a.accNo:''),k:[a.bank,a.accNo,a.accTitle].join(' ')}));
+const accItems=()=>DB.accounts.filter(a=>a.active!==false&&accVis(a)).map(a=>({v:a.id,l:nm(a)+(a.id===DB.settings.defaultAcc?' ⭐':''),s:(a.type==='cash'?t('Cash'):t('Bank'))+(a.accNo?' • '+a.accNo:''),k:[a.bank,a.accNo,a.accTitle].join(' ')}));
 function quickParty(type,done){editModal(partyCfg(type),null,done)}
 ROUTES.voucher=(v,kind,mode,id)=>{
   const K=KIND[kind];if(!K)return;if(!guard(v,K.mod,mode==='edit'?3:2))return;
@@ -2930,12 +2940,19 @@ function userModal(rec,done){
   const fN=h('input',{class:'inp',value:d.name}),fU=h('input',{class:'inp',value:d.username,autocomplete:'off'}),fP=h('input',{class:'inp',type:'password',autocomplete:'new-password',placeholder:rec?t('Leave blank to keep current'):''}),fR=select(ROLES.map(([k,l])=>[k,t(l)]),d.role||'user'),fA=h('input',{type:'checkbox'});fA.checked=d.active!==false;
   const sels={};const ptb=h('tbody');MODS.forEach(([m,l])=>{sels[m]=select(LEVELS.map(([v,x])=>[String(v),t(x)]),String(num(d.perms[m])));ptb.append(h('tr',null,h('td',null,t(l)),h('td',null,sels[m])))});
   const permBox=h('div',null,h('div',{class:'pa',style:{margin:'10px 0 6px'}},h('b',null,t('Access Permissions')),btn(t('All Full'),()=>Object.values(sels).forEach(s=>s.value='3'),'sm'),btn(t('All View'),()=>Object.values(sels).forEach(s=>s.value='1'),'sm'),btn(t('None'),()=>Object.values(sels).forEach(s=>s.value='0'),'sm')),h('div',{class:'tw',style:{maxHeight:'300px'}},h('table',{class:'tb perm'},ptb)));
+  const ua0=uAcc(d.username)||{};const fLim=h('input',{type:'checkbox'});fLim.checked=!!(ua0.funds&&ua0.funds.length);
+  const fChk={};const fundList=h('div',{class:'fund-pick'},DB.accounts.filter(a=>a.active!==false).map(a=>{const c=h('input',{type:'checkbox'});c.checked=(ua0.funds||['a_cash']).includes(a.id);fChk[a.id]=c;return h('label',{class:'chk'},c,' '+nm(a))}));
+  const fundBox=h('div',{class:'card',style:{margin:'10px 0',padding:'10px 12px'}},h('label',{class:'chk',style:{fontWeight:600}},fLim,' '+t('Show only selected fund accounts to this user')),h('small',{class:'mut',style:{display:'block',margin:'2px 0 6px'}},t('Other fund accounts, BANKING and DPS are hidden from this user. Bills still work with the selected accounts.')),fundList);
+  const syncF=()=>fundList.style.display=fLim.checked?'':'none';fLim.addEventListener('change',syncF);syncF();permBox.prepend(fundBox);
   const sync=()=>permBox.style.display=fR.value==='admin'?'none':'';fR.addEventListener('change',()=>{const tp=ROLE_TPL[fR.value];if(tp)MODS.forEach(([m])=>{if(sels[m])sels[m].value=String(tp[m]||0)});sync()});sync();
   const L=(l,e)=>h('label',{class:'fld'},h('span',null,t(l)),e);
   const m=modal(t(rec?'Edit User':'Add User'),h('div',null,h('div',{class:'fgrid'},L('Full Name',fN),L('Username',fU),L('Password',fP),L('Role',fR),h('label',{class:'fld chk'},fA,h('span',null,t('Active')))),permBox),[btn(t('Cancel'),()=>m.close(),'ghost'),btn(t('Save'),()=>{
     const u=fU.value.trim().toLowerCase();if(!fN.value.trim()||!u){toast(t('Name and username are required'),'err');return}if(DB.users.some(x=>x.id!==d.id&&x.username.toLowerCase()===u)){toast(t('Username already exists'),'err');return}if(!rec&&fP.value.length<4){toast(t('Password must be at least 4 characters'),'err');fP.focus();return}
     if(d.id==='u_admin'&&fR.value!=='admin'){toast(t('The first administrator must stay admin'),'err');return}
     const perms=Object.fromEntries(Object.entries(sels).map(([k,s])=>[k,+s.value]));
+    {const funds=fLim.checked?Object.entries(fChk).filter(([k,c])=>c.checked).map(([k])=>k):[];if(fLim.checked&&!funds.length){toast(t('Select at least one fund account'),'err');return}
+      const UA={...(DB.settings.userAccess||{})};if(rec&&rec.username&&rec.username.toLowerCase()!==u)delete UA[rec.username.toLowerCase()];
+      if(fR.value==='admin')delete UA[u];else UA[u]={dash:perms.dashboard>=1?1:0,funds};DB.settings.userAccess=UA;save()}
     if(srvLive()){const oldU=rec?rec.username:'';const renamed=rec&&u!==oldU;
       srvUserSave({id:oldU,username:u,name:fN.value.trim(),role:fR.value,active:fA.checked,perms,password:fP.value}).then(()=>{
         logAct(rec?(renamed?'Renamed user '+oldU+' → '+u:'Updated user '+u):'Added user '+u);
@@ -3013,7 +3030,7 @@ SET.receipt=box=>{
     h('div',{style:{position:'sticky',top:'70px'}},h('div',{class:'pa',style:{marginBottom:'8px'}},h('h3',{style:{margin:0}},t('Live Preview')),tsel),prev)));draw();
 };
 /* ===== FUNDS: 1) Fund Accounts (bank + cash)  2) DPS & Fixed Deposits  3) Loans (see LOANS) ===== */
-function defAcc(){const id=DB.settings.defaultAcc;const a=id&&byId('accounts',id);if(a&&a.active!==false)return id;const f=DB.accounts.find(x=>x.active!==false)||DB.accounts[0];return f?f.id:'a_cash'}
+function defAcc(){const L=fundLimit();if(L){const ok=L.find(x=>{const a=byId('accounts',x);return a&&a.active!==false});if(ok)return ok}const id=DB.settings.defaultAcc;const a=id&&byId('accounts',id);if(a&&a.active!==false)return id;const f=DB.accounts.find(x=>x.active!==false)||DB.accounts[0];return f?f.id:'a_cash'}
 const accGroup=a=>a&&a.type==='cash'?'cash':'bank';
 function setDefaultAcc(id){DB.settings.defaultAcc=id;save();logAct('Default fund account set to '+accName(id));toast('⭐ '+t('Default fund account')+': '+accName(id))}
 function accCfg(){return{coll:'accounts',title:'Fund Account',mod:'accounts',wide:true,fields:[
@@ -3048,18 +3065,18 @@ const KIND_FLOW={adjust:'Balance Adjustment',opening:'Opening',sale:'Sale',purch
 ROUTES.accounts=v=>{
   if(!guard(v,'accounts'))return;const pg=h('div',{class:'page'});v.append(pg);const W=can('accounts',2);
   pg.append(pageHead('🏦 '+t('Fund Accounts'),W?btn('➕ '+t('Deposit'),()=>transferModal('deposit',()=>route()),'pri'):null,W?btn('➖ '+t('Withdraw'),()=>transferModal('withdraw',()=>route())):null,W?btn('🔁 '+t('Shift Funds'),()=>transferModal('transfer',()=>route())):null,btn('📒 '+t('Fund Statement'),()=>openReport('cashbook')),btn('🏛 '+t('DPS & Fixed Deposits'),()=>go('dps')),btn('🤝 '+t('Loans'),()=>go('loans'))));
-  const ab=accBalances();const act=DB.accounts.filter(a=>a.active!==false);const tot=g=>sum(act.filter(a=>!g||accGroup(a)===g),a=>ab[a.id]||0);
+  const ab=accBalances();const act=DB.accounts.filter(a=>a.active!==false&&accVis(a));const tot=g=>sum(act.filter(a=>!g||accGroup(a)===g),a=>ab[a.id]||0);
   pg.append(h('div',{class:'kpis k4'},h('div',{class:'kpi c1'},h('span',{class:'ic'},'💰'),h('small',null,t('Total Funds')),h('b',null,tk(tot()))),h('div',{class:'kpi c4'},h('span',{class:'ic'},'🏦'),h('small',null,'🏦 '+t('In Banks')),h('b',null,tk(tot('bank')))),h('div',{class:'kpi c2'},h('span',{class:'ic'},'💵'),h('small',null,'💵 '+t('Cash in Hand / Vault')),h('b',null,tk(tot('cash')))),h('div',{class:'kpi c3'},h('span',{class:'ic'},'⭐'),h('small',null,'⭐ '+t('Default Fund')),h('b',{style:{fontSize:'15px'}},accName(defAcc())),h('em',null,tk(ab[defAcc()]||0)))));
   const card=a=>h('div',{class:'fund'+(a.id===defAcc()?' def':'')},h('div',{class:'fund-t',onclick:()=>openReport('cashbook',{account:a.id}),title:t('Fund Statement')},h('small',null,(accGroup(a)==='cash'?'💵 ':'🏦 ')+(a.bank||(accGroup(a)==='cash'?t('Cash'):t('Bank')))+(a.id===defAcc()?' • ⭐ '+t('Default'):'')),h('b',null,nm(a)),h('em',null,a.accNo||a.accTitle||''),h('div',{class:'fund-b '+((ab[a.id]||0)<0?'neg':'')},tk(ab[a.id]||0))),
     W?h('div',{class:'fund-a'},btn('➕ '+t('Deposit'),()=>transferModal('deposit',()=>route(),a.id),'sm act a-pay',{title:t('Deposit')}),btn('➖ '+t('Withdraw'),()=>transferModal('withdraw',()=>route(),a.id),'sm act a-del',{title:t('Withdraw')}),btn('🔁 '+t('Shift'),()=>transferModal('transfer',()=>route(),a.id),'sm act a-edit',{title:t('Shift Funds')}),a.id!==defAcc()?btn('⭐',()=>{setDefaultAcc(a.id);route()},'sm act a-view',{title:t('Set as default fund account')}):null,isAdmin()?btn('⚖',()=>adjustBalModal(a.id,()=>route()),'sm act a-view',{title:t('Adjust Balance')}):null):null);
   const grp=(g,l)=>{const L=act.filter(a=>accGroup(a)===g);return h('div',{class:'card'},h('h3',null,t(l)+' ('+dg(L.length)+') — '+tk(tot(g))),L.length?h('div',{class:'funds'},L.map(card)):h('p',{class:'mut'},t('No accounts yet. Use Add New below.')))};
-  pg.append(grp('bank','Bank Accounts'),grp('cash','Cash Accounts'));
+  pg.append(fundLimit()&&!act.some(a=>accGroup(a)==='bank')?'':grp('bank','Bank Accounts'),grp('cash','Cash Accounts'));
   const box=h('div');pg.append(tabs([['acc','All Fund Accounts'],['mv','Fund Movements (all in & out)'],['tr','Deposits / Withdrawals / Shifts']],k=>{box.innerHTML='';
-    if(k==='acc')crudList(box,accCfg());
+    if(k==='acc')crudList(box,fundLimit()?{...accCfg(),filter:accVis}:accCfg());
     else if(k==='mv'){const cA=combo({items:()=>[{v:'',l:t('All Accounts')},...accItems()],value:'',allowEmpty:true,onSelect:()=>L.draw()});cA.el.style.width='240px';const dr=dateRange('thisMonth',()=>L.draw());
-      const rows=()=>{const a=cA.get(),[f,tt]=dr.get();let bal={};const out=[];for(const x of moneyFlows()){bal[x.acc]=(bal[x.acc]||0)+x.inA-x.outA;if(a&&x.acc!==a)continue;if(x.date<f||x.date>tt)continue;out.push({...x,bal:bal[x.acc]})}return out.reverse()};
+      const rows=()=>{const a=cA.get(),[f,tt]=dr.get();let bal={};const out=[];for(const x of moneyFlows()){bal[x.acc]=(bal[x.acc]||0)+x.inA-x.outA;if(a&&x.acc!==a)continue;if(!accVis(x.acc))continue;if(x.date<f||x.date>tt)continue;out.push({...x,bal:bal[x.acc]})}return out.reverse()};
       const L=searchList(box,{rows,top:h('div',{class:'pa'},cA.el,dr.el),cols:[{l:'Date',k:'date',t:'date'},{l:'Account',v:r=>accName(r.acc)},{l:'Type',v:r=>t(KIND_FLOW[r.kind]||r.kind)},{l:'Details',k:'desc'},{l:'Ref',k:'ref'},{l:'Fund In',k:'inA',t:'money',tot:1,cls:'pos'},{l:'Fund Out',k:'outA',t:'money',tot:1,cls:'neg'},{l:'Balance',k:'bal',t:'money'}],text:r=>[accName(r.acc),r.desc,r.ref,t(KIND_FLOW[r.kind]||'')].join(' ')})}
-    else searchList(box,{rows:()=>[...DB.transfers].sort((a,b)=>ts(b)<ts(a)?-1:1),cols:[{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>t(r.type==='transfer'?'Shift Funds':r.type==='deposit'?'Deposit':r.type==='adjust'?'Balance Adjustment':'Withdrawal')},{l:'From',v:r=>accName(r.type==='adjust'?(r.amount<0?r.acc:''):r.from)},{l:'To',v:r=>accName(r.type==='adjust'?(r.amount>0?r.acc:''):r.to)},{l:'Amount',k:'amount',t:'money',tot:1},{l:'Before → After',v:r=>r.type==='adjust'?fmt(r.before)+' → '+fmt(r.after):''},{l:'Note',k:'note'},{l:'By',k:'createdBy'},{l:'Actions',f:r=>can('accounts',3)&&(r.type!=='adjust'||isAdmin())?btn('🗑',async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('transfers',r.id);route()}},'sm ghost'):''}],text:r=>[accName(r.from),accName(r.to),accName(r.acc),r.note].join(' ')})}),box);
+    else searchList(box,{rows:()=>[...DB.transfers].filter(r=>!fundLimit()||[r.acc,r.from,r.to,r.fromAcc,r.toAcc].some(x=>x&&accVis(x))).sort((a,b)=>ts(b)<ts(a)?-1:1),cols:[{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>t(r.type==='transfer'?'Shift Funds':r.type==='deposit'?'Deposit':r.type==='adjust'?'Balance Adjustment':'Withdrawal')},{l:'From',v:r=>accName(r.type==='adjust'?(r.amount<0?r.acc:''):r.from)},{l:'To',v:r=>accName(r.type==='adjust'?(r.amount>0?r.acc:''):r.to)},{l:'Amount',k:'amount',t:'money',tot:1},{l:'Before → After',v:r=>r.type==='adjust'?fmt(r.before)+' → '+fmt(r.after):''},{l:'Note',k:'note'},{l:'By',k:'createdBy'},{l:'Actions',f:r=>can('accounts',3)&&(r.type!=='adjust'||isAdmin())?btn('🗑',async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('transfers',r.id);route()}},'sm ghost'):''}],text:r=>[accName(r.from),accName(r.to),accName(r.acc),r.note].join(' ')})}),box);
 };
 
 /* ===== DPS & FIXED DEPOSITS ===== */
@@ -3093,7 +3110,7 @@ function dpsDetail(d){const box=h('div');let mm;const draw=()=>{box.innerHTML=''
     tbl([{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>num(r.amount)>0?t('Installment'):t('Encashment')},{l:'Amount',v:r=>Math.abs(num(r.amount)),t:'money'},{l:'Fund',v:r=>accName(r.acc)},{l:'Note',k:'note'},{l:'Actions',f:r=>can('accounts',3)?btn('🗑',async()=>{if(await deleteBox(t('Delete this record?'))){removeRec('expenses',r.id);draw()}},'sm ghost'):''}],[...s.entries].sort((a,b)=>a.date<b.date?-1:1)))};draw();
   mm=modal(dpsName(d),box,[d.status!=='closed'&&can('accounts',2)?btn('💵 '+t('Pay Installment'),()=>dpsPayModal(d,draw),'pri'):null,can('accounts',2)?btn('🏧 '+t('Encash / Withdraw'),()=>dpsPayModal(d,()=>{d=byId('dps',d.id)||d;draw()},'enc')):null].filter(Boolean),{wide:true})}
 ROUTES.dps=v=>{
-  if(!guard(v,'accounts'))return;dpsHeads();const pg=h('div',{class:'page'});v.append(pg);
+  if(!guard(v,'accounts')||!fundOk(v))return;dpsHeads();const pg=h('div',{class:'page'});v.append(pg);
   pg.append(pageHead('🏛 '+t('DPS & Fixed Deposits'),btn('🏦 '+t('Fund Accounts'),()=>go('accounts')),btn('🤝 '+t('Loans'),()=>go('loans'))));
   const run=DB.dps.filter(d=>d.status!=='closed');const S=k=>sum(run.filter(d=>d.type===k),d=>dpsStatus(d).balance);
   pg.append(h('div',{class:'kpis k4'},h('div',{class:'kpi c1'},h('span',{class:'ic'},'🗓'),h('small',null,t('DPS / Monthly Savings')),h('b',null,tk(S('dps')))),h('div',{class:'kpi c4'},h('span',{class:'ic'},'🏛'),h('small',null,t('Fixed Deposits')),h('b',null,tk(S('fdr')))),h('div',{class:'kpi c2'},h('span',{class:'ic'},'📈'),h('small',null,t('Investments / Shares')),h('b',null,tk(S('inv')))),
@@ -3105,9 +3122,9 @@ ROUTES.dps=v=>{
 
 /* ===== BANKING: one window for deposit to bank / DPS / FDR, withdraw, encash, and loan payment ===== */
 const BK_T=[['bank_dep','🏦','Deposit to Bank','Cash in hand / vault → bank account'],['dps_dep','🏛','Deposit to DPS / FDR','From a fund → DPS, FDR or fixed deposit (recorded as expense)'],['bank_wd','🏧','Withdraw from Bank','Bank account → cash in hand / vault'],['dps_enc','💰','Encash DPS / FDR','DPS / FDR money back into a fund'],['loan_pay','🤝','Pay Loan','Loan installment from a fund']];
-const bankAccItems=()=>DB.accounts.filter(a=>a.active!==false&&accGroup(a)==='bank').map(a=>({v:a.id,l:nm(a),s:[a.bank,a.accNo,t('Balance')+': '+fmt(accBalances()[a.id]||0)].filter(Boolean).join(' • '),k:[a.bank,a.accNo,a.accTitle].join(' ')}));
-const cashAccItems=()=>DB.accounts.filter(a=>a.active!==false&&accGroup(a)==='cash').map(a=>({v:a.id,l:nm(a),s:t('Balance')+': '+fmt(accBalances()[a.id]||0)}));
-const fundItemsBal=()=>DB.accounts.filter(a=>a.active!==false).map(a=>({v:a.id,l:nm(a),s:[(accGroup(a)==='cash'?t('Cash'):t('Bank')),a.accNo,t('Balance')+': '+fmt(accBalances()[a.id]||0)].filter(Boolean).join(' • '),k:[a.bank,a.accNo].join(' ')}));
+const bankAccItems=()=>DB.accounts.filter(a=>a.active!==false&&accVis(a)&&accGroup(a)==='bank').map(a=>({v:a.id,l:nm(a),s:[a.bank,a.accNo,t('Balance')+': '+fmt(accBalances()[a.id]||0)].filter(Boolean).join(' • '),k:[a.bank,a.accNo,a.accTitle].join(' ')}));
+const cashAccItems=()=>DB.accounts.filter(a=>a.active!==false&&accVis(a)&&accGroup(a)==='cash').map(a=>({v:a.id,l:nm(a),s:t('Balance')+': '+fmt(accBalances()[a.id]||0)}));
+const fundItemsBal=()=>DB.accounts.filter(a=>a.active!==false&&accVis(a)).map(a=>({v:a.id,l:nm(a),s:[(accGroup(a)==='cash'?t('Cash'):t('Bank')),a.accNo,t('Balance')+': '+fmt(accBalances()[a.id]||0)].filter(Boolean).join(' • '),k:[a.bank,a.accNo].join(' ')}));
 const dpsItems=()=>(DB.dps||[]).filter(d=>d.status!=='closed').map(d=>({v:d.id,l:dpsName(d),s:[t(d.type==='fdr'?'Fixed':d.type==='inv'?'Investment':'DPS'),d.accNo,t('Balance')+': '+fmt(dpsStatus(d).balance),num(d.installment)?t('Installment')+': '+fmt(d.installment):''].filter(Boolean).join(' • '),k:[d.bank,d.name,d.accNo].join(' ')}));
 const loanItems=()=>DB.loans.filter(l=>l.kind==='taken'&&loanStatus(l).outstanding>0.005).map(l=>({v:l.id,l:l.name,s:[l.loanNo,t('Outstanding')+': '+fmt(loanStatus(l).outstanding),num(l.installment)?t('Installment')+': '+fmt(l.installment):''].filter(Boolean).join(' • '),k:[l.name,l.loanNo,l.lender].join(' ')}));
 function bankingForm(box,type,done){box.innerHTML='';const T=BK_T.find(x=>x[0]===type);
@@ -3139,7 +3156,7 @@ function bankingForm(box,type,done){box.innerHTML='';const T=BK_T.find(x=>x[0]==
         if(type==='dps_enc'&&enc.value==='closed')upsert('dps',{...d,status:'closed',closedOn:date});logAct((type==='dps_dep'?'DPS / FDR deposit ':'DPS / FDR encashment ')+dpsName(d)+' '+fmt(a))}
       else{const l=byId('loans',tt);upsert('loanPays',{id:uid(),loanId:l.id,date,principal:a,profit:num(fP.value),acc:f,note,createdAt:now,createdBy:by});logAct('Loan payment '+l.name+' '+fmt(a+num(fP.value)))}
       toast(t('Saved successfully'));done&&done()},'pri',{'data-submit':1}))));upd();setTimeout(()=>fA.focus(),50)}
-ROUTES.banking=v=>{if(!guard(v,'accounts'))return;const pg=h('div',{class:'page'});v.append(pg);const W=can('accounts',2);
+ROUTES.banking=v=>{if(!guard(v,'accounts')||!fundOk(v))return;const pg=h('div',{class:'page'});v.append(pg);const W=can('accounts',2);
   pg.append(pageHead('🏦 '+t('BANKING'),btn('🏦 '+t('Fund Accounts'),()=>go('accounts')),btn('🏛 '+t('DPS & Fixed Deposits'),()=>go('dps')),btn('🤝 '+t('Loans'),()=>go('loans'))));
   let cur=(location.hash.split('/')[2])||'bank_dep';const fbox=h('div');const tabsEl=h('div',{class:'bk-tabs'});
   const draw=()=>{tabsEl.innerHTML='';BK_T.forEach(([k,ic,l,s])=>tabsEl.append(h('button',{type:'button',class:'bk-t'+(k===cur?' on':''),onclick:()=>{cur=k;draw()}},h('span',{class:'qa-ic'},ic),h('span',{class:'qa-t'},h('b',null,t(l)),h('small',null,t(s))))));if(W)bankingForm(fbox,cur,()=>{route()});else fbox.innerHTML=''};
@@ -3557,6 +3574,10 @@ addEventListener('hashchange',()=>{if(UPD_WAIT){UPD_WAIT=false;setTimeout(checkU
 /* Labour charge setting as "Tk ___ for every ___ kg" (default 500 Tk per 1000 kg, set once; change it in Settings) */
 function labourMigrate(){const S=DB.settings;if(S.labourV2)return;if(!num(S.labourKg))S.labourKg=S.labourPer==='kg'?1:1000;
   if(!num(S.labourRate)){S.labourRate=500;S.labourKg=1000}if(S.labourAuto===undefined)S.labourAuto=true;S.labourV2=true;save()}
+
+/* Owner's instruction (01-01-2027): hasan and rupom can see the dashboard; of the fund accounts they see only Main Outlet Cash */
+function userAccessMigrate(){const S=DB.settings;if(S.uaV1)return false;const UA={...(S.userAccess||{})};
+  for(const u of ['hasan','rupom'])if(!UA[u])UA[u]={dash:1,funds:['a_cash']};S.userAccess=UA;S.uaV1=true;save();return true}
 /* ===== SUPABASE SERVER (A.HAKIM style): server login + one row per record + server backups =====
    Data is kept in this browser too (works offline) and synced with Supabase within seconds. */
 const SRV_KEY='mfe_srv_v1';
@@ -3644,6 +3665,7 @@ async function srvPull(){
     if(changed&&typeof kgMigrate==='function')kgMigrate();
     if(typeof applyDecisions==='function'&&applyDecisions()){changed=true;srvDirty()}
     if(typeof labourMigrate==='function'&&!DB.settings.labourV2){labourMigrate();changed=true;srvDirty()}
+    if(typeof userAccessMigrate==='function'&&userAccessMigrate()){changed=true;srvDirty()}
     if(typeof oldCatalogCleanup==='function'){const oc=oldCatalogCleanup();if(oc&&(oc.removed||oc.hidden)){changed=true;srvDirty()}}
     if(changed)afterRemote(t('Updated with changes from another computer'));
     return changed}
@@ -3765,9 +3787,9 @@ const REPORTS=[
  {k:'adjustments',g:'Inventory',l:'Stock Adjustment Report',f:['range','product'],run:F=>({cols:[{l:'Date',k:'date',t:'date'},{l:'Product',v:r=>pname(r.pid)},{l:'Qty',k:'qty',t:'qty',tot:1},{l:'Reason',v:r=>t(r.reason||'')},{l:'Note',k:'note'},{l:'By',k:'createdBy'}],rows:DB.adjustments.filter(a=>inR(a.date,F.range)&&(!F.product||a.pid===F.product))})},
  /* ACCOUNTS */
  {k:'pnl',g:'Accounts',l:'Profit & Loss Statement',f:['range'],run:F=>pnl(F)},
- {k:'cashbook',g:'Accounts',l:'Cash / Bank Book (Account Ledger)',f:['range','account'],run:F=>{let bal=0;const rows=[];let opened=false;for(const x of moneyFlows()){if(F.account&&x.acc!==F.account)continue;if(x.date<F.range[0]){bal+=x.inA-x.outA;continue}if(x.date>F.range[1])continue;if(!opened){rows.push({date:'',desc:t('Opening / Brought forward'),acc:'',ref:'',inA:0,outA:0,bal});opened=true}bal+=x.inA-x.outA;rows.push({...x,bal})}if(!opened)rows.push({date:'',desc:t('Opening / Brought forward'),acc:'',ref:'',inA:0,outA:0,bal});
+ {k:'cashbook',g:'Accounts',l:'Cash / Bank Book (Account Ledger)',f:['range','account'],run:F=>{let bal=0;const rows=[];let opened=false;const FL=fundLimit();if(FL&&!FL.includes(F.account))F.account=FL[0];for(const x of moneyFlows()){if(F.account&&x.acc!==F.account)continue;if(x.date<F.range[0]){bal+=x.inA-x.outA;continue}if(x.date>F.range[1])continue;if(!opened){rows.push({date:'',desc:t('Opening / Brought forward'),acc:'',ref:'',inA:0,outA:0,bal});opened=true}bal+=x.inA-x.outA;rows.push({...x,bal})}if(!opened)rows.push({date:'',desc:t('Opening / Brought forward'),acc:'',ref:'',inA:0,outA:0,bal});
    return{cols:[{l:'Date',k:'date',t:'date'},{l:'Account',v:r=>accName(r.acc)},{l:'Ref',k:'ref'},{l:'Description',k:'desc'},{l:'Cash In',k:'inA',t:'money',tot:1},{l:'Cash Out',k:'outA',t:'money',tot:1},{l:'Balance',k:'bal',t:'money'}],rows}}},
- {k:'accBal',g:'Accounts',l:'Account Balances (As of date)',f:['asof'],run:F=>{const b=accBalances(F.asof);return{cols:[{l:'Account',k:'a'},{l:'Type',k:'ty'},{l:'Balance',k:'b',t:'money',tot:1}],rows:DB.accounts.map(a=>({a:nm(a),ty:t(a.type==='bank'?'Bank':a.type==='mobile'?'Mobile Banking':'Cash'),b:b[a.id]||0}))}}},
+ {k:'accBal',g:'Accounts',l:'Account Balances (As of date)',f:['asof'],run:F=>{const b=accBalances(F.asof);return{cols:[{l:'Account',k:'a'},{l:'Type',k:'ty'},{l:'Balance',k:'b',t:'money',tot:1}],rows:DB.accounts.filter(accVis).map(a=>({a:nm(a),ty:t(a.type==='bank'?'Bank':a.type==='mobile'?'Mobile Banking':'Cash'),b:b[a.id]||0}))}}},
  {k:'dayBook',g:'Accounts',l:'Day Book (All money in / out)',f:['range'],run:F=>({cols:[{l:'Date',k:'date',t:'date'},{l:'Account',v:r=>accName(r.acc)},{l:'Ref',k:'ref'},{l:'Description',k:'desc'},{l:'In',k:'inA',t:'money',tot:1},{l:'Out',k:'outA',t:'money',tot:1}],rows:moneyFlows().filter(x=>inR(x.date,F.range)&&x.kind!=='opening')})},
  {k:'transfers',g:'Accounts',l:'Fund Transfer / Deposit / Withdrawal',f:['range'],run:F=>({cols:[{l:'Date',k:'date',t:'date'},{l:'Type',v:r=>t(r.type==='transfer'?'Transfer':r.type==='deposit'?'Deposit':'Withdrawal')},{l:'From',v:r=>accName(r.from)},{l:'To',v:r=>accName(r.to)},{l:'Amount',k:'amount',t:'money',tot:1},{l:'Note',k:'note'}],rows:DB.transfers.filter(x=>inR(x.date,F.range))})},
  /* EXPENSES */
@@ -3867,7 +3889,7 @@ function csvReport({R,res}){const cols=res.cols;const q=s=>'"'+String(s??'').rep
 /* ===== BOOT ===== */
 loadDB();catalogMigrate();kgMigrate();negStockMigrate();usersMigrate();bappyUserMigrate();bnNamesMigrate();logoMigrate();srvLoad();
 try{const id=sessionStorage.getItem('mfe_user');if(id){const u=byId('users',id);if(u&&u.active!==false)ME=u}}catch(e){}
-if(typeof SERVER_ON==='undefined'||!SERVER_ON){try{oldCatalogCleanup()}catch(e){}}try{applyDecisions()}catch(e){}try{labourMigrate()}catch(e){}renderApp();srvBoot();try{applyAppIcon()}catch(e){}try{checkUpdate()}catch(e){}
+if(typeof SERVER_ON==='undefined'||!SERVER_ON){try{oldCatalogCleanup()}catch(e){}}try{applyDecisions()}catch(e){}try{labourMigrate()}catch(e){}try{userAccessMigrate()}catch(e){}renderApp();srvBoot();try{applyAppIcon()}catch(e){}try{checkUpdate()}catch(e){}
 
 </script>
 </body></html>

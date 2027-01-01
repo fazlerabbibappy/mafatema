@@ -279,7 +279,12 @@ const inR=(d,[a,b])=>(d||'')>=a&&(d||'')<=b;
 /* ===== AUTH / PERMISSIONS ===== */
 const MODS=[['dashboard','Dashboard'],['sales','Sales'],['purchases','Purchases'],['returns','Returns'],['payments','Collection & Payment'],['products','Products'],['inventory','Inventory'],['parties','Parties'],['expenses','Expenses'],['salary','Staff & Salary'],['loans','Loans'],['accounts','Accounts & Funds'],['side','Side Business'],['reports','Reports'],['settings','Settings'],['users','Users & Access']];
 const LEVELS=[[0,'No Access'],[1,'View'],[2,'Add New'],[3,'Full (Edit & Delete)']];
-function can(mod,l=1){if(!ME)return false;if(ME.role==='admin')return true;return num((ME.perms||{})[mod])>=l}
+/* per-user access kept in synced settings: dashboard on/off and which fund accounts the user can see */
+function uAcc(u){const A=(DB.settings&&DB.settings.userAccess)||{};const k=String(u||(ME&&ME.username)||'').toLowerCase();if(A[k])return A[k];if(!u&&ME&&ME.name){const f=String(ME.name).toLowerCase().trim().split(/\s+/)[0];if(A[f])return A[f]}return null}
+function fundLimit(){if(!ME||ME.role==='admin')return null;const a=uAcc();return a&&Array.isArray(a.funds)&&a.funds.length?a.funds:null}
+function accVis(a){const L=fundLimit();if(!L)return true;const id=typeof a==='string'?a:a&&a.id;return L.includes(id)}
+function can(mod,l=1){if(!ME)return false;if(ME.role==='admin')return true;if(mod==='dashboard'&&l<=1){const a=uAcc();if(a&&a.dash)return true}
+  if(fundLimit()&&(mod==='banking'||mod==='dps'))return false;return num((ME.perms||{})[mod])>=l}
 const isAdmin=()=>!!ME&&ME.role==='admin';
 const ROLES=[['user','User (custom access)'],['moderator','Moderator'],['ceo','CEO (sees everything, changes nothing)'],['salesrep','Sales Rep'],['admin','Administrator (full access)']];
 const roleName=r=>t(({admin:'Administrator',moderator:'Moderator',ceo:'CEO',salesrep:'Sales Rep'})[r]||'User');
@@ -287,5 +292,6 @@ const ROLE_TPL={
   moderator:{dashboard:1,sales:3,purchases:3,returns:3,payments:3,products:3,inventory:3,parties:3,expenses:3,salary:2,loans:2,accounts:2,side:2,reports:1,settings:1,users:0},
   ceo:{dashboard:1,sales:1,purchases:1,returns:1,payments:1,products:1,inventory:1,parties:1,expenses:1,salary:1,loans:1,accounts:1,side:1,reports:1,settings:1,users:1},
   salesrep:{dashboard:1,sales:2,purchases:0,returns:2,payments:2,products:1,inventory:1,parties:2,expenses:0,salary:0,loans:0,accounts:0,side:0,reports:1,settings:0,users:0}};
+function fundOk(v){if(!fundLimit())return true;v.append(h('div',{class:'page'},h('div',{class:'card empty'},'🔒 '+t('You do not have access to this section.'))));return false}
 function adminOnly(v){if(isAdmin())return true;v.append(h('div',{class:'page'},h('div',{class:'card empty'},'🔒 '+t('Only admin can change opening balances'))));return false}
 function guard(v,mod,l=1){if(can(mod,l))return true;v.append(h('div',{class:'page'},h('div',{class:'card empty'},'🔒 '+t('You do not have access to this section.'))));return false}

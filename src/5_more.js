@@ -211,12 +211,19 @@ function userModal(rec,done){
   const fN=h('input',{class:'inp',value:d.name}),fU=h('input',{class:'inp',value:d.username,autocomplete:'off'}),fP=h('input',{class:'inp',type:'password',autocomplete:'new-password',placeholder:rec?t('Leave blank to keep current'):''}),fR=select(ROLES.map(([k,l])=>[k,t(l)]),d.role||'user'),fA=h('input',{type:'checkbox'});fA.checked=d.active!==false;
   const sels={};const ptb=h('tbody');MODS.forEach(([m,l])=>{sels[m]=select(LEVELS.map(([v,x])=>[String(v),t(x)]),String(num(d.perms[m])));ptb.append(h('tr',null,h('td',null,t(l)),h('td',null,sels[m])))});
   const permBox=h('div',null,h('div',{class:'pa',style:{margin:'10px 0 6px'}},h('b',null,t('Access Permissions')),btn(t('All Full'),()=>Object.values(sels).forEach(s=>s.value='3'),'sm'),btn(t('All View'),()=>Object.values(sels).forEach(s=>s.value='1'),'sm'),btn(t('None'),()=>Object.values(sels).forEach(s=>s.value='0'),'sm')),h('div',{class:'tw',style:{maxHeight:'300px'}},h('table',{class:'tb perm'},ptb)));
+  const ua0=uAcc(d.username)||{};const fLim=h('input',{type:'checkbox'});fLim.checked=!!(ua0.funds&&ua0.funds.length);
+  const fChk={};const fundList=h('div',{class:'fund-pick'},DB.accounts.filter(a=>a.active!==false).map(a=>{const c=h('input',{type:'checkbox'});c.checked=(ua0.funds||['a_cash']).includes(a.id);fChk[a.id]=c;return h('label',{class:'chk'},c,' '+nm(a))}));
+  const fundBox=h('div',{class:'card',style:{margin:'10px 0',padding:'10px 12px'}},h('label',{class:'chk',style:{fontWeight:600}},fLim,' '+t('Show only selected fund accounts to this user')),h('small',{class:'mut',style:{display:'block',margin:'2px 0 6px'}},t('Other fund accounts, BANKING and DPS are hidden from this user. Bills still work with the selected accounts.')),fundList);
+  const syncF=()=>fundList.style.display=fLim.checked?'':'none';fLim.addEventListener('change',syncF);syncF();permBox.prepend(fundBox);
   const sync=()=>permBox.style.display=fR.value==='admin'?'none':'';fR.addEventListener('change',()=>{const tp=ROLE_TPL[fR.value];if(tp)MODS.forEach(([m])=>{if(sels[m])sels[m].value=String(tp[m]||0)});sync()});sync();
   const L=(l,e)=>h('label',{class:'fld'},h('span',null,t(l)),e);
   const m=modal(t(rec?'Edit User':'Add User'),h('div',null,h('div',{class:'fgrid'},L('Full Name',fN),L('Username',fU),L('Password',fP),L('Role',fR),h('label',{class:'fld chk'},fA,h('span',null,t('Active')))),permBox),[btn(t('Cancel'),()=>m.close(),'ghost'),btn(t('Save'),()=>{
     const u=fU.value.trim().toLowerCase();if(!fN.value.trim()||!u){toast(t('Name and username are required'),'err');return}if(DB.users.some(x=>x.id!==d.id&&x.username.toLowerCase()===u)){toast(t('Username already exists'),'err');return}if(!rec&&fP.value.length<4){toast(t('Password must be at least 4 characters'),'err');fP.focus();return}
     if(d.id==='u_admin'&&fR.value!=='admin'){toast(t('The first administrator must stay admin'),'err');return}
     const perms=Object.fromEntries(Object.entries(sels).map(([k,s])=>[k,+s.value]));
+    {const funds=fLim.checked?Object.entries(fChk).filter(([k,c])=>c.checked).map(([k])=>k):[];if(fLim.checked&&!funds.length){toast(t('Select at least one fund account'),'err');return}
+      const UA={...(DB.settings.userAccess||{})};if(rec&&rec.username&&rec.username.toLowerCase()!==u)delete UA[rec.username.toLowerCase()];
+      if(fR.value==='admin')delete UA[u];else UA[u]={dash:perms.dashboard>=1?1:0,funds};DB.settings.userAccess=UA;save()}
     if(srvLive()){const oldU=rec?rec.username:'';const renamed=rec&&u!==oldU;
       srvUserSave({id:oldU,username:u,name:fN.value.trim(),role:fR.value,active:fA.checked,perms,password:fP.value}).then(()=>{
         logAct(rec?(renamed?'Renamed user '+oldU+' → '+u:'Updated user '+u):'Added user '+u);
