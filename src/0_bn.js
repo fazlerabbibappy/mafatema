@@ -773,6 +773,38 @@ The server is switched off on this computer.|এই কম্পিউটার�
 Use the server on this computer|এই কম্পিউটারে সার্ভার ব্যবহার করুন
 Enter username and password|ইউজারনেম ও পাসওয়ার্ড দিন
 Signing in…|সাইন ইন হচ্ছে…
+Backup|ব্যাকআপ
+Back up now & check|এখনই ব্যাকআপ ও যাচাই
+Check a backup file|ব্যাকআপ ফাইল যাচাই
+More backup options|আরও ব্যাকআপ অপশন
+What is in the backup|ব্যাকআপে যা আছে
+Making the backup file…|ব্যাকআপ ফাইল তৈরি হচ্ছে…
+Backup file made|ব্যাকআপ ফাইল তৈরি হয়েছে
+Could not make the backup file|ব্যাকআপ ফাইল তৈরি করা যায়নি
+Reading the file back and checking every record…|ফাইলটি আবার পড়ে প্রতিটি রেকর্ড যাচাই হচ্ছে…
+Every record matches exactly|প্রতিটি রেকর্ড হুবহু মিলেছে
+records checked, nothing missing or changed|রেকর্ড যাচাই হয়েছে, কিছু বাদ বা পরিবর্তন হয়নি
+The file does not match the data|ফাইলটি তথ্যের সাথে মেলেনি
+The file could not be read back|ফাইলটি আবার পড়া যায়নি
+Checking that it can be restored…|রিস্টোর করা যাবে কিনা যাচাই হচ্ছে…
+Ready to restore|রিস্টোরের জন্য প্রস্তুত
+This file could not be restored|এই ফাইল রিস্টোর করা যাবে না
+Saved to this device|এই ডিভাইসে সেভ হয়েছে
+keep a copy on a pen drive or Google Drive|পেন ড্রাইভ বা গুগল ড্রাইভে একটি কপি রাখুন
+Making a server copy…|সার্ভারে কপি হচ্ছে…
+Server copy made and confirmed|সার্ভারে কপি হয়েছে ও নিশ্চিত
+records on the server|রেকর্ড সার্ভারে
+Server copy not confirmed|সার্ভার কপি নিশ্চিত হয়নি
+Server copy failed|সার্ভার কপি ব্যর্থ
+Backup is complete and checked. It works perfectly.|ব্যাকআপ সম্পূর্ণ ও যাচাই হয়েছে। ঠিকমতো কাজ করছে।
+Backup has a problem. Please see the red line above.|ব্যাকআপে সমস্যা আছে। উপরের লাল লাইন দেখুন।
+The file is a good backup and can be restored|ফাইলটি ভালো ব্যাকআপ, রিস্টোর করা যাবে
+It is the same as the data in the app now|এটি অ্যাপের বর্তমান তথ্যের সমান
+Compare the counts below|নিচের সংখ্যাগুলো মিলিয়ে দেখুন
+In the file|ফাইলে
+In the app now|অ্যাপে এখন
+older|পুরনো
+more|বেশি
 Daily Statement|দৈনিক হিসাব বিবরণী
 Print this sheet|এই শিট প্রিন্ট
 Print all 4 sheets|৪টি শিট একসাথে প্রিন্ট
